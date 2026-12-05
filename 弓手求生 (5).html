@@ -1,3 +1,4 @@
+```html
 <!doctype html><html><head>
 <!-- Balance pass: standard difficulty, global combat/progression/equipment/economy tuning; save schema unchanged. --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>弓手求生</title>
@@ -6946,15 +6947,18 @@ gbtn=function(x,y,w,h,t,k,f){btnBody(x,y,w,h,t,19,k?'#4a2a00':'#18400a',1,a=>{co
   if(a.v>.01){ctx.globalAlpha=.22*a.v;rb(x,y,w,h,6,'#fff',false);ctx.globalAlpha=1}if(a.p>.01){ctx.globalAlpha=.18*a.p;rb(x,y,w,h,6,'#000',false);ctx.globalAlpha=1}});EQ.hits.push({x,y,w,h,f})};
 
 
-/* ===== 半自動控制與 AI 輔助操作層 ===== */
+/* ===== 半自動控制與 AI 輔助操作層 (v2: A*尋路 + 討伐優先 + 紀念品展櫃) ===== */
 const autoCtrl={
   mode:'idle', // 'idle' | 'walk' | 'combat' | 'tree' | 'ore' | 'flora' | 'loot'
   active:false,
   atk:false,
   aimAng:null,
   target:null, // {x,y,label,onArrive,range}
+  path:[],     // [{x,y}, ...]
+  pathKey:'',
   focusEnemy:null,
   clickMove:false,
+  slayerOnly:true,
   avoidAng:0,
   avoidT:0,
   lastCheckX:0,
@@ -6970,6 +6974,7 @@ function stopAuto(msg){
   autoCtrl.atk=false;
   autoCtrl.aimAng=null;
   autoCtrl.target=null;
+  autoCtrl.path=[];
   autoCtrl.focusEnemy=null;
   autoCtrl.avoidT=0;
   autoCtrl.stuckT=0;
@@ -6977,14 +6982,84 @@ function stopAuto(msg){
   if(typeof syncAutoUI==='function')syncAutoUI();
 }
 
+function isTileBlocked(gx,gy){
+  const wx=gx*TS+16,wy=gy*TS+16;
+  if(wx<20||wx>MW-20||wy<20||wy>MH-20)return true;
+  if(VLG.inSolid(wx-CIRC.x,wy-CIRC.y,11))return true;
+  return false;
+}
+
+function computeGridPath(sx,sy,tx,ty){
+  const sgx=clamp(Math.floor(sx/TS),1,Math.floor(MW/TS)-2);
+  const sgy=clamp(Math.floor(sy/TS),1,Math.floor(MH/TS)-2);
+  const tgx=clamp(Math.floor(tx/TS),1,Math.floor(MW/TS)-2);
+  const tgy=clamp(Math.floor(ty/TS),1,Math.floor(MH/TS)-2);
+  if(sgx===tgx&&sgy===tgy)return[{x:tx,y:ty}];
+  const pad=16;
+  const minX=Math.max(1,Math.min(sgx,tgx)-pad),maxX=Math.min(Math.floor(MW/TS)-2,Math.max(sgx,tgx)+pad);
+  const minY=Math.max(1,Math.min(sgy,tgy)-pad),maxY=Math.min(Math.floor(MH/TS)-2,Math.max(sgy,tgy)+pad);
+  const W=maxX-minX+1,H=maxY-minY+1;
+  const idx=(x,y)=>(y-minY)*W+(x-minX);
+  const gScore=new Float32Array(W*H).fill(1e9);
+  const parent=new Int32Array(W*H).fill(-1);
+  const closed=new Uint8Array(W*H);
+  const open=[idx(sgx,sgy)];
+  gScore[idx(sgx,sgy)]=0;
+  const dirs=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[-1,1,1.414],[1,-1,1.414],[-1,-1,1.414]];
+  let bestNode=idx(sgx,sgy),bestH=Math.hypot(tgx-sgx,tgy-sgy);
+  let steps=0;
+  while(open.length&&steps<4500){
+    steps++;
+    let bi=0,bf=1e9;
+    for(let i=0;i<open.length;i++){
+      const c=open[i],cx=minX+(c%W),cy=minY+Math.floor(c/W);
+      const f=gScore[c]+Math.hypot(tgx-cx,tgy-cy);
+      if(f<bf){bf=f;bi=i}
+    }
+    const cur=open.splice(bi,1)[0];
+    if(closed[cur])continue;
+    closed[cur]=1;
+    const cx=minX+(cur%W),cy=minY+Math.floor(cur/W);
+    const ch=Math.hypot(tgx-cx,tgy-cy);
+    if(ch<bestH){bestH=ch;bestNode=cur}
+    if(cx===tgx&&cy===tgy){bestNode=cur;break}
+    for(const[dx,dy,cost]of dirs){
+      const nx=cx+dx,ny=cy+dy;
+      if(nx<minX||nx>maxX||ny<minY||ny>maxY)continue;
+      const ni=idx(nx,ny);
+      if(closed[ni])continue;
+      if(!(nx===tgx&&ny===tgy)&&isTileBlocked(nx,ny))continue;
+      if(dx!==0&&dy!==0&&(isTileBlocked(cx+dx,cy)||isTileBlocked(cx,cy+dy)))continue;
+      const waterCost=ter(nx,ny)===2?2.2:1;
+      const ng=gScore[cur]+cost*waterCost;
+      if(ng<gScore[ni]){
+        gScore[ni]=ng;parent[ni]=cur;open.push(ni);
+      }
+    }
+  }
+  const raw=[];
+  let c=bestNode;
+  while(c!==-1&&c!==idx(sgx,sgy)){
+    const gx=minX+(c%W),gy=minY+Math.floor(c/W);
+    raw.push({x:gx*TS+16,y:gy*TS+16});
+    c=parent[c];
+  }
+  raw.reverse();
+  if(raw.length)raw[raw.length-1]={x:tx,y:ty};
+  else raw.push({x:tx,y:ty});
+  return raw;
+}
+
 function autoWalkTo(x,y,label,onArrive,range=55){
   if(!P||state!=='play')return;
+  const tx=clamp(x,32,MW-32),ty=clamp(y,32,MH-32);
   autoCtrl.mode='walk';
   autoCtrl.active=true;
   autoCtrl.atk=false;
   autoCtrl.aimAng=null;
   autoCtrl.focusEnemy=null;
-  autoCtrl.target={x:clamp(x,32,MW-32),y:clamp(y,32,MH-32),label:label||'目標地點',onArrive:onArrive||null,range};
+  autoCtrl.target={x:tx,y:ty,label:label||'目標地點',onArrive:onArrive||null,range};
+  autoCtrl.path=computeGridPath(P.x,P.y,tx,ty);
   autoCtrl.avoidT=0;
   autoCtrl.stuckT=0;
   autoCtrl.lastCheckX=P.x;
@@ -7001,6 +7076,7 @@ function setAutoMode(m){
   autoCtrl.atk=false;
   autoCtrl.aimAng=null;
   autoCtrl.target=null;
+  autoCtrl.path=[];
   autoCtrl.focusEnemy=null;
   autoCtrl.avoidT=0;
   autoCtrl.stuckT=0;
@@ -7009,17 +7085,25 @@ function setAutoMode(m){
   if(typeof syncAutoUI==='function')syncAutoUI();
 }
 
-function steerTo(tx,ty,dt){
-  const dx=tx-P.x,dy=ty-P.y,dist=Math.hypot(dx,dy);
+function steerTo(tx,ty,dt,usePath=false){
+  let gx=tx,gy=ty;
+  if(usePath&&autoCtrl.path&&autoCtrl.path.length){
+    while(autoCtrl.path.length>1&&Math.hypot(autoCtrl.path[0].x-P.x,autoCtrl.path[0].y-P.y)<24){
+      autoCtrl.path.shift();
+    }
+    gx=autoCtrl.path[0].x;gy=autoCtrl.path[0].y;
+  }
+  const dx=gx-P.x,dy=gy-P.y,dist=Math.hypot(tx-P.x,ty-P.y);
   if(dist<1)return{mx:0,my:0,dist};
   let ang=Math.atan2(dy,dx);
   autoCtrl.stuckT+=dt;
-  if(autoCtrl.stuckT>=0.32){
+  if(autoCtrl.stuckT>=0.38){
     const moved=Math.hypot(P.x-autoCtrl.lastCheckX,P.y-autoCtrl.lastCheckY);
     autoCtrl.lastCheckX=P.x;autoCtrl.lastCheckY=P.y;
     if(moved<8&&dist>28){
-      autoCtrl.avoidAng=(autoCtrl.avoidAng>=0?-1:1)*(Math.abs(autoCtrl.avoidAng)===1.1?1.8:1.1);
-      autoCtrl.avoidT=0.55;
+      if(usePath)autoCtrl.path=computeGridPath(P.x,P.y,tx,ty);
+      autoCtrl.avoidAng=(autoCtrl.avoidAng>=0?-1:1)*1.25;
+      autoCtrl.avoidT=0.45;
     }
     autoCtrl.stuckT=0;
   }
@@ -7037,16 +7121,30 @@ function currentArrowTier(){
   return info?info.tier:1;
 }
 
+function activeSlayerDef(){
+  if(!P||!P.sl||!P.sl.q)return null;
+  return SLAYERS.find(x=>x.id===P.sl.q.id)||null;
+}
+
 function findNearestEnemy(allowSafe=false){
   if(!P)return null;
-  let best=null,bd=1e12;
+  const S=activeSlayerDef();
+  let bestSlayer=null,bdSlayer=1e12;
+  let bestAny=null,bdAny=1e12;
   for(const e of E){
     if(!e||e.dead||e.spawnT>0||e.vanish)continue;
     if(!allowSafe&&!TESTROOM.on&&Math.hypot(e.x-CIRC.x,e.y-CIRC.y)<SAFE)continue;
     const d=Math.hypot(e.x-P.x,e.y-P.y);
-    if(d<bd){bd=d;best=e}
+    if(S&&(e.type===S.bt||(S.types&&S.types.includes(e.type)))){
+      // Prioritize boss over regular slayer mobs if within 700px
+      const score=e.type===S.bt?d*0.35:d;
+      if(score<bdSlayer){bdSlayer=score;bestSlayer=e}
+    }
+    if(d<bdAny){bdAny=d;bestAny=e}
   }
-  return best;
+  if(bestSlayer&&bdSlayer<1400)return bestSlayer;
+  if(S&&autoCtrl.slayerOnly)return bestSlayer;
+  return bestAny;
 }
 
 function findNearestTree(){
@@ -7108,16 +7206,48 @@ function ensureWeaponSelected(){
   }
 }
 
+function depositAllCollectibles(){
+  if(!P)return 0;
+  let count=0;
+  const items=[...P.bag];
+  for(const it of items){
+    if(it&&isCollectible(it)){
+      const id=itemDisplayId(it);
+      if(!P.collection.some(x=>x&&itemDisplayId(x)===id)){
+        storeCollection(it);
+        count++;
+      }
+    }
+  }
+  if(count>0)toast(`已將 ${count} 件紀念品存入展櫃！`);
+  else toast('背包內沒有可新存入的紀念品');
+  if(typeof syncAutoUI==='function')syncAutoUI();
+  return count;
+}
+
+function countDepositableCollectibles(){
+  if(!P)return 0;
+  let n=0;
+  const seen=new Set((P.collection||[]).map(x=>itemDisplayId(x)));
+  for(const it of P.bag){
+    if(it&&isCollectible(it)){
+      const id=itemDisplayId(it);
+      if(!seen.has(id)){seen.add(id);n++}
+    }
+  }
+  return n;
+}
+
 function autoStep(dt){
   if(!P||state!=='play'){autoCtrl.atk=false;autoCtrl.aimAng=null;return null}
   if(autoCtrl.mode==='combat'){
-    if(P.hp<P.maxhp*0.45&&P.hpPot>0)usePot('hp');
+    if(P.hp<P.maxhp*0.48&&P.hpPot>0)usePot('hp');
     if(P.mp<P.maxmp*0.22&&P.mpPot>0)usePot('mp');
   }
   if(autoCtrl.mode==='walk'&&autoCtrl.target){
     autoCtrl.atk=false;autoCtrl.aimAng=null;
     const t=autoCtrl.target;
-    const st=steerTo(t.x,t.y,dt);
+    const st=steerTo(t.x,t.y,dt,true);
     if(st.dist<=t.range){
       const cb=t.onArrive;
       stopAuto(cb?null:('已抵達：'+t.label));
@@ -7128,14 +7258,20 @@ function autoStep(dt){
   }
   if(autoCtrl.mode==='combat'){
     ensureWeaponSelected();
-    const closeLoot=findNearestLoot(95);
-    if(closeLoot){const s=steerTo(closeLoot.x,closeLoot.y,dt);return{mx:s.mx,my:s.my}}
+    const closeLoot=findNearestLoot(115);
+    if(closeLoot){const s=steerTo(closeLoot.x,closeLoot.y,dt,false);return{mx:s.mx,my:s.my}}
+    const S=activeSlayerDef();
     let e=autoCtrl.focusEnemy;
-    if(!e||e.dead||e.vanish||e.spawnT>0)e=findNearestEnemy(true);
+    if(!e||e.dead||e.vanish||e.spawnT>0||(S&&autoCtrl.slayerOnly&&e.type!==S.bt&&!(S.types&&S.types.includes(e.type)))){
+      e=findNearestEnemy(true);
+    }
     if(!e){
       autoCtrl.atk=false;autoCtrl.aimAng=null;
-      const outX=CIRC.x+SAFE+240,outY=CIRC.y+120;
-      const s=steerTo(outX,outY,dt);
+      // Patrol Goblin/Slayer-friendly ring just outside safezone instead of running deep into Knight camp
+      const patrolAng=(T*0.28)%TAU;
+      const outX=CIRC.x+Math.cos(patrolAng)*(SAFE+210);
+      const outY=CIRC.y+Math.sin(patrolAng)*(SAFE+210);
+      const s=steerTo(outX,outY,dt,false);
       return{mx:s.mx,my:s.my};
     }
     autoCtrl.focusEnemy=e;
@@ -7152,8 +7288,8 @@ function autoStep(dt){
       P.dx=-dx/(d||1);P.dy=-dy/(d||1);
       acts.push('dash');
     }
-    if(d>250){const s=steerTo(e.x,e.y,dt);return{mx:s.mx,my:s.my}}
-    if(d<135){const s=steerTo(P.x-dx,P.y-dy,dt);return{mx:s.mx,my:s.my}}
+    if(d>250){const s=steerTo(e.x,e.y,dt,false);return{mx:s.mx,my:s.my}}
+    if(d<135){const s=steerTo(P.x-dx,P.y-dy,dt,false);return{mx:s.mx,my:s.my}}
     const strafeAng=Math.atan2(dy,dx)+Math.PI/2;
     return{mx:Math.cos(strafeAng)*0.55,my:Math.sin(strafeAng)*0.55};
   }
@@ -7165,14 +7301,14 @@ function autoStep(dt){
     autoCtrl.aimAng=Math.atan2(dy,dx);
     if(d<=150){autoCtrl.atk=true;return{mx:0,my:0}}
     autoCtrl.atk=false;
-    const s=steerTo(tgt.x,tgt.y,dt);
+    const s=steerTo(tgt.x,tgt.y,dt,false);
     return{mx:s.mx,my:s.my};
   }
   if(autoCtrl.mode==='loot'){
     autoCtrl.atk=false;autoCtrl.aimAng=null;
     const g=findNearestLoot(1400);
     if(!g){stopAuto('附近已無掉落物');return null}
-    const s=steerTo(g.x,g.y,dt);
+    const s=steerTo(g.x,g.y,dt,false);
     return{mx:s.mx,my:s.my};
   }
   return null;
@@ -7182,8 +7318,10 @@ function getLocationsList(){
   if(!P)return[];
   const list=[
     {id:'village_center',name:'起點村莊中心',x:CIRC.x,y:CIRC.y+70,kind:null,range:65},
-    {id:'hunt_east',name:'村外狩獵區 (東)',x:CIRC.x+SAFE+260,y:CIRC.y,kind:null,range:70},
-    {id:'hunt_north',name:'村外狩獵區 (北)',x:CIRC.x,y:CIRC.y-SAFE-260,kind:null,range:70},
+    {id:'hunt_west',name:'村外哥布林區 (西)',x:CIRC.x-SAFE-220,y:CIRC.y,kind:null,range:70},
+    {id:'hunt_south',name:'村外狩獵區 (南)',x:CIRC.x,y:CIRC.y+SAFE+220,kind:null,range:70},
+    {id:'hunt_east',name:'村外狩獵區 (東)',x:CIRC.x+SAFE+220,y:CIRC.y,kind:null,range:70},
+    {id:'hunt_north',name:'村外雪地區 (北)',x:CIRC.x,y:CIRC.y-SAFE-240,kind:null,range:70},
     {id:'smith',name:'鐵匠 格倫',x:NPCS[1].x,y:NPCS[1].y+28,kind:'smith',range:75},
     {id:'shop',name:'商人 莉娜',x:NPCS[2].x,y:NPCS[2].y+28,kind:'shop',range:75},
     {id:'slayer',name:'討伐者 洛克',x:NPCS[3].x,y:NPCS[3].y+28,kind:'slayer',range:75},
@@ -7228,7 +7366,7 @@ function goAndInteract(loc){
   style.textContent=`
     #auto-toggle-btn{position:fixed;top:10px;right:10px;z-index:9999;background:rgba(20,16,32,.92);color:#ffe27a;border:1.5px solid #8a74b8;border-radius:8px;padding:6px 12px;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}
     #auto-toggle-btn:hover{background:#2d2448}
-    #auto-hud{position:fixed;top:46px;right:10px;z-index:9998;width:276px;max-height:82vh;overflow-y:auto;background:rgba(16,13,26,.92);color:#eee8ff;border:1.5px solid #6b5a94;border-radius:10px;padding:10px;font:12px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+    #auto-hud{position:fixed;top:46px;right:10px;z-index:9998;width:280px;max-height:82vh;overflow-y:auto;background:rgba(16,13,26,.92);color:#eee8ff;border:1.5px solid #6b5a94;border-radius:10px;padding:10px;font:12px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
     #auto-hud.hidden{display:none}
     .ah-sec{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(140,120,190,.28)}
     .ah-sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
@@ -7240,6 +7378,7 @@ function goAndInteract(loc){
     .ah-btn{padding:6px 7px;border-radius:6px;border:1px solid #56487a;background:#261f3d;color:#f2ecff;font-size:12px;font-weight:600;cursor:pointer;text-align:center}
     .ah-btn:hover{background:#342b52}
     .ah-btn.on{background:#2f7a4d;border-color:#7fffb0;color:#fff}
+    .ah-btn.hi{background:#4d387a;border-color:#ffe27a;color:#ffe27a}
     .ah-btn.warn{background:#7a2e2e;border-color:#ff9090}
     .ah-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed rgba(140,120,190,.2)}
     .ah-row:last-child{border-bottom:none}
@@ -7296,20 +7435,23 @@ function goAndInteract(loc){
     const body=hud.querySelector('#ah-body');
     if(!body)return;
     if(autoCtrl.tab==='combat'){
+      const colN=countDepositableCollectibles();
       body.innerHTML=`
         <div class="ah-grid">
           <button class="ah-btn ${autoCtrl.mode==='combat'?'on':''}" data-act="mode-combat" type="button">⚔️ 自動打怪</button>
+          <button class="ah-btn ${autoCtrl.slayerOnly?'on':''}" data-act="slayeronly" type="button">🎯 優先討伐怪</button>
           <button class="ah-btn ${autoCtrl.mode==='tree'?'on':''}" data-act="mode-tree" type="button">🪓 自動砍樹</button>
           <button class="ah-btn ${autoCtrl.mode==='ore'?'on':''}" data-act="mode-ore" type="button">⛏️ 自動挖礦</button>
           <button class="ah-btn ${autoCtrl.mode==='flora'?'on':''}" data-act="mode-flora" type="button">🌿 自動採草</button>
           <button class="ah-btn ${autoCtrl.mode==='loot'?'on':''}" data-act="mode-loot" type="button">🧲 自動撿物</button>
           <button class="ah-btn ${autoCtrl.clickMove?'on':''}" data-act="clickmove" type="button">🖱️ 點地移動</button>
+          <button class="ah-btn ${colN>0?'hi':''}" data-act="storecol" type="button">🏛️ 存紀念品${colN>0?` (${colN})`:''}</button>
           <button class="ah-btn" data-act="wsk0" type="button">⚡ 武器技能1</button>
           <button class="ah-btn" data-act="wsk1" type="button">⚡ 武器技能2</button>
           <button class="ah-btn" data-act="dash" type="button">💨 閃避衝刺</button>
+          <button class="ah-btn" data-act="bag" type="button">🎒 打開背包</button>
           <button class="ah-btn" data-act="hpot" type="button">❤️ 喝血藥水</button>
           <button class="ah-btn" data-act="mpot" type="button">💙 喝魔藥水</button>
-          <button class="ah-btn" data-act="bag" type="button">🎒 打開背包</button>
         </div>
       `;
     }else if(autoCtrl.tab==='nav'){
@@ -7347,7 +7489,9 @@ function goAndInteract(loc){
     const act=b.dataset.act;
     if(act){
       if(act.startsWith('mode-'))setAutoMode(act.slice(5));
+      else if(act==='slayeronly'){autoCtrl.slayerOnly=!autoCtrl.slayerOnly;toast('優先討伐目標：'+(autoCtrl.slayerOnly?'開啟':'關閉'));renderAutoBody()}
       else if(act==='clickmove'){autoCtrl.clickMove=!autoCtrl.clickMove;toast('點地移動：'+(autoCtrl.clickMove?'開啟':'關閉'));renderAutoBody()}
+      else if(act==='storecol'){depositAllCollectibles()}
       else if(act==='bag'){if(state==='play')openBag();else if(state==='equip')closeBag()}
       else if(state==='play'&&P){acts.push(act)}
       return;
@@ -7386,6 +7530,8 @@ function goAndInteract(loc){
       stEl.innerHTML=`<div>狀態: <b>${state}</b></div><div>模式: <b>${modeLabel}</b></div>`;
     }else{
       const inSafe=Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<SAFE;
+      const S=activeSlayerDef();
+      const slTxt=P.sl&&P.sl.q&&S?`${S.name} (${Math.floor(P.sl.q.progXP||0)})`:'無';
       stEl.innerHTML=`
         <div>狀態: <b>${state}</b></div><div>自動: <b style="color:#7fffb0">${modeLabel}</b></div>
         <div>等級: <b>Lv.${P.lv|0}</b></div><div>區域: <b>${inSafe?'安全村莊':'野外冒險'}</b></div>
@@ -7393,7 +7539,7 @@ function goAndInteract(loc){
         <div>魔力: <b style="color:#8ac4ff">${Math.ceil(P.mp)}/${Math.ceil(P.maxmp)}</b></div>
         <div>金幣: <b style="color:#ffe27a">${P.gold|0}</b></div>
         <div>寶石: <b style="color:#d4a6ff">${P.gems|0}</b></div>
-        <div>座標: <b>${P.x|0}, ${P.y|0}</b></div>
+        <div>討伐: <b>${slTxt}</b></div>
         <div>血/魔藥: <b>${P.hpPot|0} / ${P.mpPot|0}</b></div>
       `;
     }
@@ -7419,3 +7565,4 @@ requestAnimationFrame(frame);
 </script>
 
 </body></html>
+```
