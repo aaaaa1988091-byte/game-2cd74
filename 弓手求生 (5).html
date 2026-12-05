@@ -6947,7 +6947,7 @@ gbtn=function(x,y,w,h,t,k,f){btnBody(x,y,w,h,t,19,k?'#4a2a00':'#18400a',1,a=>{co
   if(a.v>.01){ctx.globalAlpha=.22*a.v;rb(x,y,w,h,6,'#fff',false);ctx.globalAlpha=1}if(a.p>.01){ctx.globalAlpha=.18*a.p;rb(x,y,w,h,6,'#000',false);ctx.globalAlpha=1}});EQ.hits.push({x,y,w,h,f})};
 
 
-/* ===== 半自動控制與 AI 輔助操作層 (v2: A*尋路 + 討伐優先 + 紀念品展櫃) ===== */
+/* ===== 半自動控制與 AI 輔助操作層 (v3: 斷點防護 + 危急自動回村 + 討伐完成自動返航 + 戰中自動撿物) ===== */
 const autoCtrl={
   mode:'idle', // 'idle' | 'walk' | 'combat' | 'tree' | 'ore' | 'flora' | 'loot'
   active:false,
@@ -6955,10 +6955,10 @@ const autoCtrl={
   aimAng:null,
   target:null, // {x,y,label,onArrive,range}
   path:[],     // [{x,y}, ...]
-  pathKey:'',
   focusEnemy:null,
   clickMove:false,
   slayerOnly:true,
+  autoRetreat:true,
   avoidAng:0,
   avoidT:0,
   lastCheckX:0,
@@ -7114,11 +7114,13 @@ function steerTo(tx,ty,dt,usePath=false){
   return{mx:Math.cos(ang),my:Math.sin(ang),dist};
 }
 
-function currentArrowTier(){
-  if(!P)return 1;
+function currentArrowInfo(){
+  if(!P)return{tier:1,count:0};
   const ammo=findAmmoIn(P.bag);
   const info=ARROW_INFO[ammo&&ammo.pot];
-  return info?info.tier:1;
+  let total=0;
+  for(const it of P.bag){if(it&&ARROW_INFO[it.pot])total+=(it.n|0)}
+  return{tier:info?info.tier:1,count:total};
 }
 
 function activeSlayerDef(){
@@ -7136,7 +7138,6 @@ function findNearestEnemy(allowSafe=false){
     if(!allowSafe&&!TESTROOM.on&&Math.hypot(e.x-CIRC.x,e.y-CIRC.y)<SAFE)continue;
     const d=Math.hypot(e.x-P.x,e.y-P.y);
     if(S&&(e.type===S.bt||(S.types&&S.types.includes(e.type)))){
-      // Prioritize boss over regular slayer mobs if within 700px
       const score=e.type===S.bt?d*0.35:d;
       if(score<bdSlayer){bdSlayer=score;bestSlayer=e}
     }
@@ -7162,7 +7163,7 @@ function findNearestTree(){
 
 function findNearestOre(){
   if(!P)return null;
-  const tier=currentArrowTier();
+  const tier=currentArrowInfo().tier;
   let best=null,bd=1e12;
   for(let i=0;i<ORES.length;i+=2){
     const ox=ORES[i],oy=ORES[i+1];
@@ -7238,14 +7239,52 @@ function countDepositableCollectibles(){
   return n;
 }
 
+function triggerSafeRetreat(reason,goSlayer=false){
+  if(!P||state!=='play')return;
+  // Pick up any very close loot first only if safe; otherwise retreat immediately
+  if(goSlayer){
+    autoWalkTo(NPCS[3].x,NPCS[3].y+28,reason||'討伐完成，返回討伐者領獎',()=>{openNpc('slayer')},75);
+  }else{
+    autoWalkTo(CIRC.x,CIRC.y+70,reason||'危急自動回村法陣',null,65);
+  }
+}
+
 function autoStep(dt){
   if(!P||state!=='play'){autoCtrl.atk=false;autoCtrl.aimAng=null;return null}
-  if(autoCtrl.mode==='combat'){
-    if(P.hp<P.maxhp*0.48&&P.hpPot>0)usePot('hp');
-    if(P.mp<P.maxmp*0.22&&P.mpPot>0)usePot('mp');
+  const inSafe=Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<SAFE-40;
+  const arrows=currentArrowInfo().count;
+
+  // Auto potion safety across ALL active auto modes
+  if(P.hp<P.maxhp*0.50&&P.hpPot>0)usePot('hp');
+  if(P.mp<P.maxmp*0.22&&P.mpPot>0)usePot('mp');
+
+  // Auto-retreat reflex to protect the player during AI think gaps
+  if(autoCtrl.autoRetreat&&autoCtrl.mode!=='walk'){
+    if(autoCtrl.mode==='combat'&&P.sl&&P.sl.q&&P.sl.q.phase==='done'){
+      // Grab nearby drops within 220px if safe before walking back, or retreat if low HP
+      const drop=P.hp>P.maxhp*0.45?findNearestLoot(220):null;
+      if(drop){const s=steerTo(drop.x,drop.y,dt,false);return{mx:s.mx,my:s.my}}
+      triggerSafeRetreat('討伐完成！自動回村找洛克領獎',true);
+      return{mx:0,my:0};
+    }
+    if(!inSafe&&P.hp<P.maxhp*0.32&&P.hpPot<=0){
+      triggerSafeRetreat('血量危急且無紅藥！自動撤回村莊法陣',false);
+      return{mx:0,my:0};
+    }
+    if(!inSafe&&autoCtrl.mode==='combat'&&arrows<=10){
+      triggerSafeRetreat('箭矢即將耗盡！自動回村補充',false);
+      return{mx:0,my:0};
+    }
   }
+
   if(autoCtrl.mode==='walk'&&autoCtrl.target){
     autoCtrl.atk=false;autoCtrl.aimAng=null;
+    // Dash away if an enemy gets right in our face while retreating!
+    const nearThreat=findNearestEnemy(true);
+    if(nearThreat&&Math.hypot(nearThreat.x-P.x,nearThreat.y-P.y)<75&&P.dch>0&&P.dash<=0){
+      const dx=P.x-nearThreat.x,dy=P.y-nearThreat.y,dl=Math.hypot(dx,dy)||1;
+      P.dx=dx/dl;P.dy=dy/dl;acts.push('dash');
+    }
     const t=autoCtrl.target;
     const st=steerTo(t.x,t.y,dt,true);
     if(st.dist<=t.range){
@@ -7256,10 +7295,19 @@ function autoStep(dt){
     }
     return{mx:st.mx,my:st.my};
   }
+
   if(autoCtrl.mode==='combat'){
     ensureWeaponSelected();
-    const closeLoot=findNearestLoot(115);
-    if(closeLoot){const s=steerTo(closeLoot.x,closeLoot.y,dt,false);return{mx:s.mx,my:s.my}}
+    // Auto-loot drops up to 240px when no enemy is dangerously close (>115px), or up to 110px anytime
+    const nearAny=findNearestEnemy(true);
+    const threatDist=nearAny?Math.hypot(nearAny.x-P.x,nearAny.y-P.y):9999;
+    const lootRange=threatDist>130?260:105;
+    const closeLoot=findNearestLoot(lootRange);
+    if(closeLoot){
+      autoCtrl.atk=false;
+      const s=steerTo(closeLoot.x,closeLoot.y,dt,false);
+      return{mx:s.mx,my:s.my};
+    }
     const S=activeSlayerDef();
     let e=autoCtrl.focusEnemy;
     if(!e||e.dead||e.vanish||e.spawnT>0||(S&&autoCtrl.slayerOnly&&e.type!==S.bt&&!(S.types&&S.types.includes(e.type)))){
@@ -7267,7 +7315,6 @@ function autoStep(dt){
     }
     if(!e){
       autoCtrl.atk=false;autoCtrl.aimAng=null;
-      // Patrol Goblin/Slayer-friendly ring just outside safezone instead of running deep into Knight camp
       const patrolAng=(T*0.28)%TAU;
       const outX=CIRC.x+Math.cos(patrolAng)*(SAFE+210);
       const outY=CIRC.y+Math.sin(patrolAng)*(SAFE+210);
@@ -7293,6 +7340,7 @@ function autoStep(dt){
     const strafeAng=Math.atan2(dy,dx)+Math.PI/2;
     return{mx:Math.cos(strafeAng)*0.55,my:Math.sin(strafeAng)*0.55};
   }
+
   if(autoCtrl.mode==='tree'||autoCtrl.mode==='ore'||autoCtrl.mode==='flora'){
     ensureWeaponSelected();
     const tgt=autoCtrl.mode==='tree'?findNearestTree():autoCtrl.mode==='ore'?findNearestOre():findNearestFlora();
@@ -7304,10 +7352,15 @@ function autoStep(dt){
     const s=steerTo(tgt.x,tgt.y,dt,false);
     return{mx:s.mx,my:s.my};
   }
+
   if(autoCtrl.mode==='loot'){
     autoCtrl.atk=false;autoCtrl.aimAng=null;
     const g=findNearestLoot(1400);
-    if(!g){stopAuto('附近已無掉落物');return null}
+    if(!g){
+      // If in danger outside safezone, switch to combat instead of standing idle!
+      if(!inSafe){autoCtrl.mode='combat';toast('撿取完畢，自動切回戰鬥護衛');return{mx:0,my:0}}
+      stopAuto('附近已無掉落物');return null;
+    }
     const s=steerTo(g.x,g.y,dt,false);
     return{mx:s.mx,my:s.my};
   }
@@ -7400,7 +7453,7 @@ function goAndInteract(loc){
   hud.innerHTML=`
     <div class="ah-sec">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-        <strong style="color:#ffe27a;font-size:13px;">弓手求生 · 半自動面板</strong>
+        <strong style="color:#ffe27a;font-size:13px;">弓手求生 · 半自動面板 v3</strong>
         <button id="ah-stop-btn" class="ah-mini" style="background:#7a2e2e;color:#fff;border-color:#ff9999" type="button">⏹ 停止</button>
       </div>
       <div class="ah-stat" id="ah-status">載入中...</div>
@@ -7440,16 +7493,16 @@ function goAndInteract(loc){
         <div class="ah-grid">
           <button class="ah-btn ${autoCtrl.mode==='combat'?'on':''}" data-act="mode-combat" type="button">⚔️ 自動打怪</button>
           <button class="ah-btn ${autoCtrl.slayerOnly?'on':''}" data-act="slayeronly" type="button">🎯 優先討伐怪</button>
+          <button class="ah-btn ${autoCtrl.autoRetreat?'on':''}" data-act="autoretreat" type="button">🛡️ 危急自動回村</button>
+          <button class="ah-btn ${colN>0?'hi':''}" data-act="storecol" type="button">🏛️ 存紀念品${colN>0?` (${colN})`:''}</button>
           <button class="ah-btn ${autoCtrl.mode==='tree'?'on':''}" data-act="mode-tree" type="button">🪓 自動砍樹</button>
           <button class="ah-btn ${autoCtrl.mode==='ore'?'on':''}" data-act="mode-ore" type="button">⛏️ 自動挖礦</button>
           <button class="ah-btn ${autoCtrl.mode==='flora'?'on':''}" data-act="mode-flora" type="button">🌿 自動採草</button>
           <button class="ah-btn ${autoCtrl.mode==='loot'?'on':''}" data-act="mode-loot" type="button">🧲 自動撿物</button>
           <button class="ah-btn ${autoCtrl.clickMove?'on':''}" data-act="clickmove" type="button">🖱️ 點地移動</button>
-          <button class="ah-btn ${colN>0?'hi':''}" data-act="storecol" type="button">🏛️ 存紀念品${colN>0?` (${colN})`:''}</button>
+          <button class="ah-btn" data-act="bag" type="button">🎒 打開背包</button>
           <button class="ah-btn" data-act="wsk0" type="button">⚡ 武器技能1</button>
           <button class="ah-btn" data-act="wsk1" type="button">⚡ 武器技能2</button>
-          <button class="ah-btn" data-act="dash" type="button">💨 閃避衝刺</button>
-          <button class="ah-btn" data-act="bag" type="button">🎒 打開背包</button>
           <button class="ah-btn" data-act="hpot" type="button">❤️ 喝血藥水</button>
           <button class="ah-btn" data-act="mpot" type="button">💙 喝魔藥水</button>
         </div>
@@ -7490,6 +7543,7 @@ function goAndInteract(loc){
     if(act){
       if(act.startsWith('mode-'))setAutoMode(act.slice(5));
       else if(act==='slayeronly'){autoCtrl.slayerOnly=!autoCtrl.slayerOnly;toast('優先討伐目標：'+(autoCtrl.slayerOnly?'開啟':'關閉'));renderAutoBody()}
+      else if(act==='autoretreat'){autoCtrl.autoRetreat=!autoCtrl.autoRetreat;toast('危急自動回村：'+(autoCtrl.autoRetreat?'開啟':'關閉'));renderAutoBody()}
       else if(act==='clickmove'){autoCtrl.clickMove=!autoCtrl.clickMove;toast('點地移動：'+(autoCtrl.clickMove?'開啟':'關閉'));renderAutoBody()}
       else if(act==='storecol'){depositAllCollectibles()}
       else if(act==='bag'){if(state==='play')openBag();else if(state==='equip')closeBag()}
@@ -7531,7 +7585,8 @@ function goAndInteract(loc){
     }else{
       const inSafe=Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<SAFE;
       const S=activeSlayerDef();
-      const slTxt=P.sl&&P.sl.q&&S?`${S.name} (${Math.floor(P.sl.q.progXP||0)})`:'無';
+      const slTxt=P.sl&&P.sl.q&&S?`${S.name} (${P.sl.q.phase==='done'?'可領獎!':Math.floor(P.sl.q.progXP||0)})`:'無';
+      const arrN=currentArrowInfo().count;
       stEl.innerHTML=`
         <div>狀態: <b>${state}</b></div><div>自動: <b style="color:#7fffb0">${modeLabel}</b></div>
         <div>等級: <b>Lv.${P.lv|0}</b></div><div>區域: <b>${inSafe?'安全村莊':'野外冒險'}</b></div>
@@ -7540,7 +7595,7 @@ function goAndInteract(loc){
         <div>金幣: <b style="color:#ffe27a">${P.gold|0}</b></div>
         <div>寶石: <b style="color:#d4a6ff">${P.gems|0}</b></div>
         <div>討伐: <b>${slTxt}</b></div>
-        <div>血/魔藥: <b>${P.hpPot|0} / ${P.mpPot|0}</b></div>
+        <div>箭 / 藥: <b>${arrN} / ${P.hpPot|0}</b></div>
       `;
     }
     if(state==='title'||state==='dead'){
