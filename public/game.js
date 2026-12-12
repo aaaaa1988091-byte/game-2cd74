@@ -24,7 +24,7 @@ let Z=1.4,WV=740,WH=340,S=1,VW=1040,VH=480,DPR=1,rect={left:0,top:0,width:1,heig
 function resize(){
   rect=cv.getBoundingClientRect();if(!(rect.width>0&&rect.height>0))rect={left:0,top:0,width:700,height:480};const _mobDpr=(typeof touchMode!=='undefined'&&touchMode)||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||'');const _dprMode=(typeof PERF!=='undefined'&&PERF.dpr)|0;DPR=_dprMode===1?1:Math.min(window.devicePixelRatio||1,_dprMode===2?2.5:(_mobDpr?1.5:2));
   cv.width=Math.round(rect.width*DPR);cv.height=Math.round(rect.height*DPR);
-  S=Math.min(rect.height/480,rect.width/700);VW=rect.width/S;VH=rect.height/S;WV=VW/Z;WH=VH/Z;
+  Z=_mobDpr?1.75:1.4;S=_mobDpr?Math.min(1.25,Math.min(rect.height/440,rect.width/540)):Math.min(rect.height/480,rect.width/700);VW=rect.width/S;VH=rect.height/S;WV=VW/Z;WH=VH/Z;
   vig=ctx.createRadialGradient(VW/2,VH*.55,VH*.25,VW/2,VH*.55,Math.max(VW,VH)*.65);
   vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,.62)');
 }
@@ -1240,12 +1240,23 @@ function interactWorldClick(p){
   return true;
 }
 const heldSideMouseButtons=new Set();
+let _sideBtnGuardAt=0,_histGuardReady=false;
+for(const _ev of ['mousedown','mouseup','auxclick','click']){
+  addEventListener(_ev,e=>{if(e.button===3||e.button===4){_sideBtnGuardAt=performance.now();e.preventDefault()}},{capture:true,passive:false});
+}
+addEventListener('popstate',()=>{
+  if(state==='play'||(performance.now()-_sideBtnGuardAt<800)){
+    try{history.pushState({archerGuard:1},'')}catch(_){}
+    toast('已攔截瀏覽器上一頁（滑鼠側鍵）');
+  }
+});
 cv.addEventListener('pointerdown',e=>{if(document.activeElement!==cv)try{cv.focus({preventScroll:true})}catch(_){cv.focus()}
+  if(!_histGuardReady){_histGuardReady=true;try{history.pushState({archerGuard:1},'')}catch(_){}}
   e.preventDefault();
   // Mouse side buttons are PointerEvent.button 3 (back) and 4 (forward).
   // Handle them here: preventDefault on this pointerdown suppresses the
   // compatibility mousedown event, so a separate mousedown listener cannot work.
-  if(e.pointerType==='mouse'&&(e.button===3||e.button===4)){
+  if(e.pointerType==='mouse'&&(e.button===3||e.button===4)){_sideBtnGuardAt=performance.now();
     try{cv.setPointerCapture(e.pointerId)}catch(_){}
     if(!heldSideMouseButtons.has(e.button)){
       heldSideMouseButtons.add(e.button);
@@ -9091,7 +9102,7 @@ function skillTab(){
  });
  scrEnd(sa);
 }
-function setTab(){const px=EQ.shell.px,py=64,pw=EQ.shell.pw,m=px+pw/2,bw=Math.min(200,Math.floor((pw-38)/2)),x1=m-bw-5,x2=m+5;uiFrame(px,py,pw,VH-112);txt('選項',px+16,py+22,15,'#e8c46a','left','#000',3);
+function setTab(){const px=EQ.shell.px,py=64,pw=EQ.shell.pw,m=px+pw/2,bw=Math.min(200,Math.floor((pw-38)/2)),x1=m-bw-5,x2=m+5;uiFrame(px,py,pw,VH-112);txt('選項',px+16,py+22,15,'#e8c46a','left','#000',3);ebtn(px+pw-182,py+8,80,24,'全螢幕',()=>{if(window.toggleGameFullscreen)window.toggleGameFullscreen();sfx('pot')});ebtn(px+pw-96,py+8,80,24,'百科',()=>{EQ.wikiNotice=true;sfx('pot')});
   ebtn(x1,py+36,bw,32,'繼續遊戲',()=>{state='play'});
   ebtn(x2,py+36,bw,32,'音效：'+(muted?'關':'開'),()=>{muted=!muted});
   ebtn(x1,py+74,bw,32,'目標資訊：'+(INFO_ON?'開':'關'),()=>{INFO_ON=!INFO_ON;try{localStorage.setItem('archer_info_v1',INFO_ON?'1':'0')}catch(_){}});
@@ -9797,7 +9808,7 @@ function drawEquip(){
   ctx.fillStyle='rgba(8,6,16,.74)';ctx.fillRect(0,0,VW,VH);EQ.hits=[];
   uiPill(VW-330,10,112,34,fmtN(P.gems),true);
   uiPill(VW-210,10,136,34,fmtG(P.gold),false);
-  uiClose(VW-30,30,()=>{EQ.payShopAlert=null;state='play'});
+  uiClose(VW-30,30,()=>{EQ.payShopAlert=null;EQ.wikiNotice=false;state='play'});
   {const _n=performance.now(),_dt=Math.min(.05,Math.max(0,(_n-(EQ._shAt||_n))/1000)),_snap=!EQ._shAt||_n-EQ._shAt>400||EQ.shL==null;EQ._shAt=_n;
    let _tw,_tl;
    if(EQ.tab==='bag'){_tw=262;_tl=(SIDE.bag&&SIDE.bag.open)?16:Math.round((VW-(68+_tw))/2)}
@@ -9811,6 +9822,7 @@ function drawEquip(){
   if(_selOk)drawPop(EQ.sel,EQ.sel._shopPreview?{act:{label:'立即付費 67$',f:triggerPayShopJoke}}:undefined);else EQ.sel=null;
   if(EQ.dn&&EQ.dn.drag){ctx.globalAlpha=.85;tile(EQ.dp.x-28,EQ.dp.y-28,56,EQ.dn.h.it,true);ctx.globalAlpha=1}
   if(EQ.payShopAlert){EQ.hits=[];ctx.fillStyle='rgba(0,0,0,.58)';ctx.fillRect(0,0,VW,VH);const mw=280,mh=132,mx=(VW-mw)/2,my=(VH-mh)/2;uiFrame(mx,my,mw,mh);fitW(EQ.payShopAlert,VW/2,my+46,18,'#ffe27a','center','#000',3,mw-32);ebtn(VW/2-52,my+mh-46,104,32,'確定',()=>{EQ.payShopAlert=null;sfx('pot')})}
+  if(EQ.wikiNotice){EQ.hits=[];ctx.fillStyle='rgba(0,0,0,.58)';ctx.fillRect(0,0,VW,VH);const mw=280,mh=148,mx=(VW-mw)/2,my=(VH-mh)/2;uiFrame(mx,my,mw,mh);txt('百科',VW/2,my+32,16,'#e8c46a','center','#000',3);txt('開發中',VW/2,my+72,18,'#ffe27a','center','#000',3);ebtn(VW/2-52,my+mh-46,104,32,'確定',()=>{EQ.wikiNotice=false;sfx('pot')})}
   if(performance.now()<EQ.mt){rb(VW/2-150,VH-34,300,26,8,'rgba(0,0,0,.7)',false);txt(EQ.msg,VW/2,VH-21,13,'#ffe9a0','center','#000',4)}}
 /* ---------- render ---------- */
 function render(){
