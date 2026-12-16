@@ -15,7 +15,7 @@ const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(
 const UI={bg:'#171421',panel:'#252033',panel2:'#302940',panel3:'#1d1929',line:'#514565',lineSoft:'#40364f',gold:'#e8c46a',text:'#f4efff',muted:'#b8aecb',good:'#83d99a',bad:'#ff8e87',accent:'#a98be8'};
 function uiDivider(x,y,w){ctx.fillStyle=UI.lineSoft;ctx.fillRect(x,y,w,1)}
 const _P2D=new Map();const p2d=d=>{let p=_P2D.get(d);if(!p){p=new Path2D(d);if(_P2D.size>900)_P2D.clear();_P2D.set(d,p)}return p};
-const cv=document.getElementById('c');cv.tabIndex=0;cv.style.outline='none';cv.style.touchAction='none';let ctx=cv.getContext('2d');_AM.setCtx(ctx);_AM.setCtx(ctx);const TMP=document.createElement('canvas'),TX=TMP.getContext('2d');let lastHS=0,bagBtn={x:26,y:176,r:17};
+const cv=document.getElementById('c');cv.tabIndex=0;cv.style.outline='none';cv.style.touchAction='none';const MAIN_CTX=cv.getContext('2d',{alpha:false})||cv.getContext('2d');let ctx=MAIN_CTX;_AM.setCtx(ctx);const TMP=document.createElement('canvas'),TX=TMP.getContext('2d');let lastHS=0,bagBtn={x:26,y:176,r:17};
 const FONT="'PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei','Heiti TC',sans-serif";
 const NUMF="Impact,'Arial Black','Noto Sans TC',sans-serif";
 const MW=3400,MH=3400,WALL=84,BOSS_T=90,SHOOT_SLOW=0,RECOIL=10, /* recoil: backward kick speed per shot (px/s); it decays fast, ~6px push per shot */ DIFF={spd:1.18,dmg:1.08,spawn:1.0,cap:1.08}; /* difficulty multipliers: enemy speed / damage / spawn interval / max enemies */
@@ -164,6 +164,16 @@ function bankHouse(){
   +win(82,74,22,18,'#9ad4e8')+LN('M88 74V92M93 74V92M98 74V92','#3a404c',1.8,.85)
   +R(114,98,16,14,2,'#9aa4b0',2.6)+C(122,105,2.5,'#ffd24a',1.4)+bushS(12,112)+bushS(132,112);
  return def(142,122,116,o)}
+function jewelerHouse(){
+ let o=SH(72,116,62,7)+brick(20,58,102,54,'#d9cde6','#efe6f8')+stoneBand(18,102,106,10)
+  +timber(20,58,7,52)+timber(115,58,7,52)+timber(20,58,102,5)
+  +roof(4,138,68,28,108,18,{m:'#6c3a8a',d:'#4a2362',l:'#9258b8'})
+  +R(52,36,38,16,3,'#2a183b',2.8)+P('M71 21L80 30L71 39L62 30Z','#d67aff',2.6)+P('M71 24L76 30L71 36L66 30Z','#f2c8ff',0)
+  +door(38,68,24,44)+R(36,66,28,4,1,'#d4a438',2.2)
+  +win(76,72,30,22,'#221636')+P('M82 88L86 78L90 88Z','#ff5a4a',1.8)+P('M91 88L95 76L99 88Z','#6dff7a',1.8)+P('M87 90L91 81L95 90Z','#6ad8ff',1.8)
+  +R(74,94,34,5,1,'#9a6a38',2.4)
+  +R(110,94,18,18,2,'#6e5684',2.6)+P('M114 94L119 82L124 94Z','#c87aff',2.2)+P('M120 94L124 85L127 94Z','#7fe8ff',2)+bushS(12,112)+bushS(132,112);
+ return def(142,122,116,o)}
 function shopHouse(){let aw='';const id='aw'+(UID++),d='M64 66H132L136 86Q132 92 128 86Q124 92 120 86Q116 92 112 86Q108 92 104 86Q100 92 96 86Q92 92 88 86Q84 92 80 86Q76 92 72 86Q68 92 64 86Z';
  aw=`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#fff"/><g clip-path="url(#${id})">`+[0,1,2,3,4,5].map(i=>`<path d="M${64+i*13} 66h6.5l2 24h-6.5Z" fill="#d8403a"/>`).join('')+`</g><path d="${d}" fill="none" ${st(3.2)}/>`;
  let o=SH(72,116,62,7)+chim(86,8,15,30)+timber(18,60,90,52)+R(18,60,90,52,3,'#f4e3bc',3.4)+timber(18,58,8,54)+timber(18,58,90,5)+timber(18,96,90,5)+LN('M26 90L40 64','#241a20',7)+LN('M26 90L40 64','#9a6a38',3.6)
@@ -232,7 +242,7 @@ return{
  oreStone:()=>rock('#cdd2da','#a4a9b2','#7e848e'),oreCoal:()=>rock('#8a8896','#585664','#363442',Object.assign([[28,30,3.6],[46,34,3],[40,22,2.6]],{col:'#d8d6e8'})),oreCopper:()=>crystals({a:'#ffb27a',b:'#d9692f',c:'#8a3a14',d:'#ffe0c4'}),oreIron:()=>crystals(PAL.blue),oreGold:()=>crystals({a:'#fff2a0',b:'#ffd23a',c:'#c28a10',d:'#fffbe0'}),oreDiamond:()=>crystals({a:'#c8fbff',b:'#4ad8f0',c:'#1a98b8',d:'#ffffff'}),orePurple:()=>crystals(PAL.purple),
  chunkStone:()=>chunk(GRAYP),chunkCoal:()=>chunk(COALP),chunkCopper:()=>chunk({a:'#ffb27a',b:'#d9692f',c:'#8a3a14',d:'#ffe0c4'}),chunkIron:()=>chunk(PAL.blue),chunkGoldOre:()=>chunk({a:'#fff2a0',b:'#ffd23a',c:'#c28a10',d:'#fffbe0'}),chunkDiamond:()=>chunk({a:'#c8fbff',b:'#4ad8f0',c:'#1a98b8',d:'#ffffff'}),chunkPurple:()=>chunk(PAL.purple),matFiber:()=>def(40,36,33,SH(20,33,14,3)+P('M9 32Q4 18 8 6Q15 18 16 32Z','#7bd45a',2.6)+P('M24 32Q27 18 33 7Q35 20 31 32Z','#4cc43a',2.6)+P('M14 32Q15 14 21 3Q27 15 26 32Z','#a8f458',2.6)+PN('M19 28Q19 16 21 8Q22 16 22 28Z','#d8ff9a',.7)+P('M10 23Q20 28 30 23L30 28Q20 33 10 28Z','#c8a060',2.2)+LN('M12 25Q20 29 28 25','#f0d8a0',1.4,.8)),matPetal:()=>def(40,36,33,SH(20,33,15,3)+P('M8 25Q3 12 14 7Q22 14 16 27Q11 29 8 25Z','#ff9ac8',2.6)+P('M22 27Q17 12 28 7Q37 14 31 27Q26 30 22 27Z','#ff7aaa',2.6)+P('M13 31Q11 20 21 15Q30 22 25 32Q18 35 13 31Z','#ffc2de',2.6)+LN('M11 12Q13 9 16 10','#ffffff',1.6,.75)+LN('M26 12Q28 9 31 10','#ffffff',1.6,.75)+LN('M17 22Q19 19 22 19','#ffffff',1.6,.8)),chunkGold:chunkRockGold,
  log,crate,barrel,cart,fence,rope,sign,
- houseBlue,houseRed,shopHouse,bankHouse,stall,smithy,windmillBody,windmillBlades,tower,wallBlock,wallGate,castle,watchtower,mine,
+ houseBlue,houseRed,shopHouse,bankHouse,jewelerHouse,stall,smithy,windmillBody,windmillBlades,tower,wallBlock,wallGate,castle,watchtower,mine,
  houseGreen:()=>house({m:'#3f9a5e',d:'#2a7446',l:'#62bd82'},'#f6ead0',{dx:40,wx:84,glass:'#ffe6a0',box:1}),
  houseOrange:()=>house({m:'#d98a3c',d:'#a9602a',l:'#f4b062'},'#f4e3bc',{dx:40,wx:84,glass:'#ffe6a0',extra:crate2(116,108)}),
  vacA:()=>house({m:'#8a6a56',d:'#664b3b',l:'#a98c76'},'#e9dcc0',{dx:40,wx:84,glass:'#4a5060'}),
@@ -306,13 +316,14 @@ const TYPES={
  stonegolem:{n:'花崗石魔像',hp:82,r:16.5,sp:44,dmg:19,xp:30,gold:[36,68],elite:true},
  crystalrock:{n:'晶核岩怪',hp:36,r:12.5,sp:54,dmg:14,xp:22,gold:[24,46]},
 };
-const CDMAX={dash:2.5},dcd=()=>CDMAX.dash*P.cdr;
+const CDMAX={dash:2.5},dcd=()=>Math.max(.35,CDMAX.dash*(P?P.cdr:1)-(typeof activeWingBonus==='function'&&activeWingBonus()?.5:0));
 /* ---------- Status effects (Minecraft-style potion effects) ----------
    All timed buffs/debuffs go through EFFECT_DEFS/addEffect. mods are aggregated into P.effM:
    move = +speed fraction, slow = walk-only slow fraction, dmg = +damage fraction, taken = damage-taken delta. */
 const EFFECT_DEFS=Object.freeze({
  swift:{n:'加速',good:1,max:10,col:'#7fe0ff',mods:l=>({move:.15*l}),desc:l=>'移動速度 +'+15*l+'%'},
  retreat:{n:'以退為進',good:1,max:2,col:'#ffb04a',mods:l=>({dmg:l>=2?.5:.2}),desc:l=>'造成的傷害 +'+(l>=2?50:20)+'%'},
+ rage:{n:'怒火',good:1,max:1,col:'#ff4d4d',mods:()=>({dmg:.5}),desc:()=>'造成的傷害 +50%'},
  oath_ward:{n:'守誓護盾',good:1,max:1,col:'#ffe27a',mods:()=>({taken:-.28}),desc:()=>'受到的傷害 -28%'},
  chill:{n:'霜凍',good:0,max:1,col:'#9fe8ff',mods:()=>({slow:.32}),desc:()=>'移動速度 -32%'},
  focus:{n:'凝神',good:1,max:3,col:'#ffd7a0',mods:l=>({dmg:.06*l}),desc:l=>'造成的傷害 +'+6*l+'%（站定不動 1 秒後獲得，移動後 0.5 秒消失）'},
@@ -373,12 +384,13 @@ function infoTarget(){
   for(const ls of LUANSHAN_STELES){const d=Math.hypot(mx-ls.x,my-(ls.y-14));if(d<=26&&d<bd){bd=d;best={kind:'luanshan_stele',ent:ls,pos:ls}}}
   for(const bs of BERSERK_STELES){const d=Math.hypot(mx-bs.x,my-(bs.y-14));if(d<=26&&d<bd){bd=d;best={kind:'berserk_stele',ent:bs,pos:bs}}}
   for(const sp of SAPLINGS){const d=Math.hypot(mx-sp.x,my-(sp.y-10));if(d<=22&&d<bd){bd=d;best={kind:'sapling',ent:sp,pos:sp}}}
+  for(const cr of CROPS){const d=Math.hypot(mx-cr.x,my-(cr.y-10));if(d<=22&&d<bd){bd=d;best={kind:'crop',ent:cr,pos:cr}}}
   return best}
 function infoRows(t){
   if(t.kind==='mob'){const e=t.e,rows=[],kind=e.boss?'頭目':e.eliteMob?'菁英':e.elite?'精英':'一般';
     rows.push(['類型',kind,e.boss?'#ffd45a':e.elite?'#ffb86a':'#e6e0f5'],['攻擊力',String(Math.round(e.dmg)),'#ff9a8a'],['移動速度',String(Math.round(e.sp)),'#e6e0f5']);
     if(e.heldWeapon)rows.push(['持有武器',itemDisplayName(e.heldWeapon)+' ('+(QN[e.heldWeapon.q|0]||'common')+')',QC[e.heldWeapon.q|0]||'#e6e0f5']);
-    if(e.traits&&e.traits.length)rows.push(['詞條',e.traits.map(t=>(MONSTER_TRAITS[t.id]?.name||t.id)+ROM[t.lv]).join('・'),'#ffd45a']);
+    if(e.traits&&e.traits.length)rows.push(['詞條',e.traits.map(t=>(MONSTER_TRAITS[t.id]?.name||t.id)+(ROM[t.lv]||t.lv)).join('・'),'#ffd45a']);
     const g=e.gold||[0,0];rows.push(['擊殺獎勵','經驗 +'+e.xp+'・金幣 '+Math.round(g[0])+'~'+Math.round(g[1]),'#bfe8a8']);
     return{name:e.nm||TYPES[e.type]?.n||e.type,lv:e.lv,col:e.boss?'#ffd45a':e.elite?'#ffb86a':'#ffffff',hp:e.hp,max:e.max,fg:'#ff7a66',bg:'#8a1a12',rows}}
   if(t.kind==='ore'){const k=t.tx+','+t.ty,type=oreType(t.tx,t.ty),mx=oreMaxHp(t.tx,t.ty),hp=ORE_HP[k]==null?mx:ORE_HP[k],mn=(MATK[type]||{n:type}).n;
@@ -399,11 +411,12 @@ function infoRows(t){
   if(t.kind==='abundance_stele'){const ab=t.ent,inIds=crystalInIds(ab,true),m=Math.floor(ab.mana||0),mx=ab.maxMana||120,lv=ab.powerLv|0,rate=Math.round(ab.burnRate||0),sp=abundSteleSpec(ab);return{name:'豐饒石碑',col:'#8eff9e',hp:m,max:mx,fg:'#6dff7a',bg:'#1b3a24',rows:[['輸出功率',`${lv} / ${sp.lv} 階（${rate} / ${sp.rate} 法力/秒）`,lv>0?'#ffd45a':'#b8aecb'],['藥水強度',`恢復 ${ROM[1+lv]||(1+lv)}`,'#7eff9e'],['植物生長',`樹苗 ×${2+lv}・生草加速`,'#8eff9e'],['輸入源',`${inIds.length} 個`,inIds.length?'#d4b8ff':'#ff9a8a']]}}
   if(t.kind==='luanshan_stele'){const ls=t.ent,inIds=crystalInIds(ls,true),m=Math.floor(ls.mana||0),mx=ls.maxMana||120,lv=ls.powerLv|0,rate=Math.round(ls.burnRate||0),sp=luanshanSteleSpec(ls),iv=LUANSHAN_ORE_IV[lv]||7.5,ql=['石/煤','石/煤/銅','石~鐵','煤~金','銅~鑽','鐵~鑽'][lv]||'石/煤';return{name:'鸞山石碑',col:'#72d8ff',hp:m,max:mx,fg:'#58c8ff',bg:'#1a2d44',rows:[['輸出功率',`${lv} / ${sp.lv} 階（${rate} / ${sp.rate} 法力/秒）`,lv>0?'#ffd45a':'#b8aecb'],['藥水效果',`加速 ${ROM[1+lv]||(1+lv)}・防禦 ${ROM[1+lv]||(1+lv)} (+${1+lv}%)`,'#7fe0ff'],['石磚生礦',`每 ${iv.toFixed(1)} 秒・品質 ${ql}`,'#ffe27a'],['輸入源',`${inIds.length} 個`,inIds.length?'#d4b8ff':'#ff9a8a']]}}
   if(t.kind==='berserk_stele'){const bs=t.ent,inIds=crystalInIds(bs,true),m=Math.floor(bs.mana||0),mx=bs.maxMana||120,lv=bs.powerLv|0,rate=Math.round(bs.burnRate||0),sp=berserkSteleSpec(bs),cryPct=Math.round((BERSERK_CRYSTAL_DMG_BONUS[lv]||0.1)*100);return{name:'狂戰石碑',col:'#ff6b7a',hp:m,max:mx,fg:'#ff4a5a',bg:'#3d141b',rows:[['輸出功率',`${lv} / ${sp.lv} 階（${rate} / ${sp.rate} 法力/秒）`,lv>0?'#ffd45a':'#b8aecb'],['藥水效果',`力量 ${ROM[1+lv]||(1+lv)}・嗜血 ${ROM[1+lv]||(1+lv)}`,'#ff8a96'],['攻擊水晶',`範圍內傷害 +${cryPct}%`,'#ffd45a'],['輸入源',`${inIds.length} 個`,inIds.length?'#d4b8ff':'#ff9a8a']]}}
+  if(t.kind==='crop'){const cr=t.ent,def=CROP_DEFS[cr.cropId]||CROP_DEFS.plantain,p=clamp(cr.t/Math.max(1,cr.max),0,1),rem=Math.max(0,cr.max-cr.t),abM=cropAbundMul(cr.x,cr.y),effRem=rem/abM;return{name:def.name,col:p>=1?'#ffe27a':(def.accentCol||'#8eff9e'),hp:Math.round(p*100),max:100,fg:p>=1?'#ffd44a':'#7ed35c',bg:'#1b3320',rows:[['狀態',p>=1?'已成熟（點擊或按 F 收穫）':('成長中 '+Math.floor(p*100)+'%'),p>=1?'#ffd45a':'#bfe8a8'],...(p<1?[['剩餘時間',(effRem>=60?(Math.ceil(effRem/60)+' 分鐘'):(Math.ceil(effRem)+' 秒'))+(abM>1?'（豐饒 ×'+abM+'）':''),'#d4f2c8']]:[])]}}
   if(t.kind==='sapling'){const sp=t.ent,mx=Math.max(1,sp.max||300),cur=clamp(sp.t||0,0,mx),rem=Math.max(0,Math.ceil(mx-cur)),m=Math.floor(rem/60),sec=rem%60,abHit=ABUND_STELES.filter(a=>Math.hypot(a.x-sp.x,a.y-sp.y)<=ABUND_R),abMul=abHit.length?Math.max(...abHit.map(a=>2+(a.powerLv|0))):1,pct=Math.floor(cur/mx*100);return{name:'樹苗',col:'#9ef57a',hp:cur,max:mx,fg:'#7ed35c',bg:'#233b1a',rows:[['成長進度',`${pct}%`,'#bfe8a8'],['剩餘時間',`${m}:${sec<10?'0'+sec:sec}`,'#ffe9a0'],['豐饒加成',abHit.length?`法陣內（成長 ×${abMul}）`:'無',abHit.length?'#8eff9e':'#b8aecb']]}}
   const k=t.tx+','+t.ty,mx=treeMaxHp(t.tx,t.ty),hp=TREE_HP[k]==null?mx:Math.min(mx,TREE_HP[k]),lv=treeLevel(t.tx,t.ty);
   return{name:TREE_NAMES[regionT(t.tx,t.ty)]||'樹木',lv,col:'#cfeab8',hp,max:mx,fg:'#7ed35c',bg:'#2d5a1c',rows:[['掉落','木材 ×1／次','#e6e0f5'],['倒下獎勵','木材 ×'+Math.max(1,lv),'#e6e0f5'],['伐木經驗','+1／次','#bfe8a8']]}}
 function drawTargetInfo(){const t=infoTarget();if(!t)return;const d=infoRows(t);
-  if(t.kind==='npc'||t.kind==='furnace'||t.kind==='stele'||t.kind==='mana_stele'||t.kind==='energy_stele'||t.kind==='storage_crystal'||t.kind==='plant_crystal'||t.kind==='chop_crystal'||t.kind==='attack_crystal'||t.kind==='transfer_crystal'||t.kind==='abundance_stele'||t.kind==='luanshan_stele'||t.kind==='berserk_stele'||t.kind==='sapling'){const pos=t.kind==='npc'?t.n:t.pos,sc=t.kind==='npc'?(t.n.sc||1):1,sx=(pos.x-cam.x)*Z,sy=(pos.y-40*sc-cam.y)*Z,rows=d.rows.map(r=>r[0]+' '+r[1]),hasBar=d.max>0;
+  if(t.kind==='npc'||t.kind==='furnace'||t.kind==='stele'||t.kind==='mana_stele'||t.kind==='energy_stele'||t.kind==='storage_crystal'||t.kind==='plant_crystal'||t.kind==='chop_crystal'||t.kind==='attack_crystal'||t.kind==='transfer_crystal'||t.kind==='abundance_stele'||t.kind==='luanshan_stele'||t.kind==='berserk_stele'||t.kind==='sapling'||t.kind==='crop'){const pos=t.kind==='npc'?t.n:t.pos,sc=t.kind==='npc'?(t.n.sc||1):1,sx=(pos.x-cam.x)*Z,sy=(pos.y-40*sc-cam.y)*Z,rows=d.rows.map(r=>r[0]+' '+r[1]),hasBar=d.max>0;
     ctx.font='bold 9px sans-serif';let tw=0;for(const r of rows)tw=Math.max(tw,ctx.measureText(r).width);ctx.font='bold 11px sans-serif';tw=Math.max(tw,ctx.measureText(d.name).width);
     const W=Math.min(VW-8,Math.max(112,Math.ceil(tw)+16)),rh=11,barH=hasBar?9:0,h=6+13+barH+4+rows.length*rh+3;let x=clamp(sx-W/2,4,VW-W-4),y=sy-h-2;if(y<4)y=Math.min(VH-h-4,sy+30);
     rb(x,y,W,h,6,'rgba(16,12,26,.86)','#6a5c88');txt(d.name,x+W/2,y+13,11,d.col,'center','#000',3);
@@ -499,8 +512,8 @@ function slayerBossMech(e,dt,d,tg){const M=BOSS_MECH[e.slId];if(!M)return false;
  return e.mlock>0}
 
 /* ---------- skills (SkyBlock style): add an entry to SKILLS for a new skill ---------- */
-const SKM=90,PLAYER_MAX_LV=90,skNeed=L=>Math.round(60*Math.pow(L+1,1.7)); /* xp needed to go from level L to L+1 */
-const SKILLS=[{id:'combat',name:'戰鬥',icon:'⚔️',col:'#ff7a5a',per:'每級 +0.8% 傷害；等級上限 90',atk:l=>l*.008,effect:{type:'damage_multiplier',perLevel:.008,levelCap:90}},{id:'logging',name:'伐木',icon:'🪓',col:'#8fd16a',per:'每次命中樹木 +1 伐木經驗；每級 +5 傷害；等級上限 90',atk:l=>0,effect:{type:'gathering_mastery',resource:'wood',xpPerHit:1,xpPerFell:0,atkPerLevel:5,levelCap:90}},{id:'mining',name:'開採',icon:'⛏️',col:'#c5b7a0',per:'每次命中礦脈 +1 開採經驗；每級 +1 防禦；等級上限 90',atk:l=>0,effect:{type:'gathering_mastery',resource:'ore',xpPerHit:1,xpPerFell:0,defPerLevel:1,levelCap:90}},{id:'foraging',name:'採集',icon:'🌿',col:'#7fe08a',per:'每次命中花草灌木 +1 採集經驗；等級上限 90',atk:l=>0,effect:{type:'gathering_mastery',resource:'plant',xpPerHit:1,xpPerFell:0,levelCap:90}},{id:'crafting',name:'製作',icon:'⚒️',col:'#d6b6ff',per:'製作物品獲得經驗；每級提升最大生命 +10；等級上限 90',atk:l=>0,effect:{type:'crafting_progression',xpBase:20,xpPerMaterial:5,maxHealthPerLevel:10,levelCap:90}},{id:'enchanting',name:'附魔',icon:'✨',col:'#c48aff',per:'附魔獲得經驗；每級 +20 最大法力；階段解鎖高階附魔；上限 90',atk:l=>0,effect:{type:'enchanting_mastery',maxMpPerLevel:20,levelCap:90}}];
+const SKM=90,skNeed=L=>Math.round(60*Math.pow(L+1,1.7)); /* xp needed to go from level L to L+1 */
+const SKILLS=[{id:'combat',name:'戰鬥',icon:'⚔️',col:'#ff7a5a',per:'每級 +0.8% 傷害；等級上限 90',atk:l=>l*.008,effect:{type:'damage_multiplier',perLevel:.008,levelCap:90}},{id:'logging',name:'伐木',icon:'🪓',col:'#8fd16a',per:'每次命中樹木 +1 伐木經驗；每級 +5 傷害；等級上限 90',atk:l=>0,effect:{type:'gathering_mastery',resource:'wood',xpPerHit:1,xpPerFell:0,atkPerLevel:5,levelCap:90}},{id:'mining',name:'開採',icon:'⛏️',col:'#c5b7a0',per:'每次命中礦脈 +1 開採經驗；每級 +1 防禦；等級上限 90',atk:l=>0,effect:{type:'gathering_mastery',resource:'ore',xpPerHit:1,xpPerFell:0,defPerLevel:1,levelCap:90}},{id:'foraging',name:'採集',icon:'🌿',col:'#7fe08a',per:'每次命中花草灌木 +1 採集經驗；等級上限 90',atk:l=>0,effect:{type:'gathering_mastery',resource:'plant',xpPerHit:1,xpPerFell:0,levelCap:90}},{id:'crafting',name:'製作',icon:'⚒️',col:'#d6b6ff',per:'製作物品獲得經驗；每級提升最大生命 +10；等級上限 90',atk:l=>0,effect:{type:'crafting_progression',xpBase:20,xpPerMaterial:5,maxHealthPerLevel:10,levelCap:90}},{id:'enchanting',name:'附魔',icon:'✨',col:'#c48aff',per:'附魔獲得經驗；每級 +20 最大法力；階段解鎖高階附魔；上限 90',atk:l=>0,effect:{type:'enchanting_mastery',maxMpPerLevel:20,levelCap:90}},{id:'farming',name:'農業',icon:'🌾',col:'#a8e86b',per:'收穫農作物獲得經驗；每級 +5 最大生命；等級上限 90',atk:l=>0,effect:{type:'farming_mastery',maxHealthPerLevel:5,levelCap:90}}];
 const skCap=id=>SKM;
 function skInfo(id){const xp=(P.sk&&P.sk[id])||0,cap=skCap(id);let L=0,rem=xp;while(L<cap&&rem>=skNeed(L)){rem-=skNeed(L);L++}return{lv:L,cur:L>=cap?0:Math.floor(rem),next:L>=cap?0:skNeed(L),xp}}
 function skGain(id,n){if(!P.sk)P.sk={};const d=SKILLS.find(x=>x.id===id);if(!d||skInfo(id).lv>=skCap(id))return;const b=skInfo(id).lv;P.sk[id]=Math.min((P.sk[id]||0)+Math.max(0,n|0),Array.from({length:skCap(id)},(_,i)=>skNeed(i)).reduce((a,b)=>a+b,0));const a=skInfo(id).lv;
@@ -614,45 +627,392 @@ function houseBlock(o,ox,oy){if(typeof TESTROOM!=='undefined'&&TESTROOM.on)retur
 const GATHER_MAX_LV=50;
 function lvAt(x,y){if(TESTROOM.on)return TESTROOM.lv;return 1+Math.floor(Math.max(0,Math.hypot(x-CIRC.x,y-CIRC.y)/TS-30)/10)}
 function floraLevel(x,y){return Math.min(GATHER_MAX_LV,lvAt(x,y))}
-function tcol(c,k,v){if(c===2)return[44+v*.25,108+v*.28,186+v*.3];if(c===1)return[214+v*.7,194+v*.65,134+v*.5];if(c===3)return[132,92,52];if(c===6)return[204+v*.45,228+v*.4,242+v*.3];if(c===7)return[118+v*.7,44+v*.3,26+v*.2];if(c===8)return[52+v*.28,38+v*.22,78+v*.5];if(c===9)return[114+v*.4,84+v*.35,56+v*.25];if(c===10)return[136+v*.4,140+v*.4,148+v*.4];if(c===11)return[156+v*.35,110+v*.25,66+v*.2];if(c===12)return[134+v*.3,86+v*.22,72+v*.18];if(c===13)return[112+v*.45,116+v*.45,124+v*.45];return[72+v*.65,126+v*.75,58+v*.55]}
+function tcol(c,k,v){if(c===2)return[44+v*.25,108+v*.28,186+v*.3];if(c===1)return[214+v*.7,194+v*.65,134+v*.5];if(c===3)return[132,92,52];if(c===6)return[204+v*.45,228+v*.4,242+v*.3];if(c===7)return[118+v*.7,44+v*.3,26+v*.2];if(c===8)return[52+v*.28,38+v*.22,78+v*.5];if(c===9)return[114+v*.4,84+v*.35,56+v*.25];if(c===10)return[136+v*.4,140+v*.4,148+v*.4];if(c===11)return[156+v*.35,110+v*.25,66+v*.2];if(c===12)return[134+v*.3,86+v*.22,72+v*.18];if(c===13)return[112+v*.45,116+v*.45,124+v*.45];if(c===14)return[78+v*.3,52+v*.22,32+v*.15];return[72+v*.65,126+v*.75,58+v*.55]}
+const BRIDGE_SPR=new Map();
 function drawBridge(b){
   const px=b.x0*TS,py=b.y0*TS,w=(b.x1-b.x0+1)*TS,h=(b.y1-b.y0+1)*TS;
-  ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(px+3,py+5,w,h);
-  ctx.fillStyle='#8a6035';ctx.fillRect(px,py,w,h);
-  if(b.h){for(let x=0;x<w;x+=10){ctx.fillStyle=(x/10)%2?'#9a6c3c':'#80572f';ctx.fillRect(px+x,py,9,h);ctx.fillStyle='rgba(40,22,8,.55)';ctx.fillRect(px+x+9,py,1,h)}
-    ctx.fillStyle='#4a2f16';ctx.fillRect(px,py,w,5);ctx.fillRect(px,py+h-5,w,5);ctx.fillStyle='#3a2410';
-    for(let x=0;x<=w;x+=TS){ctx.fillRect(px+x-3,py-3,6,9);ctx.fillRect(px+x-3,py+h-6,6,9)}}
-  else{for(let y=0;y<h;y+=10){ctx.fillStyle=(y/10)%2?'#9a6c3c':'#80572f';ctx.fillRect(px,py+y,w,9);ctx.fillStyle='rgba(40,22,8,.55)';ctx.fillRect(px,py+y+9,w,1)}
-    ctx.fillStyle='#4a2f16';ctx.fillRect(px,py,5,h);ctx.fillRect(px+w-5,py,5,h);ctx.fillStyle='#3a2410';
-    for(let y=0;y<=h;y+=TS){ctx.fillRect(px-3,py+y-3,9,6);ctx.fillRect(px+w-6,py+y-3,9,6)}}}
-function drawWorld(){
-  const x0=Math.floor(cam.x/TS)-1,y0=Math.floor(cam.y/TS)-1,x1=Math.ceil((cam.x+WV)/TS)+1,y1=Math.ceil((cam.y+WH)/TS)+1;TREES.length=0;ORES.length=0;
-  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
-    let c=ter(tx,ty);const px=tx*TS,py=ty*TS,hv=h2(tx+11,ty+5),sv=(vn(tx*.18,ty*.18)*12+vn(tx*.45+19,ty*.45-7)*4)-4;
-    if(c===4){if(TREE_CUT.has(tx+','+ty))c=0;else{TREES.push(tx,ty);const rg=regionT(tx,ty);c=rg===1?6:rg===2?7:rg===3?8:rg===4?13:0}}
-    if(c!==1&&c!==2&&c!==3&&oreCandidate(tx,ty))ORES.push(tx,ty);
+  if(px+w<cam.x-16||px>cam.x+WV+16||py+h<cam.y-16||py>cam.y+WH+16)return;
+  const bk=`${b.x0},${b.y0},${b.x1},${b.y1},${b.h?1:0}`;
+  let sp=BRIDGE_SPR.get(bk);
+  if(!sp){
+    const pad=4,cvc=document.createElement('canvas');cvc.width=w+pad*2+4;cvc.height=h+pad*2+6;
+    const g=cvc.getContext('2d');g.translate(pad,pad);
+    g.fillStyle='rgba(0,0,0,.3)';g.fillRect(3,5,w,h);
+    g.fillStyle='#8a6035';g.fillRect(0,0,w,h);
+    if(b.h){for(let x=0;x<w;x+=10){g.fillStyle=(x/10)%2?'#9a6c3c':'#80572f';g.fillRect(x,0,9,h);g.fillStyle='rgba(40,22,8,.55)';g.fillRect(x+9,0,1,h)}
+      g.fillStyle='#4a2f16';g.fillRect(0,0,w,5);g.fillRect(0,h-5,w,5);g.fillStyle='#3a2410';
+      for(let x=0;x<=w;x+=TS){g.fillRect(x-3,-3,6,9);g.fillRect(x-3,h-6,6,9)}}
+    else{for(let y=0;y<h;y+=10){g.fillStyle=(y/10)%2?'#9a6c3c':'#80572f';g.fillRect(0,y,w,9);g.fillStyle='rgba(40,22,8,.55)';g.fillRect(0,y+9,w,1)}
+      g.fillStyle='#4a2f16';g.fillRect(0,0,5,h);g.fillRect(w-5,0,5,h);g.fillStyle='#3a2410';
+      for(let y=0;y<=h;y+=TS){g.fillRect(-3,y-3,9,6);g.fillRect(w-6,y-3,9,6)}}
+    if(BRIDGE_SPR.size>64)BRIDGE_SPR.clear();
+    sp={cv:cvc,pad};BRIDGE_SPR.set(bk,sp);
+  }
+  ctx.drawImage(sp.cv,px-sp.pad,py-sp.pad);
+}
+
+/* ===== Multi-Core Web Worker Pool (Terrain Chunks + Minimap OffscreenCanvas) ===== */
+const MC_POOL=(()=>{
+  if(typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return null;
+  const src=`
+  const TS=32,BCELL=40,MAXLEN=14,CS=8;
+  let SEED=1,CIRC={x:1700,y:1700},VHX=720,VHY=590,VER=0;
+  let BIOME_CFG=null,RES_CFG=null,TESTROOM={on:false,tx0:4,ty0:4,tw:64,th:74};
+  let WEDIT=new Map(),TREE_CUT=new Set(),ORE_CUT=new Set(),SPAWNED_ORES={},VLG_PATHS=new Set();
+  const TC=new Map(),BC=new Map(),OC=new Map();
+  let cvc=null,g=null;
+  function h2(x,y){let n=Math.imul(x+SEED,374761393)^Math.imul(y,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296}
+  function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return h2(xi,yi)*(1-u)*(1-v)+h2(xi+1,yi)*u*(1-v)+h2(xi,yi+1)*(1-u)*v+h2(xi+1,yi+1)*u*v}
+  function rd(tx,ty){return Math.abs(vn(tx*.018,ty*.018)*.7+vn(tx*.05+9,ty*.05+9)*.3-.5)}
+  function cdist(tx,ty){return Math.hypot(tx*TS+16-CIRC.x,ty*TS+16-CIRC.y)}
+  function inVillage(tx,ty){const dx=(tx*TS+16-CIRC.x)/VHX,dy=(ty*TS+16-CIRC.y)/VHY;return dx*dx+dy*dy<1}
+  function isRiver(tx,ty){return cdist(tx,ty)>=420&&!inVillage(tx,ty)&&rd(tx,ty)<.03}
+  function regionT(tx,ty){
+    if(TESTROOM.on||!BIOME_CFG)return 0;
+    const x=tx*TS+16-CIRC.x,y=ty*TS+16-CIRC.y,cd=Math.hypot(x,y);
+    const innerEdge=BIOME_CFG.innerRadius+(vn(tx*.035+31,ty*.035-17)-.5)*220;
+    if(cd<innerEdge)return BIOME_CFG.innerRegion;
+    const wx=tx+((vn(tx*.014+71,ty*.014-19)-.5)*24),wy=ty+((vn(tx*.014-43,ty*.014+83)-.5)*24);
+    const cf=BIOME_CFG.climateField,climate=vn(wx*cf.scale+cf.offsetX,wy*cf.scale+cf.offsetY);
+    for(const band of BIOME_CFG.bands)if(climate<band.max)return band.region;
+    return BIOME_CFG.bands[BIOME_CFG.bands.length-1].region;
+  }
+  function tryBridge(x,y,h){
+    const W=(i,j)=>h?isRiver(x+i,y+j):isRiver(x+j,y+i);let lo=0,hi=0;
+    for(let j=-1;j<=1;j++){
+      if(!W(0,j))return null;
+      let a=0;while(W(-a-1,j)){if(++a>MAXLEN)return null}
+      let b=0;while(W(b+1,j)){if(++b>MAXLEN)return null}
+      lo=Math.max(lo,a);hi=Math.max(hi,b)}
+    if(lo+hi+1>MAXLEN)return null;
+    for(let j=-1;j<=1;j++)for(let k=1;k<=4;k++)if(W(-lo-k,j)||W(hi+k,j))return null;
+    if(!W(0,-3)||!W(0,3))return null;
+    return h?{h,x0:x-lo-1,x1:x+hi+1,y0:y-1,y1:y+1,len:lo+hi+1}:{h,x0:x-1,x1:x+1,y0:y-lo-1,y1:y+hi+1,len:lo+hi+1};
+  }
+  function bridgeCell(cx,cy){
+    const k=cx*4099+cy;let b=BC.get(k);if(b!==undefined)return b;b=null;
+    if(h2(cx+500,cy+500)<.85){
+      for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){
+        const x=cx*BCELL+20+dx,y=cy*BCELL+20+dy;
+        if(!isRiver(x,y))continue;
+        for(let o=0;o<2;o++){const c=tryBridge(x,y,o===0);if(c&&(!b||c.len<b.len))b=c}
+      }
+    }
+    BC.set(k,b);return b;
+  }
+  function bridgeAtTile(tx,ty){
+    const cx=Math.floor(tx/BCELL),cy=Math.floor(ty/BCELL);
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const br=bridgeCell(cx+a,cy+b);if(br&&tx>=br.x0&&tx<=br.x1&&ty>=br.y0&&ty<=br.y1)return br}
+    return null;
+  }
+  function lvAt(x,y){return TESTROOM.on?(TESTROOM.lv||1):(1+Math.floor(Math.max(0,Math.hypot(x-CIRC.x,y-CIRC.y)/TS-30)/10))}
+  function treeScale(tx,ty){const c=RES_CFG.tree,lv=Math.min(50,lvAt(tx*TS+16,ty*TS+8));return Math.min(c.maxScale,1+Math.max(0,lv-1)*c.scalePerLevel)}
+  function rawTreeCandidate(tx,ty){
+    const c=RES_CFG.tree,cd=cdist(tx,ty),rg=regionT(tx,ty);
+    if(cd<c.minDistance||inVillage(tx,ty)||bridgeAtTile(tx,ty)||isRiver(tx,ty)||c.forbiddenBiomes.includes(rg)||(cd>=c.riverSandDistance&&rd(tx,ty)<c.riverSandNoise))return false;
+    const f=vn(tx*.06+40,ty*.06+40);return h2(tx,ty)<(f>c.noiseDenseThreshold?c.denseChance:c.sparseChance);
+  }
+  function treeSpacingAllows(tx,ty,sc){
+    const cap=RES_CFG.tree.spacingMaxRadius,radius=Math.min(cap,Math.floor(Math.max(0,sc-1))),priority=h2(tx,ty);
+    for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+      if((!dx&&!dy)||dx*dx+dy*dy>radius*radius)continue;
+      const nx=tx+dx,ny=ty+dy;if(!rawTreeCandidate(nx,ny))continue;
+      const ns=treeScale(nx,ny),limit=Math.min(cap,Math.floor(Math.max(0,Math.max(sc,ns)-1)));
+      if(dx*dx+dy*dy<=limit*limit&&h2(nx,ny)<priority)return false;
+    }
+    return true;
+  }
+  function testRoomTer(tx,ty){
+    const lx=tx-TESTROOM.tx0,ly=ty-TESTROOM.ty0;
+    if(lx<0||ly<0||lx>=TESTROOM.tw||ly>=TESTROOM.th)return 10;
+    return 10;
+  }
+  function ter(tx,ty){
+    if(TESTROOM.on)return testRoomTer(tx,ty);
+    const key=tx*65537+ty;if(WEDIT.has(key))return WEDIT.get(key);
+    let c=TC.get(key);if(c!==undefined)return c;
+    const cd=cdist(tx,ty),rg=regionT(tx,ty);
+    if(bridgeAtTile(tx,ty))c=3;
+    else if(isRiver(tx,ty))c=2;
+    else if(VLG_PATHS.has(key))c=12;
+    else if(cd<300)c=0;
+    else if(rg===2)c=7;
+    else if(rg===3)c=8;
+    else if(rg===4)c=13;
+    else if(cd>=420&&!inVillage(tx,ty)&&rd(tx,ty)<.055)c=rg===1?6:1;
+    else{const f=vn(tx*.06+40,ty*.06+40);c=h2(tx,ty)<(f>.55?.2:.035)&&!inVillage(tx,ty)?4:(rg===1&&!inVillage(tx,ty)?6:0);if(c===4&&!treeSpacingAllows(tx,ty,treeScale(tx,ty)))c=rg===1?6:0}
+    if(TC.size>30000)TC.clear();
+    TC.set(key,c);return c;
+  }
+  function oreScale(tx,ty){const c=RES_CFG.ore,lv=Math.min(50,lvAt(tx*TS+16,ty*TS+16));return Math.min(c.maxScale,1+Math.max(0,lv-1)*c.scalePerLevel)}
+  function oreRaw(tx,ty){
+    const c=RES_CFG.ore,_tt=ter(tx,ty);if(_tt===1||_tt===2||_tt===3||_tt===4)return false;
+    const cd=cdist(tx,ty);if(cd<c.minDistance||inVillage(tx,ty)||bridgeAtTile(tx,ty)||isRiver(tx,ty))return false;
+    const v=h2(tx+731,ty+419),inStone=regionT(tx,ty)===4;
+    return v<(inStone?.11:c.spawnChance)&&h2(tx+91,ty+203)>(inStone?.02:c.secondaryNoiseMin);
+  }
+  function oreSpacingAllows(tx,ty){
+    const cap=RES_CFG.tree.spacingMaxRadius,sc=oreScale(tx,ty),pr=h2(tx,ty);
+    for(let dy=-cap;dy<=cap;dy++)for(let dx=-cap;dx<=cap;dx++){
+      if(!dx&&!dy)continue;const nx=tx+dx,ny=ty+dy,d2=dx*dx+dy*dy;if(d2>cap*cap)continue;
+      if(ter(nx,ny)===4){const lim=Math.min(cap,Math.floor(Math.max(0,Math.max(sc,treeScale(nx,ny))-1)));if(d2<=lim*lim)return false}
+      else if(oreRaw(nx,ny)){const lim=Math.min(cap,Math.floor(Math.max(0,Math.max(sc,oreScale(nx,ny))-1)));if(d2<=lim*lim&&h2(nx,ny)<pr)return false}
+    }
+    return true;
+  }
+  function oreCandidate(tx,ty){
+    if(TESTROOM.on)return false;const k=tx+','+ty;
+    if(SPAWNED_ORES[k]&&!ORE_CUT.has(k))return true;
+    if(ORE_CUT.has(k)||TREE_CUT.has(k))return false;
+    let r=OC.get(k);if(r===undefined){r=oreRaw(tx,ty)&&oreSpacingAllows(tx,ty);if(OC.size>30000)OC.clear();OC.set(k,r)}return r;
+  }
+  function tcol(c,k,v){if(c===2)return[44+v*.25,108+v*.28,186+v*.3];if(c===1)return[214+v*.7,194+v*.65,134+v*.5];if(c===3)return[132,92,52];if(c===6)return[204+v*.45,228+v*.4,242+v*.3];if(c===7)return[118+v*.7,44+v*.3,26+v*.2];if(c===8)return[52+v*.28,38+v*.22,78+v*.5];if(c===9)return[114+v*.4,84+v*.35,56+v*.25];if(c===10)return[136+v*.4,140+v*.4,148+v*.4];if(c===11)return[156+v*.35,110+v*.25,66+v*.2];if(c===12)return[134+v*.3,86+v*.22,72+v*.18];if(c===13)return[112+v*.45,116+v*.45,124+v*.45];if(c===14)return[78+v*.3,52+v*.22,32+v*.15];return[72+v*.65,126+v*.75,58+v*.55]}
+  function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+  function outpostAt(gx,gy){
+    if(Math.hypot((gx+.5)*TS*22-CIRC.x,(gy+.5)*TS*22-CIRC.y)<1200)return null;
+    if(h2(gx*73+401,gy*97+809)>=.18)return null;
+    const tx=gx*22+5+Math.floor(h2(gx+19,gy+37)*12),ty=gy*22+5+Math.floor(h2(gx+61,gy+11)*12);
+    if(isRiver(tx,ty)||bridgeAtTile(tx,ty))return null;
+    return{x:tx*TS+16,y:ty*TS+16};
+  }
+  function buildChunk(cx,cy){
+    if(!cvc){cvc=new OffscreenCanvas(CS*TS,CS*TS);g=cvc.getContext('2d',{alpha:false})||cvc.getContext('2d')}
+    const trees=[],ores=[],water=[];
+    for(let ly=0;ly<CS;ly++)for(let lx=0;lx<CS;lx++){
+      const tx=cx*CS+lx,ty=cy*CS+ly,px=lx*TS,py=ly*TS;
+      let c=ter(tx,ty);const hv=h2(tx+11,ty+5),sv=(vn(tx*.18,ty*.18)*12+vn(tx*.45+19,ty*.45-7)*4)-4;
+      if(c===4){if(TREE_CUT.has(tx+','+ty))c=0;else{trees.push(tx,ty);const rg=regionT(tx,ty);c=rg===1?6:rg===2?7:rg===3?8:rg===4?13:0}}
+      if(c!==1&&c!==2&&c!==3&&oreCandidate(tx,ty))ores.push(tx,ty);
+      let col=tcol(c,0,sv);
+      if(c===0||c===6||c===7||c===8||c===13){
+        const n1=ter(tx-1,ty),n2=ter(tx+1,ty),n3=ter(tx,ty-1),n4=ter(tx,ty+1);
+        const nb=(n1!==c&&(n1===0||n1===6||n1===7||n1===8||n1===13))?n1:(n2!==c&&(n2===0||n2===6||n2===7||n2===8||n2===13))?n2:(n3!==c&&(n3===0||n3===6||n3===7||n3===8||n3===13))?n3:(n4!==c&&(n4===0||n4===6||n4===7||n4===8||n4===13))?n4:-1;
+        if(nb>=0){const nc=tcol(nb,0,sv);col=[col[0]*.72+nc[0]*.28,col[1]*.72+nc[1]*.28,col[2]*.72+nc[2]*.28]}
+      }
+      g.fillStyle='rgb('+(col[0]|0)+','+(col[1]|0)+','+(col[2]|0)+')';g.fillRect(px,py,TS+1,TS+1);
+      if(c===2){
+        if(hv<.35)water.push(tx,ty,hv);
+        g.fillStyle='rgba(195,235,255,.22)';
+        if(ter(tx,ty-1)!==2)g.fillRect(px,py,TS,3);
+        if(ter(tx-1,ty)!==2)g.fillRect(px,py,3,TS);
+      }
+      else if(c===6&&hv<.22){g.fillStyle='rgba(145,192,226,.34)';g.fillRect(px+(hv*110%18)+2,py+(hv*150%20)+4,11,2)}
+    else if(c===14){g.fillStyle='rgba(44,26,12,.45)';for(let fi=4;fi<TS;fi+=8)g.fillRect(px+2,py+fi,TS-4,2)}
+      else if(c===14){g.fillStyle='rgba(44,26,12,.45)';for(let fi=4;fi<TS;fi+=8)g.fillRect(px+2,py+fi,TS-4,2)}
+      else if(c===0&&hv<.16){g.fillStyle='rgba(44,92,38,.28)';const gx=px+(hv*130%20)+4,gy=py+(hv*190%20)+6;g.fillRect(gx,gy,2,5);g.fillRect(gx+3,gy+1,2,4)}
+      else if(c===7&&hv<.18){g.fillStyle='rgba(255,115,45,.16)';g.fillRect(px+(hv*97%18)+4,py+(hv*131%18)+4,6,2)}
+      else if(c===8&&hv<.18){g.fillStyle='rgba(155,105,235,.16)';g.fillRect(px+(hv*97%18)+4,py+(hv*131%18)+4,5,3)}
+      else if(c===1&&hv<.2){g.fillStyle='rgba(145,118,64,.16)';g.fillRect(px+(hv*100%22)+3,py+(hv*140%22)+3,4,2)}
+      else if(c===9&&hv<.3){g.fillStyle='rgba(60,40,22,.18)';g.fillRect(px+(hv*97%22)+2,py+(hv*131%22)+2,4,3)}
+      else if(c===10){g.strokeStyle='rgba(40,44,54,.35)';g.lineWidth=1;g.strokeRect(px+.5,py+.5,TS-1,TS-1);g.beginPath();g.moveTo(px,py+TS/2);g.lineTo(px+TS,py+TS/2);g.moveTo(px+TS/2,py);g.lineTo(px+TS/2,py+TS/2);g.stroke()}
+      else if(c===11){g.strokeStyle='rgba(70,42,18,.38)';g.lineWidth=1;for(let yy=8;yy<TS;yy+=8){g.beginPath();g.moveTo(px,py+yy);g.lineTo(px+TS,py+yy);g.stroke()}}
+      else if(c===12){g.strokeStyle='rgba(62,36,30,.36)';g.lineWidth=1.2;g.beginPath();g.moveTo(px,py+TS/2);g.lineTo(px+TS,py+TS/2);g.moveTo(px,py+TS-.5);g.lineTo(px+TS,py+TS-.5);g.moveTo(px+TS/2,py);g.lineTo(px+TS/2,py+TS/2);g.moveTo(px+.5,py+TS/2);g.lineTo(px+.5,py+TS);g.stroke();g.fillStyle='rgba(255,228,205,.11)';g.fillRect(px+1,py+1,TS-2,1.5);g.fillRect(px+1,py+TS/2+1,TS-2,1.5)}
+      else if(c===13){if(hv<.22){g.fillStyle='rgba(55,58,66,.22)';g.fillRect(px+(hv*97%22)+2,py+(hv*131%22)+2,6,3)}else if(hv>.84){g.fillStyle='rgba(220,224,232,.14)';g.fillRect(px+(hv*83%20)+3,py+(hv*71%20)+3,5,2)}}
+    }
+    return cvc.transferToImageBitmap?{bmp:cvc.transferToImageBitmap(),trees,ores,water}:null;
+  }
+  let mmCv=null,mmG=null,mmCols=new Map(),mmSeed=null;
+  function buildMinimap(d){
+    const mw=d.mw,R=d.R,k=mw/(2*R),px0=d.px,py0=d.py;
+    if(!mmCv){mmCv=new OffscreenCanvas(mw*2,mw*2);mmG=mmCv.getContext('2d')}
+    if(mmSeed!==SEED){mmCols.clear();mmSeed=SEED}
+    if(mmCols.size>8000)mmCols.clear();
+    const mg=mmG,CW=56,N=Math.ceil(2*R/CW)+2,g0x=Math.floor((px0-R)/CW),g0y=Math.floor((py0-R)/CW),cc=Math.ceil(CW*k*100)/100+.8;
+    mg.save();mg.setTransform(2,0,0,2,0,0);mg.fillStyle='#1c2a1c';mg.fillRect(0,0,mw,mw);
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+      const gx=g0x+i,gy=g0y+j,key=gx*100003+gy;let col=mmCols.get(key);
+      if(!col){const wx=(gx+.5)*CW,wy=(gy+.5)*CW,tx=Math.floor(wx/TS),ty=Math.floor(wy/TS),c=ter(tx,ty),rg=regionT(tx,ty),kk=clamp(Math.hypot(wx-CIRC.x,wy-CIRC.y)/4200,0,1),q=tcol(c===4?(rg===1?6:rg===2?7:rg===3?8:rg===4?13:0):c,kk,0);col=c===4?'rgb('+(q[0]*.6|0)+','+(q[1]*.7|0)+','+(q[2]*.6|0)+')':'rgb('+(q[0]|0)+','+(q[1]|0)+','+(q[2]|0)+')';mmCols.set(key,col)}
+      mg.fillStyle=col;mg.fillRect(mw/2+(gx*CW-px0)*k,mw/2+(gy*CW-py0)*k,cc,cc);
+    }
+    if(!TESTROOM.on&&WEDIT.size){const tw=Math.max(1.6,TS*k);for(const[wkey,wc]of WEDIT){const tx=Math.round(wkey/65537),ty=wkey-tx*65537,wx=tx*TS,wy=ty*TS;if(Math.abs(wx+16-px0)>R+TS||Math.abs(wy+16-py0)>R+TS)continue;const rg=regionT(tx,ty),kk=clamp(Math.hypot(wx+16-CIRC.x,wy+16-CIRC.y)/4200,0,1),q=tcol(wc===4?(rg===1?6:rg===2?7:rg===3?8:rg===4?13:0):wc,kk,0);mg.fillStyle=wc===4?'rgb('+(q[0]*.6|0)+','+(q[1]*.7|0)+','+(q[2]*.6|0)+')':'rgb('+(q[0]|0)+','+(q[1]|0)+','+(q[2]|0)+')';mg.fillRect(mw/2+(wx-px0)*k,mw/2+(wy-py0)*k,tw,tw)}}
+    const vx=dx=>mw/2+(CIRC.x+dx-px0)*k,vy=dy=>mw/2+(CIRC.y+dy-py0)*k;
+    if(Math.abs(CIRC.x-px0)<R+720&&Math.abs(CIRC.y-py0)<R+590){
+      mg.lineCap='round';mg.lineJoin='round';mg.strokeStyle='#d2b184';
+      for(const r of d.roads){mg.lineWidth=Math.max(1.3,r.w*k);mg.beginPath();r.pts.forEach((p,i)=>i?mg.lineTo(vx(p[0]),vy(p[1])):mg.moveTo(vx(p[0]),vy(p[1])));mg.stroke()}
+      mg.fillStyle='#dcc89c';mg.beginPath();mg.arc(vx(0),vy(0),158*k,0,Math.PI*2);mg.fill();
+      mg.fillStyle='#8a6a3a';for(const f of d.fields)mg.fillRect(vx(f.x0),vy(f.y0),(f.x1-f.x0)*k,(f.y1-f.y0)*k);
+      for(const h of d.houses){const w=Math.max(2.6,134*h.s*k),hh_=Math.max(2.2,100*h.s*k);mg.fillStyle=h.owned?'#ffd45a':'#9aa6c4';mg.fillRect(vx(h.x)-w/2,vy(h.y)-hh_,w,hh_);mg.strokeStyle='rgba(20,14,10,.8)';mg.lineWidth=.6;mg.strokeRect(vx(h.x)-w/2,vy(h.y)-hh_,w,hh_)}
+      mg.fillStyle='#e8e0d0';mg.fillRect(vx(d.wind.x)-1.4,vy(d.wind.y)-2.6,2.8,2.8);
+      mg.fillStyle='#8fe8ff';mg.fillRect(vx(0)-1,vy(0)-1,2,2);
+    }
+    const ww=Math.max(2,TS*k);
+    for(const w of d.walls){const sx=mw/2+(w[0]-16-px0)*k,sy=mw/2+(w[1]-16-py0)*k;mg.fillStyle=w[2]?'#b8c4d4':'#c78a52';mg.fillRect(sx,sy,ww,ww);mg.strokeStyle='rgba(20,14,10,.65)';mg.lineWidth=.5;mg.strokeRect(sx,sy,ww,ww)}
+    for(const m of d.marks){mg.fillStyle=m[2];mg.fillRect(mw/2+(m[0]-px0)*k-1,mw/2+(m[1]-py0)*k-1,2.2,2.2)}
+    if(d.compass){const gx0=Math.floor((px0-R-200)/(TS*22)),gx1=Math.floor((px0+R+200)/(TS*22)),gy0=Math.floor((py0-R-200)/(TS*22)),gy1=Math.floor((py0+R+200)/(TS*22));for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++){const po=outpostAt(gx,gy);if(!po)continue;const ox=mw/2+(po.x-px0)*k,oy=mw/2+(po.y-py0)*k;if(ox<-5||ox>mw+5||oy<-5||oy>mw+5)continue;mg.fillStyle='#1b0e16';mg.fillRect(ox-3.5,oy-3.5,7,7);mg.fillStyle='#ff7b3a';mg.fillRect(ox-2.5,oy-1.5,5,4);mg.fillStyle='#ffe066';mg.fillRect(ox-2.5,oy-3,1.5,1.5);mg.fillRect(ox-.5,oy-3,1.5,1.5);mg.fillRect(ox+1.5,oy-3,1,1.5)}}
+    mg.restore();
+    return mmCv.transferToImageBitmap();
+  }
+  self.onmessage=e=>{
+    const d=e.data;
+    if(d.type==='sync'){
+      if(SEED!==d.seed){SEED=d.seed;TC.clear();BC.clear();OC.clear();mmCols.clear()}
+      VER=d.ver;CIRC.x=d.circX;CIRC.y=d.circY;VHX=d.vhx;VHY=d.vhy;BIOME_CFG=d.biomeCfg;RES_CFG=d.resCfg;TESTROOM=d.testRoom;
+      WEDIT=new Map(d.wedit);TREE_CUT=new Set(d.treeCut);ORE_CUT=new Set(d.oreCut);SPAWNED_ORES=d.spawnedOres||{};VLG_PATHS=new Set(d.vlgPaths);
+      TC.clear();OC.clear();
+    }else if(d.type==='chunk'){
+      if(d.ver!==VER)return;
+      const out=buildChunk(d.cx,d.cy);
+      if(out&&out.bmp)self.postMessage({type:'chunk',ver:d.ver,cx:d.cx,cy:d.cy,bmp:out.bmp,trees:out.trees,ores:out.ores,water:out.water},[out.bmp]);
+    }else if(d.type==='mm'){
+      const bmp=buildMinimap(d);
+      self.postMessage({type:'mm',ver:d.ver,px:d.px,py:d.py,bmp},[bmp]);
+    }
+  };
+  `;
+  try{
+    const url=URL.createObjectURL(new Blob([src],{type:'application/javascript'}));
+    const nCores=Math.min(4,Math.max(2,(navigator.hardwareConcurrency||2)));
+    const workers=[];
+    let rrIdx=0,syncVer=0,lastSyncSig='',vlgPathsCache=null,vlgPathsSeed=null;
+    const inflight=new Set();
+    let mmInflight=false;
+    for(let i=0;i<nCores;i++){
+      const w=new Worker(url);
+      w.onmessage=e=>{
+        const d=e.data;
+        if(d.type==='chunk'){
+          const key=d.cx*10007+d.cy;
+          inflight.delete(key);
+          if(d.ver!==syncVer){if(d.bmp&&d.bmp.close)d.bmp.close();return}
+          const prev=WCHUNK.get(key);
+          if(prev&&prev.cv&&prev.cv.close&&prev.cv!==d.bmp)try{prev.cv.close()}catch(_){}
+          const ch={cv:d.bmp,trees:d.trees,ores:d.ores,water:d.water,px0:d.cx*8*TS,py0:d.cy*8*TS,bmp:true};
+          if(WCHUNK.size>=80){const fk=WCHUNK.keys().next().value,fv=WCHUNK.get(fk);if(fv&&fv.cv&&fv.cv.close)try{fv.cv.close()}catch(_){}WCHUNK.delete(fk)}
+          WCHUNK.set(key,ch);
+        }else if(d.type==='mm'){
+          mmInflight=false;
+          if(d.ver!==syncVer){if(d.bmp&&d.bmp.close)d.bmp.close();return}
+          if(window.__mmBmp&&window.__mmBmp.close)try{window.__mmBmp.close()}catch(_){}
+          window.__mmBmp=d.bmp;window.__mmBmpX=d.px;window.__mmBmpY=d.py;
+        }
+      };
+      workers.push(w);
+    }
+    const ensureSync=()=>{
+      const sig=`${SEED}:${_worldRev}:${WEDIT.size}:${TREE_CUT.size}:${ORE_CUT.size}:${TESTROOM.on?1:0}:${Object.keys(SPAWNED_ORES).length}`;
+      if(sig===lastSyncSig)return syncVer;
+      lastSyncSig=sig;syncVer++;inflight.clear();
+      if(vlgPathsSeed!==SEED){
+        vlgPathsSeed=SEED;vlgPathsCache=[];
+        const x0=Math.floor((CIRC.x-VHX)/TS)-1,x1=Math.ceil((CIRC.x+VHX)/TS)+1,y0=Math.floor((CIRC.y-VHY)/TS)-1,y1=Math.ceil((CIRC.y+VHY)/TS)+1;
+        for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(inVillage(tx,ty)&&VLG.isPathTile(tx,ty))vlgPathsCache.push(tx*65537+ty);
+      }
+      const msg={type:'sync',ver:syncVer,seed:SEED,circX:CIRC.x,circY:CIRC.y,vhx:VHX,vhy:VHY,biomeCfg:BIOME_GENERATION_CONFIG,resCfg:RESOURCE_GENERATION_CONFIG,testRoom:{on:!!TESTROOM.on,tx0:TESTROOM.tx0,ty0:TESTROOM.ty0,tw:TESTROOM.tw,th:TESTROOM.th,lv:TESTROOM.lv},wedit:[...WEDIT.entries()],treeCut:[...TREE_CUT],oreCut:[...ORE_CUT],spawnedOres:SPAWNED_ORES,vlgPaths:vlgPathsCache};
+      for(const w of workers)w.postMessage(msg);
+      return syncVer;
+    };
+    return{
+      cores:workers.length,
+      requestChunk(cx,cy,force){
+        const v=ensureSync(),key=cx*10007+cy;
+        if(!force&&(WCHUNK.has(key)||inflight.has(key)))return false;
+        inflight.add(key);
+        const w=workers[(rrIdx++)%workers.length];
+        w.postMessage({type:'chunk',ver:v,cx,cy});
+        return true;
+      },
+      requestMinimap(payload){
+        if(mmInflight)return;
+        const v=ensureSync();mmInflight=true;
+        payload.type='mm';payload.ver=v;
+        workers[workers.length-1].postMessage(payload);
+      }
+    };
+  }catch(_){return null}
+})();
+
+let _worldRev=0;
+function invalidateWorldTile(tx,ty){
+  _worldRev++;
+  if(tx!=null&&ty!=null){
+    const k=tx*65537+ty;TC.delete(k);
+    const CS=8,cx0=Math.floor((tx-1)/CS),cx1=Math.floor((tx+1)/CS),cy0=Math.floor((ty-1)/CS),cy1=Math.floor((ty+1)/CS);
+    for(let cy=cy0;cy<=cy1;cy++)for(let cx=cx0;cx<=cx1;cx++){
+      const ckey=cx*10007+cy,prev=WCHUNK.get(ckey);
+      if(prev&&prev.cv&&prev.cv.close)try{prev.cv.close()}catch(_){}
+      WCHUNK.delete(ckey);
+      if(MC_POOL)MC_POOL.requestChunk(cx,cy,true);
+    }
+  }else{
+    TC.clear();
+    for(const v of WCHUNK.values())if(v&&v.cv&&v.cv.close)try{v.cv.close()}catch(_){}
+    WCHUNK.clear();
+  }
+}
+const WCHUNK=new Map();let _wcSeed=null,_wcKey='';
+function getWorldChunk(cx,cy){
+  const stateKey=`${_worldRev}:${WEDIT.size}:${TREE_CUT.size}:${ORE_CUT.size}`;
+  if(_wcSeed!==SEED||_wcKey!==stateKey){WCHUNK.clear();_wcSeed=SEED;_wcKey=stateKey}
+  const key=cx*10007+cy;
+  let ch=WCHUNK.get(key);
+  if(ch){WCHUNK.delete(key);WCHUNK.set(key,ch);return ch}
+  const CS=8,px0=cx*CS*TS,py0=cy*CS*TS,cvc=document.createElement('canvas');
+  cvc.width=CS*TS;cvc.height=CS*TS;
+  const g=cvc.getContext('2d',{alpha:false})||cvc.getContext('2d');
+  const trees=[],ores=[],water=[];
+  for(let ly=0;ly<CS;ly++)for(let lx=0;lx<CS;lx++){
+    const tx=cx*CS+lx,ty=cy*CS+ly,px=lx*TS,py=ly*TS;
+    let c=ter(tx,ty);const hv=h2(tx+11,ty+5),sv=(vn(tx*.18,ty*.18)*12+vn(tx*.45+19,ty*.45-7)*4)-4;
+    if(c===4){if(TREE_CUT.has(tx+','+ty))c=0;else{trees.push(tx,ty);const rg=regionT(tx,ty);c=rg===1?6:rg===2?7:rg===3?8:rg===4?13:0}}
+    if(c!==1&&c!==2&&c!==3&&oreCandidate(tx,ty))ores.push(tx,ty);
     let col=tcol(c,0,sv);
-    // Soft biome edge blending for natural transitions between adjacent regions
     if(c===0||c===6||c===7||c===8||c===13){
       const n1=ter(tx-1,ty),n2=ter(tx+1,ty),n3=ter(tx,ty-1),n4=ter(tx,ty+1);
       const nb=(n1!==c&&(n1===0||n1===6||n1===7||n1===8||n1===13))?n1:(n2!==c&&(n2===0||n2===6||n2===7||n2===8||n2===13))?n2:(n3!==c&&(n3===0||n3===6||n3===7||n3===8||n3===13))?n3:(n4!==c&&(n4===0||n4===6||n4===7||n4===8||n4===13))?n4:-1;
       if(nb>=0){const nc=tcol(nb,0,sv);col=[col[0]*.72+nc[0]*.28,col[1]*.72+nc[1]*.28,col[2]*.72+nc[2]*.28]}
     }
-    ctx.fillStyle=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;ctx.fillRect(px,py,TS+1,TS+1);
+    g.fillStyle=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;g.fillRect(px,py,TS+1,TS+1);
     if(c===2){
-      if(hv<.35){ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(px+6+Math.sin(T*2+tx)*3,py+6+(hv*46|0),12,2)}
-      ctx.fillStyle='rgba(195,235,255,.22)';
-      if(ter(tx,ty-1)!==2)ctx.fillRect(px,py,TS,3);
-      if(ter(tx-1,ty)!==2)ctx.fillRect(px,py,3,TS);
+      if(hv<.35)water.push(tx,ty,hv);
+      g.fillStyle='rgba(195,235,255,.22)';
+      if(ter(tx,ty-1)!==2)g.fillRect(px,py,TS,3);
+      if(ter(tx-1,ty)!==2)g.fillRect(px,py,3,TS);
     }
-    else if(c===6&&hv<.22){ctx.fillStyle='rgba(145,192,226,.34)';ctx.fillRect(px+(hv*110%18)+2,py+(hv*150%20)+4,11,2)}
-    else if(c===0&&hv<.16){ctx.fillStyle='rgba(44,92,38,.28)';const gx=px+(hv*130%20)+4,gy=py+(hv*190%20)+6;ctx.fillRect(gx,gy,2,5);ctx.fillRect(gx+3,gy+1,2,4)}
-    else if(c===7&&hv<.18){ctx.fillStyle='rgba(255,115,45,.16)';ctx.fillRect(px+(hv*97%18)+4,py+(hv*131%18)+4,6,2)}
-    else if(c===8&&hv<.18){ctx.fillStyle='rgba(155,105,235,.16)';ctx.fillRect(px+(hv*97%18)+4,py+(hv*131%18)+4,5,3)}
-    else if(c===1&&hv<.2){ctx.fillStyle='rgba(145,118,64,.16)';ctx.fillRect(px+(hv*100%22)+3,py+(hv*140%22)+3,4,2)}
-    else if(c===9&&hv<.3){ctx.fillStyle='rgba(60,40,22,.18)';ctx.fillRect(px+(hv*97%22)+2,py+(hv*131%22)+2,4,3)}
-    else if(c===10){ctx.strokeStyle='rgba(40,44,54,.35)';ctx.lineWidth=1;ctx.strokeRect(px+.5,py+.5,TS-1,TS-1);ctx.beginPath();ctx.moveTo(px,py+TS/2);ctx.lineTo(px+TS,py+TS/2);ctx.moveTo(px+TS/2,py);ctx.lineTo(px+TS/2,py+TS/2);ctx.stroke()}
-    else if(c===11){ctx.strokeStyle='rgba(70,42,18,.38)';ctx.lineWidth=1;for(let yy=8;yy<TS;yy+=8){ctx.beginPath();ctx.moveTo(px,py+yy);ctx.lineTo(px+TS,py+yy);ctx.stroke()}}else if(c===12){ctx.strokeStyle='rgba(62,36,30,.36)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(px,py+TS/2);ctx.lineTo(px+TS,py+TS/2);ctx.moveTo(px,py+TS-.5);ctx.lineTo(px+TS,py+TS-.5);ctx.moveTo(px+TS/2,py);ctx.lineTo(px+TS/2,py+TS/2);ctx.moveTo(px+.5,py+TS/2);ctx.lineTo(px+.5,py+TS);ctx.stroke();ctx.fillStyle='rgba(255,228,205,.11)';ctx.fillRect(px+1,py+1,TS-2,1.5);ctx.fillRect(px+1,py+TS/2+1,TS-2,1.5)}else if(c===13){if(hv<.22){ctx.fillStyle='rgba(55,58,66,.22)';ctx.fillRect(px+(hv*97%22)+2,py+(hv*131%22)+2,6,3)}else if(hv>.84){ctx.fillStyle='rgba(220,224,232,.14)';ctx.fillRect(px+(hv*83%20)+3,py+(hv*71%20)+3,5,2)}}}
+    else if(c===6&&hv<.22){g.fillStyle='rgba(145,192,226,.34)';g.fillRect(px+(hv*110%18)+2,py+(hv*150%20)+4,11,2)}
+    else if(c===0&&hv<.16){g.fillStyle='rgba(44,92,38,.28)';const gx=px+(hv*130%20)+4,gy=py+(hv*190%20)+6;g.fillRect(gx,gy,2,5);g.fillRect(gx+3,gy+1,2,4)}
+    else if(c===7&&hv<.18){g.fillStyle='rgba(255,115,45,.16)';g.fillRect(px+(hv*97%18)+4,py+(hv*131%18)+4,6,2)}
+    else if(c===8&&hv<.18){g.fillStyle='rgba(155,105,235,.16)';g.fillRect(px+(hv*97%18)+4,py+(hv*131%18)+4,5,3)}
+    else if(c===1&&hv<.2){g.fillStyle='rgba(145,118,64,.16)';g.fillRect(px+(hv*100%22)+3,py+(hv*140%22)+3,4,2)}
+    else if(c===9&&hv<.3){g.fillStyle='rgba(60,40,22,.18)';g.fillRect(px+(hv*97%22)+2,py+(hv*131%22)+2,4,3)}
+    else if(c===10){g.strokeStyle='rgba(40,44,54,.35)';g.lineWidth=1;g.strokeRect(px+.5,py+.5,TS-1,TS-1);g.beginPath();g.moveTo(px,py+TS/2);g.lineTo(px+TS,py+TS/2);g.moveTo(px+TS/2,py);g.lineTo(px+TS/2,py+TS/2);g.stroke()}
+    else if(c===11){g.strokeStyle='rgba(70,42,18,.38)';g.lineWidth=1;for(let yy=8;yy<TS;yy+=8){g.beginPath();g.moveTo(px,py+yy);g.lineTo(px+TS,py+yy);g.stroke()}}else if(c===12){g.strokeStyle='rgba(62,36,30,.36)';g.lineWidth=1.2;g.beginPath();g.moveTo(px,py+TS/2);g.lineTo(px+TS,py+TS/2);g.moveTo(px,py+TS-.5);g.lineTo(px+TS,py+TS-.5);g.moveTo(px+TS/2,py);g.lineTo(px+TS/2,py+TS/2);g.moveTo(px+.5,py+TS/2);g.lineTo(px+.5,py+TS);g.stroke();g.fillStyle='rgba(255,228,205,.11)';g.fillRect(px+1,py+1,TS-2,1.5);g.fillRect(px+1,py+TS/2+1,TS-2,1.5)}else if(c===13){if(hv<.22){g.fillStyle='rgba(55,58,66,.22)';g.fillRect(px+(hv*97%22)+2,py+(hv*131%22)+2,6,3)}else if(hv>.84){g.fillStyle='rgba(220,224,232,.14)';g.fillRect(px+(hv*83%20)+3,py+(hv*71%20)+3,5,2)}}
+  }
+  ch={cv:cvc,trees,ores,water,px0,py0};
+  if(WCHUNK.size>=80){const fk=WCHUNK.keys().next().value,fv=WCHUNK.get(fk);if(fv&&fv.cv&&fv.cv.close)try{fv.cv.close()}catch(_){}WCHUNK.delete(fk)}
+  WCHUNK.set(key,ch);
+  return ch;
+}
+function drawWorld(){
+  const CS=8,x0=Math.floor(cam.x/TS)-1,y0=Math.floor(cam.y/TS)-1,x1=Math.ceil((cam.x+WV)/TS)+1,y1=Math.ceil((cam.y+WH)/TS)+1;
+  const cx0=Math.floor(x0/CS),cy0=Math.floor(y0/CS),cx1=Math.floor(x1/CS),cy1=Math.floor(y1/CS);
+  const stateKey=`${_worldRev}:${WEDIT.size}:${TREE_CUT.size}:${ORE_CUT.size}`;
+  if(_wcSeed!==SEED){for(const v of WCHUNK.values())if(v&&v.cv&&v.cv.close)try{v.cv.close()}catch(_){}WCHUNK.clear();_wcSeed=SEED;_wcKey=stateKey}else if(_wcKey!==stateKey){_wcKey=stateKey;if(MC_POOL){for(let cy=cy0;cy<=cy1;cy++)for(let cx=cx0;cx<=cx1;cx++)MC_POOL.requestChunk(cx,cy,true)}else{WCHUNK.clear()}}
+  TREES.length=0;ORES.length=0;
+  let syncBudget=WCHUNK.size===0?99:(MC_POOL?4:1);
+  const _prevSmooth=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  const _chunkOv=0.75/Math.max(0.5,Z||1);
+  for(let cy=cy0;cy<=cy1;cy++)for(let cx=cx0;cx<=cx1;cx++){
+    const key=cx*10007+cy;
+    let ch=WCHUNK.get(key);
+    if(!ch){
+      if(MC_POOL&&syncBudget<=0){MC_POOL.requestChunk(cx,cy);continue}
+      syncBudget--;ch=getWorldChunk(cx,cy);
+    }else{WCHUNK.delete(key);WCHUNK.set(key,ch)}
+    ctx.drawImage(ch.cv,ch.px0,ch.py0,CS*TS+_chunkOv,CS*TS+_chunkOv);
+    for(let i=0;i<ch.trees.length;i+=2){const tx=ch.trees[i],ty=ch.trees[i+1];if(tx>=x0&&tx<=x1&&ty>=y0&&ty<=y1&&!TREE_CUT.has(tx+','+ty))TREES.push(tx,ty)}
+    for(let i=0;i<ch.ores.length;i+=2){const tx=ch.ores[i],ty=ch.ores[i+1];if(tx>=x0&&tx<=x1&&ty>=y0&&ty<=y1&&!ORE_CUT.has(tx+','+ty))ORES.push(tx,ty)}
+    if(!PERF||PERF.pt>0){
+      ctx.fillStyle='rgba(255,255,255,.18)';
+      for(let i=0;i<ch.water.length;i+=3){const tx=ch.water[i],ty=ch.water[i+1],hv=ch.water[i+2];if(tx>=x0&&tx<=x1&&ty>=y0&&ty<=y1)ctx.fillRect(tx*TS+6+Math.sin(T*2+tx)*3,ty*TS+6+(hv*46|0),12,2)}
+    }
+  }
+  ctx.imageSmoothingEnabled=_prevSmooth;
+  if(MC_POOL){
+    for(let cy=cy0-1;cy<=cy1+1;cy++)for(let cx=cx0-1;cx<=cx1+1;cx++){
+      if(cx>=cx0&&cx<=cx1&&cy>=cy0&&cy<=cy1)continue;
+      MC_POOL.requestChunk(cx,cy);
+    }
+  }
   VLG.drawGround();
   for(let a=Math.floor(x0/BCELL)-1;a<=Math.floor(x1/BCELL)+1;a++)for(let b=Math.floor(y0/BCELL)-1;b<=Math.floor(y1/BCELL)+1;b++){const br=bridgeCell(a,b);if(br)drawBridge(br)}}
 function treeLevel(tx_,ty){return Math.min(GATHER_MAX_LV,lvAt(tx_*TS+16,ty*TS+8))}
@@ -725,13 +1085,13 @@ const VLG=(()=>{
   [46,[[-30,505],[-120,500],[-230,520]]]];
  const ROADS=RD.map(([w,c])=>({pts:curve(c),w}));
  // 房屋：[x, 地面線 y, 縮放, 造型, owner(NPC 編號, -1 為非商店), 名稱, 是否民宅]
- const DOOR={houseBlue:-19,houseRed:-11,shopHouse:-25,smithy:-21,houseGreen:-19,houseOrange:-19,vacA:-19,vacB:-19,vacC:-19,bankHouse:-19};
+ const DOOR={houseBlue:-19,houseRed:-11,shopHouse:-25,smithy:-21,houseGreen:-19,houseOrange:-19,vacA:-19,vacB:-19,vacC:-19,bankHouse:-19,jewelerHouse:-19};
  const HL=[
   [0,-218,1.55,'houseGreen',0,'村長之家'],
   [-352,-268,1.45,'smithy',1,'鐵匠鋪'],
   [-610,-338,1.2,'vacA',-1,'',1],
   [-425,-55,1.3,'houseBlue',4,'附魔工坊'],
-  [-620,-92,1.15,'vacB',-1,''],
+  [-620,-92,1.28,'jewelerHouse',7,'寶石工坊'],
   [-318,200,1.28,'houseOrange',5,'工匠屋'],
   [-525,238,1.2,'vacC',-1,'',1],
   [-110,335,1.15,'vacA',-1,''],
@@ -822,6 +1182,7 @@ function buildDecor(){
       case 3:p('barrel',W+12,8,.8);p('crate',-W-12,10,.8);p('log',W+42,10,.64);break;
       case 4:p('bushWhite',-W-14,10,.8);p('flowerW',W+14,10,.72);p('bush1',W+42,10,.72);break;
       case 5:p('log',W+16,12,.7);p('crate',-W-12,10,.8);p('barrel',-W-40,8,.8);p('hay',W+46,10,.62);break;
+      case 7:p('orePurple',W+14,10,.72);p('oreDiamond',-W-14,10,.68);p('flowerP',-W-42,12,.72);p('bushPink',W+42,10,.75);break;
     }
   }
   // 市集攤位（廣場邊緣）
@@ -913,7 +1274,7 @@ function oreHitFx(tx_,ty_,dx,dy,broke){const k=tx_+','+ty_,cx=tx_*TS+16,cy=ty_*T
   FX.push({k:'burst',x:cx,y:cy,t:0,max:.14,r:broke?34:22,a:Math.atan2(dy||0,dx||1)});FX.push({k:'flare',x:cx,y:cy,t:0,max:.12,r:broke?26:16});
   for(let i=0;i<(broke?14:6);i++)addPT({k:'spark',x:cx+rnd(-8,8),y:cy+rnd(-8,8),vx:rnd(-130,130)+(dx||0)*.1,vy:rnd(-120,40),life:rnd(.18,.4),max:.4,gl:i%2?col:'#fff3c4',sz:rnd(2,4)});
   if(broke){FX.push({k:'ring',x:cx,y:cy+4,t:0,max:.35,r:46,c:'yellow'});for(let i=0;i<6;i++){const a=rnd(0,TAU),sp=rnd(35,100);addPT({k:'smoke',x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-12,life:rnd(.28,.5),max:.5,sz:rnd(6,11)})}}}
-function applyOreDamage(tx_,ty_,dmg,ownerId,hasPebble,dx,dy){const k=tx_+','+ty_;if(ORE_CUT.has(k))return;const maxHp=oreMaxHp(tx_,ty_);let oldHp=ORE_HP[k];if(oldHp==null)oldHp=maxHp;const dealt=Math.max(1,Math.round(dmg)),hp=Math.max(0,oldHp-dealt),mat=oreType(tx_,ty_);num(tx_*TS+16,ty_*TS-12,'-'+dealt,{col:'#e0d4b8',sz:14});const _ox=tx_*TS+16,_oy=ty_*TS+16;oreHitFx(tx_,ty_,dx,dy,hp<=0);oreReward(ownerId,mat,1,hasPebble,1,true,_ox,_oy);if(hp<=0){const fellingOre=Math.max(1,oreLevel(tx_,ty_));oreReward(ownerId,mat,0,false,fellingOre,false,_ox,_oy);ORE_CUT.add(k);delete ORE_HP[k];delete SPAWNED_ORES[k];toast('礦脈崩解！額外獲得 '+(MATK[mat]||{n:mat}).n+' ×'+fellingOre);if(MPon&&mpRole==='host')bcast({t:'oreState',tx:tx_,ty:ty_,cut:true},false)}else{ORE_HP[k]=hp;if(MPon&&mpRole==='host')bcast({t:'oreState',tx:tx_,ty:ty_,hp},false)}}
+function applyOreDamage(tx_,ty_,dmg,ownerId,hasPebble,dx,dy){const k=tx_+','+ty_;if(ORE_CUT.has(k))return;const maxHp=oreMaxHp(tx_,ty_);let oldHp=ORE_HP[k];if(oldHp==null)oldHp=maxHp;const dealt=Math.max(1,Math.round(dmg)),hp=Math.max(0,oldHp-dealt),mat=oreType(tx_,ty_);num(tx_*TS+16,ty_*TS-12,'-'+dealt,{col:'#e0d4b8',sz:14});const _ox=tx_*TS+16,_oy=ty_*TS+16;oreHitFx(tx_,ty_,dx,dy,hp<=0);oreReward(ownerId,mat,1,hasPebble,1,true,_ox,_oy);if(hp<=0){const fellingOre=Math.max(1,oreLevel(tx_,ty_));oreReward(ownerId,mat,0,false,fellingOre,false,_ox,_oy);ORE_CUT.add(k);delete ORE_HP[k];delete SPAWNED_ORES[k];invalidateWorldTile(tx_,ty_);toast('礦脈崩解！額外獲得 '+(MATK[mat]||{n:mat}).n+' ×'+fellingOre);if(MPon&&mpRole==='host')bcast({t:'oreState',tx:tx_,ty:ty_,cut:true},false)}else{ORE_HP[k]=hp;if(MPon&&mpRole==='host')bcast({t:'oreState',tx:tx_,ty:ty_,hp},false)}}
 /* ---- 花草灌木採集：與樹木／礦脈相同（每次命中 +1 材料 +1 經驗，打掉時依區域等級額外掉落） ---- */
 const floraKind=n=>/^grass/.test(n)?'grass':/^flower/.test(n)?'flower':/^bush/.test(n)?'bush':null;
 const floraMat=n=>(/^flower/.test(n)||n==='bushPink')?'petal':'fiber';
@@ -926,17 +1287,17 @@ function floraHitFx(k,nm,x,y,dx,dy,cut){const col=floraMat(nm)==='petal'?'#ff9ec
   FX.push({k:'burst',x,y:y-10,t:0,max:.12,r:cut?22:15,a:Math.atan2(dy||0,dx||1)});
   for(let i=0;i<(cut?10:5);i++)addPT({k:'star',x:x+rnd(-8,8),y:y-rnd(4,16),vx:rnd(-90,90)+(dx||0)*.06,vy:rnd(-85,20),life:rnd(.22,.45),max:.45,col:i%3?col:'#d8ff9e',sz:rnd(1.8,3.4)});
   if(cut)FX.push({k:'ring',x,y:y-6,t:0,max:.26,r:28,c:'green'})}
-function applyFloraDamage(k,nm,x,y,dmg,ownerId,dx,dy){if(FLORA_CUT.has(k))return;const kind=floraKind(nm);if(!kind)return;const mat=floraMat(nm),maxHp=floraMaxHp(kind);let oldHp=FLORA_HP[k];if(oldHp==null)oldHp=maxHp;const hp=Math.max(0,oldHp-Math.max(1,Math.round(dmg)));num(x,y-28,'+1 '+(MATK[mat]||{n:mat}).n,{col:'#bfe8a0',sz:12});floraHitFx(k,nm,x,y,dx,dy,hp<=0);floraReward(ownerId,mat,1,1,x,y);if(hp<=0){const extra=Math.max(1,floraLevel(x,y));floraReward(ownerId,mat,extra,0,x,y);FLORA_CUT.add(k);delete FLORA_HP[k];if(MPon&&mpRole==='host')bcast({t:'floraState',k,cut:true},false);toast('已採收！額外獲得 '+(MATK[mat]||{n:mat}).n+' ×'+extra)}else{FLORA_HP[k]=hp;if(MPon&&mpRole==='host')bcast({t:'floraState',k,hp},false)}}
+function applyFloraDamage(k,nm,x,y,dmg,ownerId,dx,dy){if(FLORA_CUT.has(k))return;const kind=floraKind(nm);if(!kind)return;const mat=floraMat(nm),maxHp=floraMaxHp(kind);let oldHp=FLORA_HP[k];if(oldHp==null)oldHp=maxHp;const hp=Math.max(0,oldHp-Math.max(1,Math.round(dmg)));num(x,y-28,'+1 '+(MATK[mat]||{n:mat}).n,{col:'#bfe8a0',sz:12});floraHitFx(k,nm,x,y,dx,dy,hp<=0);floraReward(ownerId,mat,1,1,x,y);if(hp<=0){const extra=Math.max(1,floraLevel(x,y));floraReward(ownerId,mat,extra,0,x,y);if(Math.random()<0.20){const sn=rint(2,3);if(ownerId==='crystal'||!MPon||ownerId===mpId||ownerId==='local')dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'seed_plantain',nm:'車前草種籽',n:sn}))}if(Math.random()<0.08){if(ownerId==='crystal'||!MPon||ownerId===mpId||ownerId==='local'){dropItem(false,x,y,0,()=>normalizeItemData({mat:'plantain',n:1}));recordResourceCollection('plantain',1)}}FLORA_CUT.add(k);delete FLORA_HP[k];if(MPon&&mpRole==='host')bcast({t:'floraState',k,cut:true},false);toast('已採收！額外獲得 '+(MATK[mat]||{n:mat}).n+' ×'+extra)}else{FLORA_HP[k]=hp;if(MPon&&mpRole==='host')bcast({t:'floraState',k,hp},false)}}
 function treeReward(ownerId,wood,xp,checkStone=true,hasPebble,wx,wy){const isCrystal=ownerId==='crystal';const bonusStone=!isCrystal&&checkStone&&collectionStoneBonus(hasPebble),pebbleDrop=false;if(MPon&&mpRole==='host'&&ownerId&&!isCrystal&&ownerId!==mpId&&peers.has(ownerId)){tx(peers.get(ownerId),{t:'treeReward',wood,xp,bonusStone,pebbleDrop},false);return}if(isCrystal||!MPon||ownerId===mpId||ownerId==='local'){const total=wood;dropItem(false,wx??P.x,wy??P.y,0,()=>normalizeItemData({mat:'wood',n:total}));recordResourceCollection('wood',total);if(bonusStone){dropItem(false,wx??P.x,wy??P.y,0,()=>normalizeItemData({mat:'stone',n:1}));recordResourceCollection('stone',1)}if(xp>0&&!isCrystal)skGain('logging',xp);if(pebbleDrop)grantRarePebble(ownerId,wx,wy);saveSoft()}}
 function treeHitFx(tx_,ty,dx,dy,fell){const k=tx_+','+ty,cx=tx_*TS+16,cy=ty*TS+8,rg=regionT(tx_,ty),leaf=isGoldenTree(tx_,ty)?'#ffe24a':rg===1?'#a8ecff':rg===2?'#ff9a4a':rg===3?'#b48cf0':'#82e84a';
   TREE_HIT[k]={until:T+.2,dir:Math.sign(dx||1)};sfx(fell?'slam':'hit');shake_(fell?2.2:.8);
   FX.push({k:'burst',x:cx,y:cy,t:0,max:.14,r:fell?32:20,a:Math.atan2(dy||0,dx||1)});
   for(let i=0;i<(fell?12:5);i++)addPT({k:'star',x:cx+rnd(-12,12),y:cy-rnd(6,28),vx:rnd(-80,80)+(dx||0)*.08,vy:rnd(-90,30),life:rnd(.25,.55),max:.55,col:i%3?leaf:'#c78a52',sz:rnd(2,4)});
   if(fell){FX.push({k:'ring',x:cx,y:cy+12,t:0,max:.35,r:48,c:'green'});for(let i=0;i<6;i++){const a=rnd(0,TAU),sp=rnd(35,110);addPT({k:'smoke',x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-15,life:rnd(.3,.55),max:.55,sz:rnd(6,12)})}}}
-function applyTreeDamage(tx_,ty,dmg,ownerId,hasPebble,dx,dy){const k=tx_+','+ty;if(TREE_CUT.has(k))return;const golden=isGoldenTree(tx_,ty),maxHp=treeMaxHp(tx_,ty);let oldHp=TREE_HP[k];if(oldHp==null)oldHp=maxHp;else if(oldHp>maxHp)oldHp=maxHp*clamp(oldHp/1145,0,1);const dealt=Math.max(1,Math.round(dmg)),hp=Math.max(0,oldHp-dealt);num(tx_*TS+16,ty*TS-18,'-'+dealt,{col:golden?'#ffd44a':'#c78a52',sz:15});const _tx=tx_*TS+16,_ty=ty*TS+16;treeHitFx(tx_,ty,dx,dy,hp<=0);treeReward(ownerId,1,1,true,hasPebble,_tx,_ty);if(golden){if(Math.random()<0.12)grantGoldFrag(ownerId,1,_tx,_ty);if(Math.random()<0.45&&!(MPon&&mpRole==='guest')){CO.push({cid:++mpCoinSeq,k:'gold',x:_tx,y:_ty,vx:rnd(-75,75),vy:rnd(-130,-45),z:0,t:0,v:rint(3,8),ownerId})}if(Math.random()<0.01)grantGoldenLeaf(ownerId,_tx,_ty)}if(hp<=0){const fellingWood=Math.max(1,treeLevel(tx_,ty));treeReward(ownerId,fellingWood,0,false,false,_tx,_ty);if(rollRarePebbleDrop())grantRarePebble(ownerId,_tx,_ty);if(golden){if(Math.random()<0.5)grantGoldFrag(ownerId,1,_tx,_ty);if(!(MPon&&mpRole==='guest'))for(let ci=0;ci<rint(3,5);ci++)CO.push({cid:++mpCoinSeq,k:'gold',x:_tx,y:_ty,vx:rnd(-90,90),vy:rnd(-150,-50),z:0,t:0,v:rint(5,12),ownerId})}if(ownerId==='crystal'||!MPon||ownerId===mpId||ownerId==='local')dropItem(false,_tx,_ty,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'sapling',nm:'樹苗',n:1}));if(TESTROOM.on&&TESTROOM.trees){TESTROOM.trees.delete(k);TREE_CUT.delete(k)}else{TREE_CUT.add(k)}delete TREE_HP[k];if(MPon&&mpRole==='host')bcast({t:'treeState',tx:tx_,ty,cut:true},false);toast((golden?'黃金樹倒下！':'樹木倒下！')+'額外獲得木材 ×'+fellingWood+'、樹苗 ×1')}else{TREE_HP[k]=hp;if(MPon&&mpRole==='host')bcast({t:'treeState',tx:tx_,ty,hp},false)}}
+function applyTreeDamage(tx_,ty,dmg,ownerId,hasPebble,dx,dy){const k=tx_+','+ty;if(TREE_CUT.has(k))return;const golden=isGoldenTree(tx_,ty),maxHp=treeMaxHp(tx_,ty);let oldHp=TREE_HP[k];if(oldHp==null)oldHp=maxHp;else if(oldHp>maxHp)oldHp=maxHp*clamp(oldHp/1145,0,1);const dealt=Math.max(1,Math.round(dmg)),hp=Math.max(0,oldHp-dealt);num(tx_*TS+16,ty*TS-18,'-'+dealt,{col:golden?'#ffd44a':'#c78a52',sz:15});const _tx=tx_*TS+16,_ty=ty*TS+16;treeHitFx(tx_,ty,dx,dy,hp<=0);treeReward(ownerId,1,1,true,hasPebble,_tx,_ty);if(golden){if(Math.random()<0.12)grantGoldFrag(ownerId,1,_tx,_ty);if(Math.random()<0.45&&!(MPon&&mpRole==='guest')){spawnCoinOrDirect({cid:++mpCoinSeq,k:'gold',x:_tx,y:_ty,vx:rnd(-75,75),vy:rnd(-130,-45),z:0,t:0,v:rint(3,8),ownerId})}if(Math.random()<0.01)grantGoldenLeaf(ownerId,_tx,_ty)}if(hp<=0){const fellingWood=Math.max(1,treeLevel(tx_,ty));treeReward(ownerId,fellingWood,0,false,false,_tx,_ty);if(rollRarePebbleDrop())grantRarePebble(ownerId,_tx,_ty);if(golden){if(Math.random()<0.5)grantGoldFrag(ownerId,1,_tx,_ty);if(!(MPon&&mpRole==='guest'))for(let ci=0;ci<rint(3,5);ci++)spawnCoinOrDirect({cid:++mpCoinSeq,k:'gold',x:_tx,y:_ty,vx:rnd(-90,90),vy:rnd(-150,-50),z:0,t:0,v:rint(5,12),ownerId})}if(MPon&&mpRole==='host'&&ownerId&&ownerId!=='crystal'&&ownerId!==mpId&&peers.has(ownerId)){tx(peers.get(ownerId),{t:'saplingDrop'},false)}else if(ownerId==='crystal'||!MPon||ownerId===mpId||ownerId==='local')dropItem(false,_tx,_ty,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'sapling',nm:'樹苗',n:1}));if(TESTROOM.on&&TESTROOM.trees){TESTROOM.trees.delete(k);TREE_CUT.delete(k)}else{TREE_CUT.add(k)}invalidateWorldTile(tx_,ty);delete TREE_HP[k];if(MPon&&mpRole==='host')bcast({t:'treeState',tx:tx_,ty,cut:true},false);toast((golden?'黃金樹倒下！':'樹木倒下！')+'額外獲得木材 ×'+fellingWood+'、樹苗 ×1')}else{TREE_HP[k]=hp;if(MPon&&mpRole==='host')bcast({t:'treeState',tx:tx_,ty,hp},false)}}
 /* ---- save ---- */
 /* Terraria-style saves: characters (player data) and worlds (seed + per-character position) live in separate stores */
-let CH=[],WD=[],curC=null,curW=null,ST=[],ABUND_STELES=[],LUANSHAN_STELES=[],BERSERK_STELES=[],SPAWNED_ORES={},WALLS=[],LAMPS=[],STORAGE_CRYSTALS=[],PLANT_CRYSTALS=[],CHOP_CRYSTALS=[],ATTACK_CRYSTALS=[],TRANSFER_CRYSTALS=[],MANA_STELES=[],ENERGY_STELES=[],WAND_SEL=null,CHESTS=[],FURN=[],ETABLES=[],SHELVES=[],LIBRARIES=[],SAPLINGS=[];const CK='archer_chars_v2',WK='archer_worlds_v2',MN={sc:0,hits:[],cf:null,ch:null},STARTW=3,STARTG=[16,17,18];
+let CH=[],WD=[],curC=null,curW=null,ST=[],ABUND_STELES=[],LUANSHAN_STELES=[],BERSERK_STELES=[],SPAWNED_ORES={},WALLS=[],LAMPS=[],STORAGE_CRYSTALS=[],PLANT_CRYSTALS=[],CHOP_CRYSTALS=[],ATTACK_CRYSTALS=[],TRANSFER_CRYSTALS=[],MANA_STELES=[],ENERGY_STELES=[],WAND_SEL=null,CHESTS=[],FURN=[],ETABLES=[],SHELVES=[],LIBRARIES=[],SAPLINGS=[],CROPS=[];const CK='archer_chars_v2',WK='archer_worlds_v2',MN={sc:0,hits:[],cf:null,ch:null},STARTW=3,STARTG=[16,17,18];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function writeDB(){try{localStorage.setItem(CK,JSON.stringify(CH));localStorage.setItem(WK,JSON.stringify(WD))}catch(_){}}
 function loadDB(){try{CH=JSON.parse(localStorage.getItem(CK))||[];WD=JSON.parse(localStorage.getItem(WK))||[]}catch(_){CH=[];WD=[]}
@@ -947,9 +1308,10 @@ function flushSave(){if(saveDirty){saveDirty=false;save()}}
 addEventListener('pagehide',()=>flushSave());document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
 function syncWardrobeCurrent(){if(!P||!P.eq)return;if(!Array.isArray(P.wardrobe)||P.wardrobe.length!==3)P.wardrobe=[{},{},{}];P.wardrobeIdx=clamp(P.wardrobeIdx|0,0,2);P.wardrobe[P.wardrobeIdx]=Object.assign({},P.eq)}
 function save(){saveDirty=false;if(!P||!curC||!curW||!P.bag)return;normalizeBagStacks();normalizePlayerItemData();syncWardrobeCurrent();const eqk={};for(const k in P.eq)if(P.eq[k])eqk[k]=P.bag.indexOf(P.eq[k]);const vanityk={};for(const k in (P.vanity||{}))if(P.vanity[k]){const idx=P.bag.indexOf(P.vanity[k]);if(idx>=0)vanityk[k]=idx}const wardrobeK=(P.wardrobe||[]).map(w=>{const o={};for(const k in (w||{}))if(w[k]){const idx=P.bag.indexOf(w[k]);if(idx>=0)o[k]=idx}return o});
-  migrateItemData(P.bag);migrateItemData(P.collection);curC.v={ver:4,itemDataVersion:ITEM_DATA_VERSION,data:buildPlayerItemDataSaveBlock(),lv:P.lv,xp:P.xp,xpNext:P.xpNext,craftLv:P.craftLv||0,craftXp:P.craftXp||0,gold:P.gold,bankGold:P.bankGold|0,bankBox:P.bankBox||[],bankBoxPaidDay:P.bankBoxPaidDay||'',gems:P.gems,hpPot:P.hpPot,mpPot:P.mpPot,stele:P.stele||0,bag:P.bag,carts:P.carts||[],sk:P.sk,eqk,vanityk,vanityOn:Object.assign({},P.vanityOn||{}),wardrobe:wardrobeK,wardrobeIdx:P.wardrobeIdx|0,wm:P.wm?P.bag.indexOf(P.wm):-1,hb:P.hb.map(x=>x==null?null:typeof x==='string'?x:(P.bag.indexOf(x)>=0?P.bag.indexOf(x):null)),hbSel:P.hbSel,mats:Object.assign({},P.mats),sl:P.sl,collection:P.collection||[],collectionSeen:P.collectionSeen||[],collectionStats:P.collectionStats||{str:0,def:0,spd:0,rate:0,hp:0,crit:0,critDmg:0},burstBonus:P.burstBonus|0,reviveUsed:Object.assign({affix:0,totem:0},P.reviveUsed||{}),undyingHelmCd:Math.max(0,Number(P.undyingHelmCd)||0),resourceCollections:Object.assign({},P.resourceCollections||{}),adminTune:P.isAdmin?(P.adminTune||{}):undefined};
-  curC.last=curW.last=Date.now();curW.worldTime=ENV.time;curW.pos[curC.id]=TESTROOM.on&&TESTROOM.ret?{x:TESTROOM.ret.x,y:TESTROOM.ret.y}:{x:P.x,y:P.y};const _ws=TESTROOM.on&&TESTROOM.worldStash?TESTROOM.worldStash:null;curW.st=ST;curW.ab=_ws?_ws.ab:ABUND_STELES;curW.ls=_ws?_ws.ls:LUANSHAN_STELES;curW.bs=_ws?_ws.bs:BERSERK_STELES;curW.so=_ws?_ws.so:SPAWNED_ORES;curW.wl=WALLS;curW.lamps=_ws?_ws.lamps:LAMPS;curW.scry=_ws?_ws.scry:STORAGE_CRYSTALS;curW.pcry=_ws?_ws.pcry:PLANT_CRYSTALS;curW.ccry=_ws?_ws.ccry:CHOP_CRYSTALS;curW.acry=_ws?_ws.acry:ATTACK_CRYSTALS;curW.tcry=_ws?_ws.tcry:TRANSFER_CRYSTALS;curW.ms=_ws?_ws.ms:MANA_STELES;curW.es=_ws?_ws.es:ENERGY_STELES;if(!(MPon&&mpRole==='guest')){curW.ch=_ws?_ws.ch:CHESTS;curW.fn=FURN;curW.et=ETABLES;curW.sh=SHELVES;curW.lib=LIBRARIES;curW.sp=_ws?_ws.sp:SAPLINGS}curW.tc=[...(_ws?_ws.tc:TREE_CUT)];curW.th=_ws?_ws.th:TREE_HP;curW.oc=[...ORE_CUT];curW.oh=ORE_HP;curW.fc=[...FLORA_CUT];curW.edits=[...WEDIT.entries()];writeDB()}
-function applySave(v){BAG_LOADING=true;try{return applySave_(v)}finally{BAG_LOADING=false}}function applySave_(v){P.adminTune=Object.assign({atk:0,def:0,hp:0,mp:0,speed:0,rate:0,speedCap:0,rateCap:0},v.adminTune||{});delete P.adminTune.hpCap;delete P.adminTune.mpCap;P.lv=clamp(Math.floor(Number(v.lv)||1),1,PLAYER_MAX_LV);const oldXpNext=Math.max(1,Number(v.xpNext)||60),oldXp=Math.max(0,Number(v.xp)||0);P.xpNext=playerXpNeed(P.lv);P.xp=Math.min(P.xpNext-1,Math.floor(oldXp/oldXpNext*P.xpNext));P.craftLv=Math.max(0,v.craftLv|0);P.craftXp=Math.max(0,v.craftXp|0);P.gold=v.gold;P.bankGold=Math.max(0,v.bankGold|0);P.bankBox=Array.isArray(v.bankBox)?v.bankBox:[];migrateItemData(P.bankBox);P.bankBoxPaidDay=v.bankBoxPaidDay||'';P.gems=v.gems;P.hpPot=v.hpPot;P.mpPot=v.mpPot;P.stele=v.stele||0;P.bag=[];P.carts=Array.isArray(v.carts)?v.carts.slice(0,CART_MAX):[];for(const c_ of P.carts){if(!Array.isArray(c_.items))c_.items=[];if(!Array.isArray(c_.mods))c_.mods=[];migrateItemData(c_.items)}
+  migrateItemData(P.bag);migrateItemData(P.collection);curC.v={ver:4,itemDataVersion:ITEM_DATA_VERSION,data:buildPlayerItemDataSaveBlock(),lv:P.lv,xp:P.xp,xpNext:P.xpNext,craftLv:P.craftLv||0,craftXp:P.craftXp||0,gold:P.gold,bankGold:P.bankGold|0,bankBox:P.bankBox||[],bankBoxPaidDay:P.bankBoxPaidDay||'',gemBox:P.gemBox||[],gemBoxPaidDay:P.gemBoxPaidDay||'',gems:P.gems,hpPot:P.hpPot,mpPot:P.mpPot,stele:P.stele||0,bag:P.bag,carts:P.carts||[],petStorage:P.petStorage||[],activePets:P.activePets||[],petCap:Math.max(1,Number(P.petCap)||2),sk:P.sk,eqk,vanityk,vanityOn:Object.assign({},P.vanityOn||{}),wardrobe:wardrobeK,wardrobeIdx:P.wardrobeIdx|0,wm:P.wm?P.bag.indexOf(P.wm):-1,hb:P.hb.map(x=>x==null?null:typeof x==='string'?x:(P.bag.indexOf(x)>=0?P.bag.indexOf(x):null)),hbSel:P.hbSel,mats:Object.assign({},P.mats),sl:P.sl,collection:P.collection||[],collectionSeen:P.collectionSeen||[],collectionStats:P.collectionStats||{str:0,def:0,spd:0,rate:0,hp:0,crit:0,critDmg:0},burstBonus:P.burstBonus|0,reviveUsed:Object.assign({affix:0,totem:0},P.reviveUsed||{}),undyingHelmCd:Math.max(0,Number(P.undyingHelmCd)||0),resourceCollections:Object.assign({},P.resourceCollections||{}),shopDaily:P.shopDaily||null,adminTune:P.isAdmin?(P.adminTune||{}):undefined};
+  curC.last=curW.last=Date.now();curW.worldTime=ENV.time;curW.pos[curC.id]=TESTROOM.on&&TESTROOM.ret?{x:TESTROOM.ret.x,y:TESTROOM.ret.y}:{x:P.x,y:P.y};const _ws=TESTROOM.on&&TESTROOM.worldStash?TESTROOM.worldStash:null;curW.st=ST;curW.ab=_ws?_ws.ab:ABUND_STELES;curW.ls=_ws?_ws.ls:LUANSHAN_STELES;curW.bs=_ws?_ws.bs:BERSERK_STELES;curW.so=_ws?_ws.so:SPAWNED_ORES;curW.wl=WALLS;curW.lamps=_ws?_ws.lamps:LAMPS;curW.scry=_ws?_ws.scry:STORAGE_CRYSTALS;curW.pcry=_ws?_ws.pcry:PLANT_CRYSTALS;curW.ccry=_ws?_ws.ccry:CHOP_CRYSTALS;curW.acry=_ws?_ws.acry:ATTACK_CRYSTALS;curW.tcry=_ws?_ws.tcry:TRANSFER_CRYSTALS;curW.ms=_ws?_ws.ms:MANA_STELES;curW.es=_ws?_ws.es:ENERGY_STELES;if(!(MPon&&mpRole==='guest')){curW.ch=_ws?_ws.ch:CHESTS;curW.fn=FURN;curW.et=ETABLES;curW.sh=SHELVES;curW.lib=LIBRARIES;curW.sp=_ws?_ws.sp:SAPLINGS;curW.crops=_ws?_ws.crops:CROPS}curW.tc=[...(_ws?_ws.tc:TREE_CUT)];curW.th=_ws?_ws.th:TREE_HP;curW.oc=[...ORE_CUT];curW.oh=ORE_HP;curW.fc=[...FLORA_CUT];curW.edits=[...WEDIT.entries()];writeDB()}
+function applySave(v){BAG_LOADING=true;try{return applySave_(v)}finally{BAG_LOADING=false}}function applySave_(v){P.shopDaily=(v.shopDaily&&typeof v.shopDaily==='object')?v.shopDaily:null;
+P.adminTune=Object.assign({atk:0,def:0,hp:0,mp:0,speed:0,rate:0,speedCap:0,rateCap:0},v.adminTune||{});delete P.adminTune.hpCap;delete P.adminTune.mpCap;P.lv=Math.max(1,Math.floor(Number(v.lv)||1));const oldXpNext=Math.max(1,Number(v.xpNext)||60),oldXp=Math.max(0,Number(v.xp)||0);P.xpNext=playerXpNeed(P.lv);P.xp=Math.min(P.xpNext-1,Math.floor(oldXp/oldXpNext*P.xpNext));P.craftLv=Math.max(0,v.craftLv|0);P.craftXp=Math.max(0,v.craftXp|0);P.gold=v.gold;P.bankGold=Math.max(0,v.bankGold|0);P.bankBox=Array.isArray(v.bankBox)?v.bankBox:[];migrateItemData(P.bankBox);P.bankBoxPaidDay=v.bankBoxPaidDay||'';P.gemBox=Array.isArray(v.gemBox)?v.gemBox.filter(x=>x&&x.pot==='apoth_gem'):[];migrateItemData(P.gemBox);P.gemBoxPaidDay=v.gemBoxPaidDay||'';P.gems=v.gems;P.hpPot=v.hpPot;P.mpPot=v.mpPot;P.stele=v.stele||0;P.bag=[];P.carts=Array.isArray(v.carts)?v.carts.slice(0,CART_MAX):[];for(const c_ of P.carts){if(!Array.isArray(c_.items))c_.items=[];if(!Array.isArray(c_.mods))c_.mods=[];migrateItemData(c_.items)}P.petCap=Math.max(1,Math.floor(Number(v.petCap)||2));P.petStorage=Array.isArray(v.petStorage)?v.petStorage.filter(Boolean):[];if(!P.petStorage.length&&Array.isArray(v.pets))for(const pid of v.pets)if(PET_DEFS[pid]){const pi=makePetItem(pid);if(pi)P.petStorage.push(pi)}migrateItemData(P.petStorage);const _stIds=new Set(P.petStorage.map(x=>x.id));P.activePets=Array.isArray(v.activePets)?[...new Set(v.activePets.map(x=>{if(_stIds.has(x))return x;const m=P.petStorage.find(p_=>itemDisplayId(p_)===x);return m?m.id:null}).filter(Boolean))].slice(0,petCap()):[];
   if(v.ver>=2){P.sk=Object.assign({combat:0,logging:0,mining:0,foraging:0,crafting:0},v.sk||{});if(v.sk&&!Object.prototype.hasOwnProperty.call(v.sk,'crafting')){let cx=0;for(let i=0;i<(P.craftLv||0);i++)cx+=skNeed(i);cx+=P.craftXp||0;P.sk.crafting=cx}P.burstBonus=Math.max(0,Math.floor(Number(v.burstBonus)||0));P.reviveUsed=Object.assign({affix:0,totem:0},v.reviveUsed||{});P.undyingHelmCd=Math.max(0,Number(v.undyingHelmCd)||0);restorePlayerItemData(v);P.sl=Object.assign({xp:{},bk:{},q:null,auto:false,autoPaused:false,autoId:'goblin'},v.sl||{});P.sl.xp=P.sl.xp||{};P.sl.bk=P.sl.bk||{};P.collection=Array.isArray(v.collection)?v.collection:[];P.collectionSeen=Array.isArray(v.collectionSeen)?v.collectionSeen:[];P.collectionStats=Object.assign({str:0,def:0,spd:0,rate:0,hp:0,crit:0,critDmg:0},v.collectionStats||{});P.bag=Array.isArray(v.bag)?v.bag.map(it=>normalizePotName(it)):[];migrateItemData(P.bag);migrateItemData(P.collection);P.resourceCollections=Object.assign({},v.resourceCollections||{});normalizeResourceCollections();syncGoldenLeafQuality();if(v.ver<3){for(const it of P.bag)for(const a of getItemAffixes(it))if(a&&a[0]==='ls')a[1]=Math.min(2,Math.max(0,Number(a[1])||0)*.2)}if(Array.isArray(P.bag))normalizeBagStacks();{const hasSplitStatue=P.collection.some(x=>x&&itemDisplayId(x)==='split_statue');const seenCounts=new Map();P.collection=P.collection.filter(it=>{if(!isCollectible(it)){addBagItem(it);return false}const id=itemDisplayId(it),cap=(id!=='split_statue'&&hasSplitStatue)?2:1,cur=seenCounts.get(id)||0;if(cur>=cap){addBagItem(it);return false}seenCounts.set(id,cur+1);return true});normalizeBagStacks()}for(const it of P.bag){if(it&&typeof it.nm==='string'&&/^管理員(女僕|海盜)/.test(it.nm)){const _nn=it.nm.replace(/^管理員/,'');setItemDisplayName(it,_nn)}if(it&&typeof it.nm==='string'&&['王牙胸甲','王牙護手','王牙長靴','哥布林王之牙胸甲','哥布林王之牙護手','哥布林王之牙長靴'].includes(it.nm))it.q=3;if(it&&it.s==='w')it.ench=Object.assign({},it.ench||{});const affixes=getItemAffixes(it),i=affixes.findIndex(x=>x[0]==='skate');if(i>=0){const t=affixes[i][1];affixes.splice(i,1);setItemAffixes(it,affixes);it.tr=[{k:'skate',lv:clamp(Math.round(t)||1,1,TR.skate.max),xp:0}]} }for(const it of P.bag)if(it.s==='w'){if(it.base==null)it.base=Math.max(1,Math.round(rint(3,20)*QM[it.q]));if(!it.ws)it.ws='quick'}P.wm=P.bag[v.wm]||null;for(const k in v.eqk)P.eq[k]=P.bag[v.eqk[k]]||null;P.vanity={ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null};P.vanityOn={ear:false,helm:false,neck:false,chest:false,glove:false,boots:false,ring1:false,ring2:false};if(v.vanityk)for(const k in P.vanity)if(v.vanityk[k]!=null)P.vanity[k]=P.bag[v.vanityk[k]]||null;if(v.vanityOn)for(const k in P.vanityOn)P.vanityOn[k]=!!v.vanityOn[k];P.wardrobeIdx=clamp(v.wardrobeIdx|0,0,2);P.wardrobe=[0,1,2].map(i=>{const src=Array.isArray(v.wardrobe)&&v.wardrobe[i],out={ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null};if(src)for(const k in out)if(src[k]!=null)out[k]=P.bag[src[k]]||null;return out});P.wardrobe[P.wardrobeIdx]=Object.assign({},P.eq);if(v.hb){P.hb=v.hb.map(x=>x==null?null:typeof x==='string'?x:(P.bag[x]||null));P.hbSel=v.hbSel||0}else hbDefault()}else{giveBow();hbDefault()}hbFix();P.hp=P.maxhp;P.mp=P.maxmp}
 function giveBow(){const b=newItem('w',{q:0,lv:1});addBagItem(b);P.wm=b;addBagItem({id:uid(),s:'tool',q:1,lv:1,af:[],pot:'arrow_normal',nm:'石製箭矢',n:100})}
 function giveStarter(){P.bag=[];giveBow();P.hpPot=2;P.mpPot=2;P.stele=1;hbDefault(true)}
@@ -992,7 +1354,7 @@ function fmtT(t){t=Math.floor(t);return String(Math.floor(t/60)).padStart(2,'0')
 /* 大數值顯示縮寫：1,000→1k、1,000,000→1m；只改顯示，不改實際數值。 */
 function fmtN(value){const n=Number(value);if(!Number.isFinite(n))return String(value??0);const a=Math.abs(n),units=[[1e12,'t'],[1e9,'b'],[1e6,'m'],[1e3,'k']];for(const [base,suffix] of units)if(a>=base){let v=Math.round((n/base)*10)/10;if(Math.abs(v)>=1000){const next=units[units.findIndex(x=>x[0]===base)-1];if(next){v=Math.round((n/next[0])*10)/10;return String(v).replace(/\.0$/,'')+next[1]}}return String(v).replace(/\.0$/,'')+suffix}return Math.trunc(n).toLocaleString('en-US')}
 /* 將顯示文字內所有達千位的數字統一縮寫；只處理畫面文字，不改變遊戲資料。 */
-function fmtDisplayText(value){return String(value??'').replace(/(^|[^\w.])([+-]?\d[\d,]*(?:\.\d+)?)(?=$|[^\w])/g,(all,lead,raw)=>{const n=Number(raw.replace(/,/g,''));return Number.isFinite(n)&&Math.abs(n)>=1000?lead+fmtN(n):all})}
+function fmtDisplayText(value){if(typeof value==='number')return Math.abs(value)>=1000?fmtN(value):String(value);const str=String(value??'');if(str.length<4||!/\d{4}/.test(str))return str;return str.replace(/(^|[^\w.])([+-]?\d[\d,]*(?:\.\d+)?)(?=$|[^\w])/g,(all,lead,raw)=>{const n=Number(raw.replace(/,/g,''));return Number.isFinite(n)&&Math.abs(n)>=1000?lead+fmtN(n):all})}
 /* DOM 介面也統一處理，涵蓋背包、商店、任務、管理員面板等非 Canvas 文字。 */
 function formatVisibleNumberNodes(root){if(!root||!document.createTreeWalker)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const node of nodes){const p=node.parentElement;if(!p||p.closest('script,style,textarea,input,code,pre,[contenteditable="true"]'))continue;const next=fmtDisplayText(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next}}
 formatVisibleNumberNodes(document.body);
@@ -1089,14 +1451,15 @@ function askWorld(cb){const w=document.createElement('div');w.style.cssText='pos
   const mk=(tx_,ok)=>{const x=document.createElement('button');x.textContent=tx_;x.style.cssText='flex:1;padding:10px;font-size:15px;border-radius:8px;border:1px solid #c9a24a;background:#2a1f3e;color:#fff';x.onclick=()=>done(ok);return x};
   r.append(mk('建立世界',true),mk('取消',false));b.append(t,l1,n,r);w.append(b);document.body.append(w);
   n.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')done(true);else if(e.key==='Escape')done(false)});n.focus();n.select()}
-function newGame(ch,wd){TESTROOM.on=false;TESTROOM.ret=null;TESTROOM.items=[];TESTROOM.slots=[];TESTROOM.stash=[];curC=ch||null;curW=wd||null;ST=(curW&&curW.st)||[];ABUND_STELES=(curW&&curW.ab)||[];LUANSHAN_STELES=(curW&&curW.ls)||[];BERSERK_STELES=(curW&&curW.bs)||[];SPAWNED_ORES=Object.assign({},(curW&&curW.so)||{});WALLS=(curW&&curW.wl)||[];LAMPS=(curW&&Array.isArray(curW.lamps))?curW.lamps.map(l=>({id:l.id||uid(),x:Number(l.x)||0,y:Number(l.y)||0,s:Number(l.s)||.85})):defaultVillageLamps();STORAGE_CRYSTALS=(curW&&curW.scry)||[];PLANT_CRYSTALS=(curW&&curW.pcry)||[];CHOP_CRYSTALS=(curW&&curW.ccry)||[];ATTACK_CRYSTALS=(curW&&curW.acry)||[];TRANSFER_CRYSTALS=(curW&&curW.tcry)||[];MANA_STELES=(curW&&curW.ms)||[];ENERGY_STELES=(curW&&curW.es)||[];WAND_SEL=null;applyDiff('expert');CHESTS=(curW&&curW.ch)||[];FURN=((curW&&curW.fn)||[]).map(normFurn);ETABLES=((curW&&curW.et)||[]).map(e=>({id:e.id||uid(),x:Number(e.x)||0,y:Number(e.y)||0}));LIBRARIES=((curW&&curW.lib)||[]).map(l=>({id:l.id||uid(),x:Number(l.x)||0,y:Number(l.y)||0,books:Object.assign({},l.books||{})}));SHELVES=((curW&&curW.sh)||[]).map(s=>({id:s.id||uid(),k:SHELF_DEFS[s.k]?s.k:'shelf_wood',x:Number(s.x)||0,y:Number(s.y)||0}));SAPLINGS=((curW&&curW.sp)||[]).map(s=>({id:s.id||uid(),tx:s.tx|0,ty:s.ty|0,x:Number(s.x)||(s.tx*TS+16),y:Number(s.y)||(s.ty*TS+28),t:Math.max(0,Number(s.t)||0),max:Math.max(60,Number(s.max)||300)}));for(const c_ of CHESTS){if(!Array.isArray(c_.items))c_.items=[];migrateItemData(c_.items)}for(const cc_ of CHOP_CRYSTALS){if(cc_&&cc_.axe)normalizeItemData(cc_.axe)}
+function newGame(ch,wd){TESTROOM.on=false;TESTROOM.ret=null;TESTROOM.items=[];TESTROOM.slots=[];TESTROOM.stash=[];curC=ch||null;curW=wd||null;ST=(curW&&curW.st)||[];ABUND_STELES=(curW&&curW.ab)||[];LUANSHAN_STELES=(curW&&curW.ls)||[];BERSERK_STELES=(curW&&curW.bs)||[];SPAWNED_ORES=Object.assign({},(curW&&curW.so)||{});WALLS=(curW&&curW.wl)||[];LAMPS=(curW&&Array.isArray(curW.lamps))?curW.lamps.map(l=>({id:l.id||uid(),x:Number(l.x)||0,y:Number(l.y)||0,s:Number(l.s)||.85})):defaultVillageLamps();STORAGE_CRYSTALS=(curW&&curW.scry)||[];PLANT_CRYSTALS=(curW&&curW.pcry)||[];CHOP_CRYSTALS=(curW&&curW.ccry)||[];ATTACK_CRYSTALS=(curW&&curW.acry)||[];TRANSFER_CRYSTALS=(curW&&curW.tcry)||[];MANA_STELES=(curW&&curW.ms)||[];ENERGY_STELES=(curW&&curW.es)||[];WAND_SEL=null;applyDiff('expert');CHESTS=(curW&&curW.ch)||[];FURN=((curW&&curW.fn)||[]).map(normFurn);ETABLES=((curW&&curW.et)||[]).map(e=>({id:e.id||uid(),x:Number(e.x)||0,y:Number(e.y)||0}));LIBRARIES=((curW&&curW.lib)||[]).map(l=>({id:l.id||uid(),x:Number(l.x)||0,y:Number(l.y)||0,books:Object.assign({},l.books||{})}));SHELVES=((curW&&curW.sh)||[]).map(s=>({id:s.id||uid(),k:SHELF_DEFS[s.k]?s.k:'shelf_wood',x:Number(s.x)||0,y:Number(s.y)||0}));SAPLINGS=((curW&&curW.sp)||[]).map(s=>({id:s.id||uid(),tx:s.tx|0,ty:s.ty|0,x:Number(s.x)||(s.tx*TS+16),y:Number(s.y)||(s.ty*TS+28),t:Math.max(0,Number(s.t)||0),max:Math.max(60,Number(s.max)||300)}));
+  CROPS=((curW&&curW.crops)||[]).map(c=>({id:c.id||uid(),cropId:CROP_DEFS[c.cropId]?c.cropId:'plantain',tx:c.tx|0,ty:c.ty|0,x:Number(c.x)||(c.tx*TS+16),y:Number(c.y)||(c.ty*TS+28),t:Math.max(0,Number(c.t)||0),max:Math.max(60,Number(c.max)||(2*DAY_LEN))}));for(const c_ of CHESTS){if(!Array.isArray(c_.items))c_.items=[];migrateItemData(c_.items)}for(const cc_ of CHOP_CRYSTALS){if(cc_&&cc_.axe)normalizeItemData(cc_.axe)}
 for(const ac_ of ATTACK_CRYSTALS){if(ac_&&ac_.bow)normalizeItemData(ac_.bow)}
-for(const tc_ of TRANSFER_CRYSTALS){if(tc_&&Array.isArray(tc_.filters))for(const f_ of tc_.filters)if(f_&&f_.sample)normalizeItemData(f_.sample)}CARTR.length=0;SEED=wd?wd.seed:rint(1,99999);TC.clear();OC.clear();BC.clear();
+for(const tc_ of TRANSFER_CRYSTALS){if(tc_&&Array.isArray(tc_.filters))for(const f_ of tc_.filters)if(f_&&f_.sample)normalizeItemData(f_.sample)}CARTR.length=0;PETR.length=0;SEED=wd?wd.seed:rint(1,99999);TC.clear();OC.clear();BC.clear();
   gT=0;bossAt=BOSS_T;bossNo=0;kills=0;atkPtr=null;fade=null;WEDIT=new Map(Array.isArray(wd&&wd.edits)?wd.edits:[]);TC.clear();OC.clear();BC.clear();
   P={x:MW/2,y:MH/2,hp:100,maxhp:100,mp:100,maxmp:100,mpRegen:7,lv:1,xp:0,xpNext:playerXpNeed(1),speed:150,face:1,atk:1,baseAtk:1,rate:.3,fireT:0,crit:.22,critMul:1.75,multi:1,pierce:2,range:8,inv:0,dash:0,dx:1,dy:0,cdr:1,dch:99,dct:0,vx:0,vy:0,sk8:1,sk8T:0,
-    gold:0,bankGold:0,bankBox:[],bankBoxPaidDay:'',gems:0,hpPot:0,mpPot:0,adminTune:{atk:0,def:0,hp:0,mp:0,speed:0,rate:0,speedCap:0,rateCap:0},craftLv:0,craftXp:0,homeWardT:0,reviveUsed:{affix:0,totem:0},undyingHelmCd:0,cd:{dash:0,pot:0,wsk:0},stele:0,rf:null,tg:null,ang:0,bow:0,bowVib:0,xbowAmmo:2,xbowReload:0,toolAnim:0,mv:false,step:0,wisp:0,wispT:1,ghost:0,atkHeld:false,sq:0,rx:0,ry:0,wm:null,ws:null,hb:[null,null,null,null,null,null],hbSel:0,hbLast:0,hbT:0,atkPrev:false,ownG:new Set(),ownW:new Set(),flame:0,burnT:0,eq:{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},vanity:{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},vanityOn:{ear:false,helm:false,neck:false,chest:false,glove:false,boots:false,ring1:false,ring2:false},em:{atk:1,hp:1,crit:0,speed:1,rate:1,mp:1}};
+    gold:0,bankGold:0,bankBox:[],bankBoxPaidDay:'',gemBox:[],gemBoxPaidDay:'',gems:0,hpPot:0,mpPot:0,adminTune:{atk:0,def:0,hp:0,mp:0,speed:0,rate:0,speedCap:0,rateCap:0},craftLv:0,craftXp:0,homeWardT:0,reviveUsed:{affix:0,totem:0},undyingHelmCd:0,cd:{dash:0,pot:0,wsk:0},stele:0,rf:null,tg:null,ang:0,bow:0,bowVib:0,xbowAmmo:2,xbowReload:0,toolAnim:0,mv:false,step:0,wisp:0,wispT:1,ghost:0,atkHeld:false,sq:0,rx:0,ry:0,wm:null,ws:null,hb:[null,null,null,null,null,null],hbSel:0,hbLast:0,hbT:0,atkPrev:false,ownG:new Set(),ownW:new Set(),flame:0,burnT:0,eq:{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},vanity:{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},vanityOn:{ear:false,helm:false,neck:false,chest:false,glove:false,boots:false,ring1:false,ring2:false},em:{atk:1,hp:1,crit:0,speed:1,rate:1,mp:1}};
   E=[];A=[];PT=[];DN=[];FX=[];CO=[];GI=[];EA=[];WILD_FLORA=[];floraGrowT=0;toasts=[];banner=null;
-  P.sk={combat:0,logging:0,mining:0,foraging:0,crafting:0};P.mats=Object.fromEntries(MATS.map(m=>[m.id,0]));normalizePlayerItemData();P.craftLv=P.craftXp=0;TREE_CUT=new Set(wd&&wd.tc||[]);TREE_HP=Object.assign({},wd&&wd.th||{});ORE_CUT=new Set(wd&&wd.oc||[]);ORE_HP=Object.assign({},wd&&wd.oh||{});FLORA_CUT=new Set(wd&&wd.fc||[]);FLORA_HP={};P.homeWardT=0;P.sl={xp:{},bk:{},q:null,auto:false,autoPaused:false,autoId:'goblin'};P.collection=[];P.collectionSeen=[];P.collectionStats={str:0,def:0,spd:0,rate:0,hp:0,crit:0,critDmg:0};P.wardrobeIdx=0;P.wardrobe=[{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null}];P.resourceCollections={};P.bag=[];if(ch){if(ch.v)applySave(ch.v);else giveStarter();const ps=wd&&wd.pos&&wd.pos[ch.id];if(ps){P.x=ps.x;P.y=ps.y;P.keep=true}}
+  P.sk={combat:0,logging:0,mining:0,foraging:0,crafting:0};P.mats=Object.fromEntries(MATS.map(m=>[m.id,0]));normalizePlayerItemData();P.craftLv=P.craftXp=0;TREE_CUT=new Set(wd&&wd.tc||[]);TREE_HP=Object.assign({},wd&&wd.th||{});ORE_CUT=new Set(wd&&wd.oc||[]);ORE_HP=Object.assign({},wd&&wd.oh||{});FLORA_CUT=new Set(wd&&wd.fc||[]);FLORA_HP={};P.homeWardT=0;P.sl={xp:{},bk:{},q:null,auto:false,autoPaused:false,autoId:'goblin'};P.collection=[];P.collectionSeen=[];P.collectionStats={str:0,def:0,spd:0,rate:0,hp:0,crit:0,critDmg:0};P.wardrobeIdx=0;P.wardrobe=[{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null},{ear:null,helm:null,neck:null,chest:null,glove:null,boots:null,ring1:null,ring2:null}];P.resourceCollections={};P.petStorage=[];P.activePets=[];P.petCap=2;P.bag=[];if(ch){if(ch.v)applySave(ch.v);else giveStarter();const ps=wd&&wd.pos&&wd.pos[ch.id];if(ps){P.x=ps.x;P.y=ps.y;P.keep=true}}
   if(ch&&ch.name==='rzst0447'){P.isAdmin=true;P.creative=true;grantDevTools();toast('創造模式：無敵・無限魔力・無冷卻・可創造並編輯裝備')}
   envReset(wd&&wd.worldTime);applyEquip();startRun();state='play'}
 
@@ -1113,42 +1476,45 @@ function makeMonsterHeldWeapon(type,lv){
   return null;
 }
 const MONSTER_TRAITS=Object.freeze({
-  tank:{id:'tank',name:'重裝',tier:'regular',col:'#e6b84c',maxLv:3,minLv:1,w:14,desc:l=>`生命 +${l*35}%、減傷 ${l*10}%`},
-  speedy:{id:'speedy',name:'神速',tier:'regular',col:'#7fe8ff',maxLv:3,minLv:1,w:14,desc:l=>`移動速度 +${l*18}%`},
-  fiery:{id:'fiery',name:'烈焰',tier:'regular',col:'#ff7a3a',maxLv:2,minLv:2,w:12,desc:l=>`攻擊附帶灼燒（${l}階）`},
-  regen:{id:'regen',name:'再生',tier:'regular',col:'#6dff7a',maxLv:3,minLv:3,w:11,desc:l=>`每秒回復 ${(l*1.5).toFixed(1)}% 生命（灼燒／冰霜減半）`},
-  counter:{id:'counter',name:'反擊',tier:'regular',col:'#ffb04a',maxLv:2,minLv:4,w:10,desc:l=>`受擊 ${l*18}% 機率反射箭矢`},
-  adaptive:{id:'adaptive',name:'適應',tier:'advanced',col:'#a68aff',maxLv:3,minLv:8,w:9,desc:l=>`記憶最近 ${l} 種傷害類型並減傷 ${l*22}%（切換攻擊破防）`},
-  reflect:{id:'reflect',name:'反射',tier:'advanced',col:'#ff5a8a',maxLv:2,minLv:10,w:9,desc:l=>`反彈 ${l*10}% 直接普攻傷害（技能／爆炸不觸發）`},
-  grenade:{id:'grenade',name:'榴彈',tier:'advanced',col:'#ff5a4a',maxLv:2,minLv:10,w:9,desc:l=>`週期發射紅圈預警爆炸榴彈`},
-  split:{id:'split',name:'分裂',tier:'advanced',col:'#82e84a',maxLv:3,minLv:10,w:10,desc:l=>`死亡時分裂成 2 隻弱化分身（可連續分裂 ${l} 次）`},
-  drain:{id:'drain',name:'嗜魔',tier:'advanced',col:'#b57aff',maxLv:2,minLv:12,w:8,desc:l=>`命中吸取 ${l*8} 魔力，低魔時傷害 +${l*15}%`},
-  repelling:{id:'repelling',name:'排斥',tier:'legendary',col:'#ffd45a',maxLv:2,minLv:14,w:7,desc:l=>`週期釋放斥力波推開近身玩家`},
-  pulling:{id:'pulling',name:'牽引',tier:'legendary',col:'#c46bff',maxLv:2,minLv:14,w:7,desc:l=>`週期釋放引力波將玩家拉近`},
-  teleport:{id:'teleport',name:'傳送',tier:'legendary',col:'#d09aff',maxLv:2,minLv:14,w:8,desc:l=>`受擊 ${l*18}% 機率瞬移閃避（暈眩／緩速失效）`},
-  rapid_fire:{id:'rapid_fire',name:'連擊',tier:'regular',col:'#ff9a42',maxLv:3,minLv:2,w:12,desc:l=>`攻擊與技能冷卻速度 +${l*25}%`},
-  berserk:{id:'berserk',name:'狂暴',tier:'advanced',col:'#ff4d4d',maxLv:3,minLv:6,w:10,desc:l=>`血量越低，攻擊力與移速最高提升 ${l*20}%`},
-  vampiric:{id:'vampiric',name:'噬血',tier:'advanced',col:'#d93870',maxLv:2,minLv:8,w:9,desc:l=>`造成傷害時回復 ${l*30}% 傷害量生命`},
-  undying:{id:'undying',name:'重生',tier:'legendary',col:'#6dffb8',maxLv:3,minLv:12,w:7,desc:l=>`死亡時以 60% 血量重生（最多 ${l} 次；同時擁有分裂時會邊重生邊分裂，灼燒擊殺無法觸發）`},
-  killer_aura:{id:'killer_aura',name:'殺戮光環',tier:'legendary',col:'#ff3b5c',maxLv:3,minLv:16,w:7,desc:l=>`週期性對 120px 內玩家發動紅圈警示範圍傷害`}
+  tank:{id:'tank',name:'重裝',tier:'regular',col:'#e6b84c',maxLv:10,minLv:1,w:14,desc:l=>`生命 +${l*35}%、減傷 ${Math.min(75,l*8)}%`},
+  speedy:{id:'speedy',name:'神速',tier:'regular',col:'#7fe8ff',maxLv:10,minLv:1,w:14,desc:l=>`移動速度 +${l*18}%`},
+  fiery:{id:'fiery',name:'烈焰',tier:'regular',col:'#ff7a3a',maxLv:10,minLv:4,w:12,desc:l=>`攻擊附帶灼燒（${l}階）`},
+  regen:{id:'regen',name:'再生',tier:'regular',col:'#6dff7a',maxLv:10,minLv:7,w:11,desc:l=>`每秒回復 ${(l*1.5).toFixed(1)}% 生命（灼燒／冰霜減半）`},
+  counter:{id:'counter',name:'反擊',tier:'regular',col:'#ffb04a',maxLv:10,minLv:10,lvStep:28,w:9,desc:l=>`受擊 ${Math.min(70,l*12)}% 機率反射箭矢`},
+  adaptive:{id:'adaptive',name:'適應',tier:'advanced',col:'#a68aff',maxLv:10,minLv:16,lvStep:28,w:9,desc:l=>`記憶最近 ${l} 種傷害類型並減傷 ${Math.min(80,l*16)}%（切換攻擊破防）`},
+  reflect:{id:'reflect',name:'反射',tier:'advanced',col:'#ff5a8a',maxLv:10,minLv:20,lvStep:30,w:8,desc:l=>`反彈 ${l*10}% 直接普攻傷害（技能／爆炸不觸發）`},
+  grenade:{id:'grenade',name:'榴彈',tier:'advanced',col:'#ff5a4a',maxLv:10,minLv:20,lvStep:28,w:9,desc:l=>`週期發射紅圈預警爆炸榴彈`},
+  split:{id:'split',name:'分裂',tier:'advanced',col:'#82e84a',maxLv:5,minLv:25,lvStep:35,w:8,desc:l=>`死亡時分裂成 2 隻弱化分身（可連續分裂 ${l} 次）`},
+  drain:{id:'drain',name:'嗜魔',tier:'advanced',col:'#b57aff',maxLv:10,minLv:22,lvStep:28,w:8,desc:l=>`命中吸取 ${l*8} 魔力，低魔時傷害 +${l*15}%`},
+  repelling:{id:'repelling',name:'排斥',tier:'legendary',col:'#ffd45a',maxLv:10,minLv:28,lvStep:30,w:7,desc:l=>`週期釋放斥力波推開近身玩家`},
+  pulling:{id:'pulling',name:'牽引',tier:'legendary',col:'#c46bff',maxLv:10,minLv:28,lvStep:30,w:7,desc:l=>`週期釋放引力波將玩家拉近`},
+  teleport:{id:'teleport',name:'傳送',tier:'legendary',col:'#d09aff',maxLv:10,minLv:30,lvStep:30,w:8,desc:l=>`受擊 ${Math.min(65,l*12)}% 機率瞬移閃避（暈眩／緩速失效）`},
+  rapid_fire:{id:'rapid_fire',name:'連擊',tier:'regular',col:'#ff9a42',maxLv:10,minLv:5,lvStep:26,w:12,desc:l=>`攻擊與技能冷卻速度 +${l*25}%`},
+  berserk:{id:'berserk',name:'狂暴',tier:'advanced',col:'#ff4d4d',maxLv:10,minLv:14,lvStep:28,w:10,desc:l=>`血量越低，攻擊力與移速最高提升 ${l*20}%`},
+  vampiric:{id:'vampiric',name:'噬血',tier:'advanced',col:'#d93870',maxLv:10,minLv:18,lvStep:28,w:9,desc:l=>`造成傷害時回復 ${l*30}% 傷害量生命`},
+  undying:{id:'undying',name:'重生',tier:'legendary',col:'#6dffb8',maxLv:6,minLv:32,lvStep:35,w:7,desc:l=>`死亡時以 60% 血量重生（最多 ${l} 次；同時擁有分裂時會邊重生邊分裂，灼燒擊殺無法觸發）`},
+  killer_aura:{id:'killer_aura',name:'殺戮光環',tier:'legendary',col:'#ff3b5c',maxLv:10,minLv:35,lvStep:30,w:7,desc:l=>`週期性對 120px 內玩家發動紅圈警示範圍傷害`}
 });
 function enemyTraitLv(e,id){const t=e&&e.traits&&e.traits.find(x=>x.id===id);return t?t.lv:0}
 function rollMonsterTraits(type,lv,elite,eliteMob,hm){
   if(hm||TESTROOM.on)return[];
-  // 詞條出現機率、擁有數量與等級皆隨怪物等級提升
-  const chance=Math.min(0.96,(elite?0.55:0.10)+Math.max(0,lv-1)*0.024);
+  // 詞條成長節奏放緩（無硬上限）：約 100 級時最多 8 個詞條、等級 4~5 級，超過 100 級仍可繼續成長
+  const chance=Math.min(1,(elite?0.50:0.08)+Math.max(0,lv-1)*0.007);
   if(Math.random()>=chance)return[];
-  const maxTraits=elite?(lv>=35?5:lv>=20?4:3):(lv>=35?4:lv>=20?3:lv>=8?2:1);
-  const suppress=Math.max(0.08,(elite?0.26:0.42)-Math.max(0,lv-1)*0.008);
   const pool=Object.values(MONSTER_TRAITS).filter(t=>lv>=t.minLv&&!(elite&&t.id==='split'));
+  if(!pool.length)return[];
+  const minTraits=Math.min(pool.length,(elite&&lv>=45?2:1)+Math.floor(Math.max(0,lv-1)/50));
+  const targetMax=Math.min(pool.length,(elite?2:1)+Math.floor(Math.max(0,lv-1)/16));
+  const suppress=Math.max(0.18,(elite?0.42:0.55)-Math.max(0,lv-1)*0.0025);
   const out=[],used=new Set();
-  for(let i=0;i<maxTraits&&pool.length;i++){
-    if(i>0&&Math.random()<suppress)break;
+  for(let i=0;i<targetMax;i++){
+    if(i>=minTraits&&Math.random()<suppress)break;
     const avail=pool.filter(t=>!used.has(t.id));if(!avail.length)break;
     const tot=avail.reduce((a,t)=>a+(t.w||8),0);let r=Math.random()*tot,pick=avail[0];
     for(const t of avail){r-=(t.w||8);if(r<=0){pick=t;break}}
     used.add(pick.id);
-    const tLv=clamp(1+Math.floor(Math.max(0,lv-pick.minLv)/8),1,pick.maxLv);
+    const step=pick.lvStep||(pick.tier==='legendary'?30:pick.tier==='advanced'?28:26);
+    const tLv=clamp(1+Math.floor(Math.max(0,lv-pick.minLv)/step)+(elite&&lv>=35?1:0),1,pick.maxLv);
     out.push({id:pick.id,lv:tLv});
   }
   return out;
@@ -1171,7 +1537,7 @@ addEventListener('keydown',e=>{
   if(state==='play'&&P&&k==='r'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){cycleArrow();return}
   if(state==='equip'){if(k==='e'||k==='i'||k==='Escape'||k==='p')state='play';return}
   if(state==='craft'){if(CR.searchFocus){if(k==='Escape'||k==='Enter'){CR.searchFocus=false;e.preventDefault()}else if(k==='Backspace'){CR.search=CR.search.slice(0,-1);CR.jeiPage=0;e.preventDefault()}else if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){CR.search+=e.key;CR.jeiPage=0;e.preventDefault()}return}if(k==='r'&&(CR.hoverKey||CR.selectedKey)){const key=CR.hoverKey||CR.selectedKey,en=craftJeiEntries().find(x=>x.key===key);if(en)craftJeiSelect(en,'out',false);return}if(k==='u'&&(CR.hoverKey||CR.selectedKey)){const key=CR.hoverKey||CR.selectedKey,en=craftJeiEntries().find(x=>x.key===key);if(en)craftJeiSelect(en,'use',false);return}if(k==='Backspace'){craftJeiBack();e.preventDefault();return}if(k==='/'){CR.searchFocus=true;e.preventDefault();return}if(k==='Enter'&&CR.recipeList&&CR.recipeList.length){craftDo(null,CR.qty);e.preventDefault();return}if(k==='ArrowUp'){CR.qty++;e.preventDefault();return}if(k==='ArrowDown'){CR.qty=Math.max(1,CR.qty-1);e.preventDefault();return}if(k==='Escape'&&SIDE.craftbag&&SIDE.craftbag.open){sideSet(SIDE.craftbag,false);return}if(k==='ArrowLeft'){craftJeiCycle(-1);e.preventDefault();return}if(k==='ArrowRight'){craftJeiCycle(1);e.preventDefault();return}if(k==='i'||k==='f'||k==='Escape'||k==='p'){closeSmith();return}}
-  if(state==='smith'||state==='slayer'||state==='stele'||state==='chest'||state==='furnace'||state==='bank'){if(k==='i'||k==='f'||k==='Escape'||k==='p')closeSmith();return}
+  if(state==='smith'||state==='slayer'||state==='stele'||state==='chest'||state==='furnace'||state==='bank'||state==='jeweler'){if(state==='jeweler'&&JEW.pop&&k==='Escape'){JEW.pop=null;return}if(k==='i'||k==='f'||k==='Escape'||k==='p')closeSmith();return}
   if(state==='enchant'||state==='library'){if(k==='i'||k==='f'||k==='Escape'||k==='p'){closeEnchant();return}}
   if(state==='shop'){if(k==='i'||k==='f'||k==='Escape'||k==='p'){if(SH.pop&&k==='Escape')SH.pop=null;else closeShop()}return}
   if(k==='f'&&state==='play'){if(!e.repeat&&nearKind())openNpc();return}
@@ -1210,8 +1576,8 @@ function quickDropHotbar(){
     else{unequip(it,true);removeBagItem(it,{recalc:false});if(P.hb)for(let i=0;i<P.hb.length;i++)if(P.hb[i]===it||(P.hb[i]&&P.hb[i].id===it.id))P.hb[i]=null;dropped=it}
   }
   if(!dropped)return;
-  dropItem(false,dx,dy,0,()=>dropped);
-  if(MPon&&mpRole==='guest')bcast({t:'drop',it:dropped,x:dx,y:dy},false);
+  dropItem(false,dx,dy,0,()=>dropped,undefined,true);
+  if(MPon&&mpRole==='guest'){const _g=GI[GI.length-1],_gid=(_g&&_g.gid)||('it_'+mpId+'_'+Math.random().toString(36).slice(2,9));if(_g)_g.gid=_gid;bcast({t:'playerDrop',i:mpId,gid:_gid,it:dropped,x:dx,y:dy},false);}
   hbFix();applyEquip();save();toast('已丟棄 '+label);
 }
 function pdesign(e){return{x:(e.clientX-rect.left)/S,y:(e.clientY-rect.top)/S}}
@@ -1271,7 +1637,7 @@ cv.addEventListener('pointerdown',e=>{if(document.activeElement!==cv)try{cv.focu
   if(state==='title'){state='chars';MN.sc=0;return}if(state==='chars'||state==='worlds'){menuTap(p);return}
   if(state==='dead'){respawn();return}
   if(state==='craft'&&e.pointerType==='mouse'&&e.button===2){craftRightTap(p);return}
-  if(state==='equip'||state==='smith'||state==='shop'||state==='slayer'||state==='craft'||state==='stele'||state==='chest'||state==='furnace'||state==='bank'||state==='enchant'||state==='library'){if(state==='slayer'&&SLU.dpan&&inR(p,SLU.dpan))SLU.dr={id:e.pointerId,y0:p.y,s0:SLU.ds||0,on:false};eqDown(p,e.pointerId,e.pointerType);return}
+  if(state==='equip'||state==='smith'||state==='shop'||state==='slayer'||state==='craft'||state==='stele'||state==='chest'||state==='furnace'||state==='bank'||state==='jeweler'||state==='enchant'||state==='library'){if(state==='slayer'&&SLU.dpan&&inR(p,SLU.dpan))SLU.dr={id:e.pointerId,y0:p.y,s0:SLU.ds||0,on:false};eqDown(p,e.pointerId,e.pointerType);return}
   if(state==='play'&&POWER_MENU){if(handlePowerMenuClick(p))return;POWER_MENU=null;return}
   if(state==='play'&&TESTROOM.on&&testRoomHudClick(p))return;
   if(effTapHit(p)||envTapHit(p))return;if(inC(p,menuBtn)){openBag();return}
@@ -1327,8 +1693,8 @@ cv.addEventListener('pointerdown',e=>{if(document.activeElement!==cv)try{cv.focu
   }}
   if(e.pointerType==='mouse'&&e.button===0){mouse.x=p.x;mouse.y=p.y;mouse.t=T;atkPtr=e.pointerId}
   ptrs[e.pointerId]=p});
-cv.addEventListener('wheel',e=>{if(state==='slayer'){if(SLU.dpan&&inR(mouse,SLU.dpan)){if(SLU.dmax>0){e.preventDefault();SLU.ds=clamp((SLU.ds||0)+Math.sign(e.deltaY)*48,0,SLU.dmax)}}else{const a=scrAt(mouse.x,mouse.y);if(a&&a.max>0){e.preventDefault();a.tg=clamp(a.tg+Math.sign(e.deltaY)*56,0,a.max)}}return}if(state==='play'&&P){e.preventDefault();acts.push(e.deltaY>0?'hbnext':'hbprev')}else if(state==='craft'){e.preventDefault();CR.jeiPage=clamp((CR.jeiPage||0)+Math.sign(e.deltaY),0,Math.max(0,(CR.pages||1)-1))}else if((state==='equip'&&EQ.sel)||(state==='shop'&&SH.pop)){e.preventDefault();const max=Number.isFinite(EQ.popScrollMax)?EQ.popScrollMax:Infinity;EQ.popScroll=clamp((EQ.popScroll||0)+Math.sign(e.deltaY)*42,0,max)}else if((state==='equip'&&!EQ.sel)||(state==='chest'&&!CHU.pop)||(state==='shop'&&!SH.pop)||['smith','furnace','enchant','bank','library'].includes(state)){const a=scrAt(mouse.x,mouse.y);if(a&&a.max>0){e.preventDefault();a.tg=clamp(a.tg+Math.sign(e.deltaY)*62,0,a.max)}}},{passive:false});
-cv.addEventListener('pointermove',e=>{if(state==='slayer'&&SLU.dr&&SLU.dr.id===e.pointerId&&SLU.dmax>0){const q_=pdesign(e);if(SLU.dr.on||Math.abs(q_.y-SLU.dr.y0)>6){SLU.dr.on=true;SLU.ds=clamp(SLU.dr.s0-(q_.y-SLU.dr.y0),0,SLU.dmax)}}if(['equip','smith','shop','slayer','craft','stele','chest','furnace','bank','enchant','library'].includes(state)&&((EQ.dn&&e.pointerId===EQ.dn.id)||(EQ.sd&&e.pointerId===EQ.sd.id)||(EQ.popSd&&e.pointerId===EQ.popSd.id)))eqMove(pdesign(e));{const q=pdesign(e);mouse.x=q.x;mouse.y=q.y;mouse.t=T}if(e.pointerId===J.id){const p=pdesign(e);J.x=p.x;J.y=p.y}if(e.pointerId===_touchMinePtr&&_touchPlaceWorld){const p=pdesign(e);_touchPlaceWorld={x:cam.x+p.x/Z,y:cam.y+p.y/Z}}if(GRAV_HOLD&&e.pointerId===GRAV_HOLD.pointerId){const p=pdesign(e);GRAV_HOLD.px=p.x;GRAV_HOLD.py=p.y}});
+cv.addEventListener('wheel',e=>{if(state==='slayer'){if(SLU.dpan&&inR(mouse,SLU.dpan)){if(SLU.dmax>0){e.preventDefault();SLU.ds=clamp((SLU.ds||0)+Math.sign(e.deltaY)*48,0,SLU.dmax)}}else{const a=scrAt(mouse.x,mouse.y);if(a&&a.max>0){e.preventDefault();a.tg=clamp(a.tg+Math.sign(e.deltaY)*56,0,a.max)}}return}if(state==='play'&&P){e.preventDefault();acts.push(e.deltaY>0?'hbnext':'hbprev')}else if(state==='craft'){e.preventDefault();CR.jeiPage=clamp((CR.jeiPage||0)+Math.sign(e.deltaY),0,Math.max(0,(CR.pages||1)-1))}else if((state==='equip'&&EQ.sel)||(state==='shop'&&SH.pop)||(state==='jeweler'&&JEW.pop)){e.preventDefault();const max=Number.isFinite(EQ.popScrollMax)?EQ.popScrollMax:Infinity;EQ.popScroll=clamp((EQ.popScroll||0)+Math.sign(e.deltaY)*42,0,max)}else if((state==='equip'&&!EQ.sel)||(state==='chest'&&!CHU.pop)||(state==='shop'&&!SH.pop)||(state==='jeweler'&&!JEW.pop)||['smith','furnace','enchant','bank','library'].includes(state)){const a=scrAt(mouse.x,mouse.y);if(a&&a.max>0){e.preventDefault();a.tg=clamp(a.tg+Math.sign(e.deltaY)*62,0,a.max)}}},{passive:false});
+cv.addEventListener('pointermove',e=>{if(state==='slayer'&&SLU.dr&&SLU.dr.id===e.pointerId&&SLU.dmax>0){const q_=pdesign(e);if(SLU.dr.on||Math.abs(q_.y-SLU.dr.y0)>6){SLU.dr.on=true;SLU.ds=clamp(SLU.dr.s0-(q_.y-SLU.dr.y0),0,SLU.dmax)}}if(['equip','smith','shop','slayer','craft','stele','chest','furnace','bank','jeweler','enchant','library'].includes(state)&&((EQ.dn&&e.pointerId===EQ.dn.id)||(EQ.sd&&e.pointerId===EQ.sd.id)||(EQ.popSd&&e.pointerId===EQ.popSd.id)))eqMove(pdesign(e));{const q=pdesign(e);mouse.x=q.x;mouse.y=q.y;mouse.t=T}if(e.pointerId===J.id){const p=pdesign(e);J.x=p.x;J.y=p.y}if(e.pointerId===_touchMinePtr&&_touchPlaceWorld){const p=pdesign(e);_touchPlaceWorld={x:cam.x+p.x/Z,y:cam.y+p.y/Z}}if(GRAV_HOLD&&e.pointerId===GRAV_HOLD.pointerId){const p=pdesign(e);GRAV_HOLD.px=p.x;GRAV_HOLD.py=p.y}});
 // Explicit mouse hover tracking (some browsers do not deliver pointermove consistently
 // when the canvas is being pointer-captured by gameplay controls).
 cv.addEventListener('mousemove',e=>{const q=pdesign(e);mouse.x=q.x;mouse.y=q.y;mouse.t=T});
@@ -1395,7 +1761,14 @@ const AFFIX_DEFINITIONS=Object.freeze({
   "statusdmg":Object.freeze({"id":"statusdmg","name":"追擊","kind":"special","weight":0,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":ALLS,"stack":"add","stackNote":"每件裝備各自生效，依等級累加，總加成上限 +20%","description":"對被緩速、灼燒或暈眩的敵人，傷害 +2／4／6%","effect":"statusdmg"}),
   "giant":Object.freeze({"id":"giant","name":"變大","kind":"special","weight":0,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":["w"],"effect":"giant","description":"僅對此弓生效：手持弓箭、射出箭矢與該弓技能的尺寸、傷害與範圍 ×1.1 / ×1.21 / ×1.331（不影響快捷欄其他弓箭）"}),
   "revive":Object.freeze({"id":"revive","name":"復活","kind":"special","weight":1,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":ALLS,"nonStacking":true,"effect":"revive","description":"獲得 1／2／3 次原地復活機會（取最高等級，不疊加）：觸發時施放牧師回血波，自身血量與法力回滿 100% 並催生周圍花草；僅在真正死亡重生後刷新"}),
-  "buddha_light":Object.freeze({"id":"buddha_light","name":"佛光","kind":"special","weight":1,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":["helm"],"nonStacking":true,"effect":"buddha_light","description":"僅限頭盔（Lv.1～3）：所有正面藥水效果依據等級每級 +10%（例如 Lv.3 時恢復 1 每秒回復 1.3% 生命）；裝備時玩家背後會顯現聖人光圈"})
+  "buddha_light":Object.freeze({"id":"buddha_light","name":"佛光","kind":"special","weight":1,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":["helm"],"nonStacking":true,"effect":"buddha_light","description":"僅限頭盔（Lv.1～3）：所有正面藥水效果依據等級每級 +10%（例如 Lv.3 時恢復 1 每秒回復 1.3% 生命）；裝備時玩家背後會顯現聖人光圈"}),
+  "sun_wings":Object.freeze({"id":"sun_wings","name":"日之翼","kind":"special","weight":1,"min":1,"max":1,"unit":"","maxLevel":1,"allowedSlots":["chest"],"nonStacking":true,"effect":"sun_wings","description":"僅限衣服：僅於白天生效，背後展開半透明輝光日之翼，移動速度與速度上限各 +10%，並減少衝刺冷卻 0.5 秒（可與月之翼同時持有）"}),
+  "moon_wings":Object.freeze({"id":"moon_wings","name":"月之翼","kind":"special","weight":1,"min":1,"max":1,"unit":"","maxLevel":1,"allowedSlots":["chest"],"nonStacking":true,"effect":"moon_wings","description":"僅限衣服：僅於夜晚生效，背後展開半透明輝光月之翼，移動速度與速度上限各 +10%，並減少衝刺冷卻 0.5 秒（可與日之翼同時持有）"}),
+  "impotent_rage":Object.freeze({"id":"impotent_rage","name":"無能之怒","kind":"special","weight":1,"min":1,"max":1,"unit":"","maxLevel":1,"allowedSlots":["neck"],"nonStacking":true,"effect":"impotent_rage","description":"僅限項鍊（Lv.1）：受到連續兩次間隔不超過 2 秒的擊打後，獲得 2 秒「怒火」藥水效果（造成的傷害 +50%，不可疊加）"}),
+  "timid_bulwark":Object.freeze({"id":"timid_bulwark","name":"膽怯壁壘","kind":"special","weight":1,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":ALLS,"nonStacking":true,"effect":"timid_bulwark","description":"全裝備適用（Lv.1～3）：每級增加 1 片環繞身側的半透明藍色護盾（最多 3 片），每片可替玩家承受 2 次無上限傷害的擊打，每 20 秒恢復 1 片（不可疊加）"}),
+  "ultra_greed":Object.freeze({"id":"ultra_greed","name":"貪心至極","kind":"special","weight":1,"min":1,"max":1,"unit":"","maxLevel":1,"allowedSlots":ALLS,"nonStacking":true,"effect":"ultra_greed","description":"全裝備適用（Lv.1）：掉落的物品有 5% 機率變成三倍數量（不可疊加）"}),
+  "retrograde":Object.freeze({"id":"retrograde","name":"逆行者","kind":"special","weight":1,"min":1,"max":1,"unit":"","maxLevel":1,"allowedSlots":["boots"],"nonStacking":true,"effect":"retrograde","description":"僅限長靴（Lv.1）：倒著走路時，移動速度 +20%"}),
+  "ornate":Object.freeze({"id":"ornate","name":"華麗之俏","kind":"special","weight":1,"min":1,"max":3,"unit":"","maxLevel":3,"allowedSlots":ALLS,"effect":"ornate","description":"全裝備適用（Lv.1～3）：裝備外圍顯現有色描邊（預設黑色），穿戴時角色身上同步顯現。可在鍛造台依詞條等級打入對應數量的怪物信物，獲得弱化版寶石加成並將描邊改為信物顏色（2 個以上信物會平滑漸變循環；隨「摘除全部鑲嵌物」一併取下）。"})
 });
 /* Compatibility views for existing roll/UI code. AFFIX_DEFINITIONS is the sole source of truth. */
 const AF=Object.values(AFFIX_DEFINITIONS).filter(d=>d.kind==='stat').map(d=>[d.id,d.name,d.weight,d.min,d.max,d.unit]);
@@ -1454,7 +1827,7 @@ let LUCK_CTX=null;
 const luckEff=st=>{const L=Math.max(0,Number(st&&st.luck)||0);return LUCK.cap*(1-Math.exp(-L/LUCK.cap))},
  luckNow=()=>luckEff(LUCK_CTX),luckChanceMul=()=>1+LUCK.chance*luckNow(),luckChancePct=st=>LUCK.chance*luckEff(st)*100,
  luckExtra=st=>Math.random()<LUCK.qty*luckEff(st)?1:0,luckBest=fn=>{let v=fn();if(Math.random()<LUCK.quality*luckNow())v=Math.max(v,fn());return v};
-const LVG=[.025,.032,.04,.048,.056,.064,.072],PCT_KEYS=new Set(['rate','spd','gold','xp','skill_dmg','skill_cdr','mana_save','slayer_dmg']),ilevel=it=>LVG[clamp(it.q|0,0,6)]||.035,imul=it=>1+Math.max(0,it.lv-1)*ilevel(it),statMul=(it,k)=>k==='ls'?1+Math.log1p(Math.max(0,it.lv-1))*.08:1+Math.max(0,it.lv-1)*ilevel(it)*(PCT_KEYS.has(k)?.3:1),iv=(it,v,k)=>k==='luck'?v+Math.max(0,it.lv-1)*LUCK.perLevel:v*(k?statMul(it,k):imul(it)),WPRE={atk:'強力的',hp:'堅韌的',rate:'快攻的',xp:'博學的',mp:'充沛的',spd:'疾跑的',hr:'再生的',mr:'靈慧的',gold:'貪婪的',drop:'尋寶的',oh:'汲魔的',ls:'嗜血的',leech:'汲血的',range:'遠射的',hate:'挑釁的',chase:'追風的',charge:'蓄勢的',dashlover:'衝刺狂',dashlover_chest:'衝刺狂',wisdom:'智慧箭',einstein:'蟲洞',timeking:'時間之王',giant:'巨化',revive:'復甦的',buddha_light:'佛光的'},
+const LVG=[.025,.032,.04,.048,.056,.064,.072],PCT_KEYS=new Set(['rate','spd','gold','xp','skill_dmg','skill_cdr','mana_save','slayer_dmg']),ilevel=it=>LVG[clamp(it.q|0,0,6)]||.035,imul=it=>1+Math.max(0,it.lv-1)*ilevel(it),statMul=(it,k)=>k==='ls'?1+Math.log1p(Math.max(0,it.lv-1))*.08:1+Math.max(0,it.lv-1)*ilevel(it)*(PCT_KEYS.has(k)?.3:1),iv=(it,v,k)=>k==='luck'?v+Math.max(0,it.lv-1)*LUCK.perLevel:v*(k?statMul(it,k):imul(it)),WPRE={atk:'強力的',hp:'堅韌的',rate:'快攻的',xp:'博學的',mp:'充沛的',spd:'疾跑的',hr:'再生的',mr:'靈慧的',gold:'貪婪的',drop:'尋寶的',oh:'汲魔的',ls:'嗜血的',leech:'汲血的',range:'遠射的',hate:'挑釁的',chase:'追風的',charge:'蓄勢的',dashlover:'衝刺狂',dashlover_chest:'衝刺狂',wisdom:'智慧箭',einstein:'蟲洞',timeking:'時間之王',giant:'巨化',revive:'復甦的',buddha_light:'佛光的',sun_wings:'日之翼',moon_wings:'月之翼',impotent_rage:'怒火的',timid_bulwark:'膽怯的',ultra_greed:'極貪的',retrograde:'逆行的',ornate:'華麗的'},
   iname=it=>itemDisplayName(it);
 const EK=['wm','ear','helm','neck','chest','glove','boots','ring1','ring2'];
 function eqItems(){return EK.map(k=>k==='wm'?P.wm:P.eq[k]).filter(Boolean)}
@@ -1475,7 +1848,14 @@ const AFFIX_EFFECT_HANDLERS=Object.freeze({
   statusdmg:(stats,level)=>{stats.statusDmg=Math.min(.2,(stats.statusDmg||0)+.02*level)},
   giant:()=>{},
   revive:(stats,level)=>{stats.revive=Math.max(stats.revive||0,level)},
-  buddha_light:(stats,level)=>{stats.buddhaLight=Math.max(stats.buddhaLight||0,level)}
+  buddha_light:(stats,level)=>{stats.buddhaLight=Math.max(stats.buddhaLight||0,level)},
+  sun_wings:(stats)=>{stats.sunWings=1},
+  retrograde:(stats)=>{stats.retrograde=1},
+  ultra_greed:(stats)=>{stats.ultraGreed=1},
+  timid_bulwark:(stats,level)=>{stats.timidBulwark=Math.max(stats.timidBulwark||0,level)},
+  impotent_rage:(stats)=>{stats.impotentRage=1},
+  moon_wings:(stats)=>{stats.moonWings=1},
+  ornate:()=>{}
 });
 /* ---------- Event hooks ----------
    Events: tick(start of update) lateTick(after enemies/coins, before ground items) fire hit kill hurt dash drawBack(under ground items) draw(top world layer).
@@ -1577,14 +1957,71 @@ function socketGemIntoWeapon(w,gem){
   const _gDef=APOTH_GEMS[gem.gemType],_gQ=clamp(gem.q|0,0,5);w.gems.push({gemType:gem.gemType,q:_gQ,nm:_gDef?_gDef.name:(gem.nm||'鑲嵌寶石'),gemStats:Object.assign({},apothGemStatsForSlot(gem))});
   consumeBagItem(gem,1);applyEquip();sfx('level');save();eqMsg('成功鑲嵌 '+itemDisplayName(gem));return true;
 }
+const TOKEN_SOCKET_BONUSES=Object.freeze({
+  token_tank:{def:3,hp:18},
+  token_speedy:{spd:3,rate:2},
+  token_fiery:{atk:4,dmg_pct:3},
+  token_regen:{hr:1.5,hp:12},
+  token_counter:{def:2,atk:3},
+  token_adaptive:{def:3,mr:1},
+  token_reflect:{def:2,hp:15},
+  token_grenade:{atk:4,skill_dmg:4},
+  token_split:{atk:3,rate:3},
+  token_drain:{mp:18,mr:1.5},
+  token_repelling:{def:2,range:0.4},
+  token_pulling:{luck:0.5,range:0.4},
+  token_teleport:{spd:3,crit:2},
+  token_rapid_fire:{rate:4,crit:1},
+  token_berserk:{atk:5,critDmg:6},
+  token_vampiric:{ls:1.5,leech:2},
+  token_undying:{hp:25,hr:1},
+  token_killer_aura:{dmg_pct:4,elite_dmg_pct:4}
+});
+function isOrnateTokenMat(it){if(!it)return false;const id=itemDisplayId(it);return itemDisplayCategory(it)==='material'&&typeof id==='string'&&id.startsWith('token_')&&!!MATK[id]}
+function ornateMaxSlots(it){if(!it||!itemDisplayIsEquipment(it))return 0;let lv=0;for(const a of getItemAffixes(it))if(a&&a[0]==='ornate')lv=Math.max(lv,clamp(Math.round(Number(a[1])||0),1,3));return lv}
+function ensureOrnateTokens(it){if(!it||!itemDisplayIsEquipment(it))return;if(!Array.isArray(it.tokens))it.tokens=[];const mx=ornateMaxSlots(it);if(mx>0&&it.tokens.length>mx)it.tokens=it.tokens.slice(0,mx)}
+function tokenSocketStats(matId){return TOKEN_SOCKET_BONUSES[matId]||{atk:3,hp:10}}
+function tokenSocketStatsText(tk){const id=typeof tk==='string'?tk:(tk&&(tk.matId||itemDisplayId(tk)));const st=tokenSocketStats(id);return Object.entries(st).filter(([,v])=>v>0).map(([k,v])=>`${APOTH_STAT_LABELS[k]||k} +${Number.isInteger(v)?v:v.toFixed(1)}`).join('、')}
+function _hexRgb(h){const m=String(h||'').match(/^#([0-9a-f]{6})$/i);if(!m)return[0,0,0];const n=parseInt(m[1],16);return[(n>>16)&255,(n>>8)&255,n&255]}
+function ornateOutlineColor(it,t){
+  const mx=ornateMaxSlots(it);if(mx<=0)return null;
+  const tks=(Array.isArray(it.tokens)?it.tokens:[]).slice(0,mx);
+  const cols=tks.map(tk=>(MATK[tk&&tk.matId]&&MATK[tk.matId].c)||(tk&&tk.col)).filter(Boolean);
+  if(!cols.length)return '#000000';
+  if(cols.length===1)return cols[0];
+  const tm=t!=null?t:(performance.now()/1000);
+  if(cols.length===2){
+    const u=0.5-0.5*Math.cos(tm*2.2),a=_hexRgb(cols[0]),b=_hexRgb(cols[1]);
+    return `rgb(${Math.round(a[0]+(b[0]-a[0])*u)},${Math.round(a[1]+(b[1]-a[1])*u)},${Math.round(a[2]+(b[2]-a[2])*u)})`;
+  }
+  const p=((tm*0.65)%cols.length+cols.length)%cols.length,i=Math.floor(p),j=(i+1)%cols.length,u=p-i,a=_hexRgb(cols[i]),b=_hexRgb(cols[j]);
+  return `rgb(${Math.round(a[0]+(b[0]-a[0])*u)},${Math.round(a[1]+(b[1]-a[1])*u)},${Math.round(a[2]+(b[2]-a[2])*u)})`;
+}
+function socketTokenIntoEquip(w,mat){
+  if(!w||!itemDisplayIsEquipment(w)||!isOrnateTokenMat(mat))return false;
+  const mx=ornateMaxSlots(w);
+  if(mx<=0){eqMsg('此裝備需要「華麗之俏」詞條才能鑲嵌信物');return false}
+  ensureOrnateTokens(w);
+  if(w.tokens.length>=mx){eqMsg(`華麗信物插槽已滿（${w.tokens.length}/${mx}）`);return false}
+  const id=itemDisplayId(mat),m=MATK[id]||{n:itemDisplayName(mat),c:'#ffd45a'};
+  w.tokens.push({matId:id,nm:m.n,col:m.c});
+  consumeBagItem(mat,1);applyEquip();sfx('level');save();eqMsg(`成功鑲嵌 ${m.n}（${w.tokens.length}/${mx}）`);return true;
+}
 function unsocketAllGemsFromEquip(w){
-  if(!w||!Array.isArray(w.gems)||!w.gems.length)return false;
-  const cost=100*w.gems.length;
-  if((P.gold|0)<cost){eqMsg('摘除全部寶石需要 '+cost+' 金幣');return false}
-  if(bagCount()+w.gems.length>bagMax()){eqMsg(`背包空間不足（需 ${w.gems.length} 格）`);return false}
-  const taken=w.gems.splice(0,w.gems.length);
-  P.gold-=cost;for(const g of taken)addBagItem(makeApothGem(g.gemType,g.q));
-  applyEquip();sfx('pot');save();eqMsg(`已摘除全部 ${taken.length} 顆寶石`);return true;
+  if(!w)return false;
+  const gLen=Array.isArray(w.gems)?w.gems.length:0;
+  const tLen=Array.isArray(w.tokens)?w.tokens.length:0;
+  const total=gLen+tLen;
+  if(!total)return false;
+  const cost=100*total;
+  if((P.gold|0)<cost){eqMsg('摘除全部鑲嵌物需要 '+cost+' 金幣');return false}
+  if(bagCount()+total>bagMax()){eqMsg(`背包空間不足（需 ${total} 格）`);return false}
+  const takenG=gLen?w.gems.splice(0,gLen):[];
+  const takenT=tLen?w.tokens.splice(0,tLen):[];
+  P.gold-=cost;
+  for(const g of takenG)addBagItem(makeApothGem(g.gemType,g.q));
+  for(const tk of takenT){const id=tk.matId;const m=MATK[id]||{n:tk.nm||id};addBagItem({id:uid(),s:'tool',q:1,lv:1,af:[],mat:id,n:1,nm:m.n})}
+  applyEquip();sfx('pot');save();eqMsg(`已摘除全部 ${total} 個鑲嵌物`);return true;
 }
 function addWeaponSocket(w){
   if(!w||!itemDisplayIsEquipment(w))return false;
@@ -1786,8 +2223,8 @@ function makeAdminExtraPiece(setId,slot){
   return normalizeItemData(it);
 }
 function applyEquip(){
-  const s={revive:0,buddhaLight:0,counter:0,volley:0,atk:0,hp:0,def:0,rate:0,mp:0,spd:0,hr:0,mr:0,gold:0,luck:0,xp:0,oh:0,ls:0,leech:0,pierce:0,range:0,hs:0,ha:0,chase:0,dm:1,dl:1,timeKing:0,skate:0,dashArrows:0,crit:0,critDmg:0,wisdom:0,einstein:0,dashlover:0,spellLevel:0,eliteDmg:0,statusDmg:0,elv:{},skill_dmg:0,skill_cdr:0,mana_save:0,slayer_dmg:0,dmg_pct:0,elite_dmg_pct:0};
-  for(const it of eqItems()){ensureWeaponSockets(it);const sl_=itemDisplaySlot(it);for(const g of(it.gems||[])){for(const[gk,gv]of Object.entries(apothGemStatsForSlot(g,sl_)))if(gk in s)s[gk]+=gv}if(it.ench){const en=it.ench;if(en.protection)s.def+=en.protection*6;if(en.growth)s.hp+=en.growth*25;if(en.wisdom_ench)s.mp+=en.wisdom_ench*25;if(en.thorns)s.thorns=(s.thorns||0)+en.thorns*15}const m=imul(it);s.dashArrows+=Math.max(0,it.dashArrow|0);for(const t of it.tr||[])if(t.k==='skate')s.skate=Math.max(s.skate,t.lv);if(it.base)s.atk+=it.base*m;for(const[k,v]of getItemAffixes(it)){const def=affixDefinition(k);if(def&&def.kind==='special'){applyAffixEffect(s,def,v,it)}else if(def&&def.kind==='stat'&&k in s){s[k]+=iv(it,v,k)}else if(!def&&AFK[k]&&!AFK[k][6]&&k in s){s[k]+=v*statMul(it,k)}}if(it.rf&&it.rf.stats){const rm=1+Math.max(0,it.q|0)*.18;for(const[k,v]of Object.entries(it.rf.stats))if(k in s)s[k]+=v*rm}}
+  const s={revive:0,buddhaLight:0,sunWings:0,moonWings:0,retrograde:0,ultraGreed:0,timidBulwark:0,impotentRage:0,directPickup:0,speedCap:0,counter:0,volley:0,atk:0,hp:0,def:0,rate:0,mp:0,spd:0,hr:0,mr:0,gold:0,luck:0,xp:0,oh:0,ls:0,leech:0,pierce:0,range:0,hs:0,ha:0,chase:0,dm:1,dl:1,timeKing:0,skate:0,dashArrows:0,crit:0,critDmg:0,wisdom:0,einstein:0,dashlover:0,spellLevel:0,eliteDmg:0,statusDmg:0,elv:{},skill_dmg:0,skill_cdr:0,mana_save:0,slayer_dmg:0,dmg_pct:0,elite_dmg_pct:0};
+  for(const it of eqItems()){ensureWeaponSockets(it);const sl_=itemDisplaySlot(it);for(const g of(it.gems||[])){for(const[gk,gv]of Object.entries(apothGemStatsForSlot(g,sl_)))if(gk in s)s[gk]+=gv}ensureOrnateTokens(it);{const _omx=ornateMaxSlots(it);if(_omx>0)for(const tk of(it.tokens||[]).slice(0,_omx))for(const[tkk,tkv]of Object.entries(tokenSocketStats(tk.matId)))if(tkk in s)s[tkk]+=tkv}if(it.ench){const en=it.ench;if(en.protection)s.def+=en.protection*6;if(en.growth)s.hp+=en.growth*25;if(en.wisdom_ench)s.mp+=en.wisdom_ench*25;if(en.thorns)s.thorns=(s.thorns||0)+en.thorns*15}const m=imul(it);s.dashArrows+=Math.max(0,it.dashArrow|0);for(const t of it.tr||[])if(t.k==='skate')s.skate=Math.max(s.skate,t.lv);if(it.base)s.atk+=it.base*m;for(const[k,v]of getItemAffixes(it)){const def=affixDefinition(k);if(def&&def.kind==='special'){applyAffixEffect(s,def,v,it)}else if(def&&def.kind==='stat'&&k in s){s[k]+=iv(it,v,k)}else if(!def&&AFK[k]&&!AFK[k][6]&&k in s){s[k]+=v*statMul(it,k)}}if(it.rf&&it.rf.stats){const rm=1+Math.max(0,it.q|0)*.18;for(const[k,v]of Object.entries(it.rf.stats))if(k in s)s[k]+=v*rm}}
   const _maidCnt=['helm','chest','glove','boots','neck'].filter(k=>P.eq&&P.eq[k]&&isAdminMaidGear(P.eq[k])).length;
   P.maidPieces=_maidCnt;
   if(_maidCnt>=2){s.spd+=30;s.rate+=30;s.skill_cdr+=20;s.luck+=2}
@@ -1804,10 +2241,12 @@ function applyEquip(){
   }
   syncGoldenLeafQuality();const cs=P.collectionStats||{};s.atk+=(cs.str||0)*2;s.def+=(cs.def||0)*1;s.spd+=(cs.spd||0)*1;s.rate+=(cs.rate||0)*1;s.hp+=(cs.hp||0)*10;s.crit+=(cs.crit||0)*1;s.critDmg+=(cs.critDmg||0)*5;for(const it of P.collection||[])applyCollectionStatEffect(s,it);
   s.atk+=skInfo('logging').lv*5;s.def+=skInfo('mining').lv*1;
-  s.ls=clamp(s.ls,0,30);s.leech=Math.max(0,s.leech);P.st=s;effRecalc();GameHooks.rebuild();const _em=envMods();P.crit=clamp(.18+(s.crit||0)/100+_em.crit,0,1);P.critMul=1.75+(s.critDmg||0)/100+_em.critDmg;const fh=P.hp/P.maxhp,fm=P.mp/P.maxmp;
+  if(typeof activePetItems==='function'){for(const pit of activePetItems()){const pd=PET_DEFS[itemDisplayId(pit)];if(pd){if(pd.atk)s.atk+=pd.atk;if(pd.hp)s.hp+=pd.hp;if(pd.mp)s.mp+=pd.mp;if(pd.def)s.def+=pd.def;if(pd.spd)s.spd+=pd.spd;if(pd.crit)s.crit+=pd.crit;if(pd.critDmg)s.critDmg+=pd.critDmg;if(pd.dmgPct)s.dmg_pct+=pd.dmgPct;if(pd.statusDmg)s.statusDmg+=pd.statusDmg;if(pd.hr)s.hr+=pd.hr;if(pd.mr)s.mr+=pd.mr}if(Array.isArray(pit.steles)){for(const st of pit.steles){if(st&&st.pot==='energy_stele')s.mp+=2500}}}}
+  {const _tbMax=s.timidBulwark|0;if(_tbMax<=0)P._bulwark=null;else if(!P._bulwark)P._bulwark={plates:_tbMax,curHits:2,regenT:0,max:_tbMax};else{const _diff=_tbMax-(P._bulwark.max||0);if(_diff>0)P._bulwark.plates=Math.min(_tbMax,P._bulwark.plates+_diff);else P._bulwark.plates=Math.min(_tbMax,P._bulwark.plates);if(P._bulwark.plates>0&&P._bulwark.curHits<=0)P._bulwark.curHits=2;P._bulwark.max=_tbMax}}
+  s.ls=clamp(s.ls,0,30);s.leech=Math.max(0,s.leech);s.directPickup=clamp(Math.round(s.directPickup||0),0,100);P.st=s;effRecalc();GameHooks.rebuild();const _em=envMods();P.crit=clamp(.18+(s.crit||0)/100+_em.crit,0,1);P.critMul=1.75+(s.critDmg||0)/100+_em.critDmg;const fh=P.hp/P.maxhp,fm=P.mp/P.maxmp;
   const en=P.wm&&P.wm.ench||{};P.enchPower=en.power|0;P.enchRapid=en.rapid|0;P.enchPunch=en.punch|0;P.enchFlame=en.flame|0;P.enchMulti=en.multishot|0;P.enchXp=en.experience|0;P.enchSnipe=en.snipe|0;P.enchChain=en.chain_lightning|0;P.enchOverload=en.overload|0;
-  const at=P.adminTune||(P.adminTune={atk:0,def:0,hp:0,mp:0,speed:0,rate:0,speedCap:0,rateCap:0});P.pierce=2+Math.floor(s.pierce);P.range=Math.max(1,Math.round((8+(s.range||0))*Math.max(.75,1+_em.range)*10)/10);P.atkScale=(1+SKILLS.reduce((m,k)=>m+k.atk(skInfo(k.id).lv),0))*(1+P.enchPower*.08)*(1+(s.dmg_pct||0)/100);P.atk=(P.baseAtk+s.atk)*P.atkScale+(Number(at.atk)||0);s.def+=Number(at.def)||0;P.rateStat=clamp(1+s.rate+_em.rate+P.enchRapid*5+(Number(at.rate)||0),1,Math.max(1,100+P.enchRapid*5+(Number(at.rateCap)||0)));P.rate=BASE_FIRE_INTERVAL/(1+(P.rateStat-1)/100);P.speedStat=clamp(1+s.spd+(bioAt(P.x,P.y)?collectionSnowSpeed():0)+(Number(at.speed)||0),1,Math.max(1,100+(Number(at.speedCap)||0)));P.speedBase=150*(1+(P.speedStat-1)/100);P.speed=P.speedBase;P.mpRegen=(7+s.mr)*Math.max(.2,1+_em.mr);
-  const _enchLv=skInfo('enchanting').lv;P.maxhp=Math.round(100+Math.max(0,P.lv-1)*5+Math.max(0,P.craftLv||0)*10+s.hp+(Number(at.hp)||0));P.maxmp=Math.round(100+_enchLv*20+s.mp+(Number(at.mp)||0));P.hp=Math.min(P.maxhp,Math.round(P.maxhp*fh));P.mp=Math.min(P.maxmp,P.maxmp*fm);P.flame=0}
+  const at=P.adminTune||(P.adminTune={atk:0,def:0,hp:0,mp:0,speed:0,rate:0,speedCap:0,rateCap:0});P.pierce=2+Math.floor(s.pierce);P.range=Math.max(1,Math.round((8+(s.range||0))*Math.max(.75,1+_em.range)*10)/10);P.atkScale=(1+SKILLS.reduce((m,k)=>m+k.atk(skInfo(k.id).lv),0))*(1+P.enchPower*.08)*(1+(s.dmg_pct||0)/100);P.atk=(P.baseAtk+s.atk)*P.atkScale+(Number(at.atk)||0);s.def+=Number(at.def)||0;P.rateStat=clamp(1+s.rate+_em.rate+P.enchRapid*5+(Number(at.rate)||0),1,Math.max(1,100+P.enchRapid*5+(Number(at.rateCap)||0)));P.rate=BASE_FIRE_INTERVAL/(1+(P.rateStat-1)/100);const _wbOn=activeWingBonus();P.speedStat=clamp(1+s.spd+collectionBiomeSpeed(regionAt(P.x,P.y))+(_wbOn?10:0)+(Number(at.speed)||0),1,Math.max(1,Math.round((100+(s.speedCap||0)+(Number(at.speedCap)||0))*(_wbOn?1.1:1))));P.speedBase=150*(1+(P.speedStat-1)/100);P.speed=P.speedBase;P.mpRegen=(7+s.mr)*Math.max(.2,1+_em.mr);
+  const _enchLv=skInfo('enchanting').lv,_farmLv=skInfo('farming').lv;P.maxhp=Math.round(100+Math.max(0,P.lv-1)*5+Math.max(0,P.craftLv||0)*10+_farmLv*5+s.hp+(Number(at.hp)||0));P.maxmp=Math.round(100+_enchLv*20+s.mp+(Number(at.mp)||0));P.hp=Math.min(P.maxhp,Math.round(P.maxhp*fh));P.mp=Math.min(P.maxmp,P.maxmp*fm);P.flame=0}
 /* ---------- combat helpers ---------- */
 function addPT(o){const pm=typeof PERF!=='undefined'?PERF.pt:1;if(pm<=0)return;if(pm<1&&Math.random()>pm)return;const cap=pm>=1?200:pm>=.5?100:40;if(PT.length>=cap)PT.splice(0,PT.length-cap+1);PT.push(o)}
 function sparks(x,y,dx,dy,n,col,sp){const pm=typeof PERF!=='undefined'?PERF.pt:1;if(pm<=0)return;for(let i=0;i<n;i++){const a=Math.atan2(dy,dx)+rnd(-.9,.9),s=rnd(.4,1)*sp;addPT({k:'spark',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.15,.35),max:.35,gl:col,sz:rnd(2,4)})}}
@@ -1865,12 +2304,12 @@ function hitEnemy(e,dmg,dx,dy,o){
   if(crit){if(attacker===P)GameHooks.emit('crit',{e,dmg,dx,dy,o});d*=cs?cs.critMul:(attacker&&Number.isFinite(Number(attacker.critMul))?Number(attacker.critMul):P.critMul);}
   if(e._venomStack>0&&T<(e._venomUntil||0))d*=1+e._venomStack*.04;
   if(attacker===P&&(P._infernoStack||0)>0&&T<(P._infernoUntil||0))d*=1+P._infernoStack*.05;
-  const tankLv=enemyTraitLv(e,'tank');if(tankLv>0)d*=Math.max(.35,1-tankLv*.1);
-  const adaptLv=enemyTraitLv(e,'adaptive');if(adaptLv>0){const dk=o.damageKind||(o.quiet?'blast':'normal');e.adaptHist=e.adaptHist||[];if(e.adaptHist.includes(dk)){d*=Math.max(.2,1-adaptLv*.22);if(!o.quiet)num(e.x,e.y-e.r-22,'適應減傷',{col:'#a68aff',sz:11})}else{e.adaptHist.push(dk);if(e.adaptHist.length>adaptLv)e.adaptHist.shift()}}
-  const tpLv=enemyTraitLv(e,'teleport');if(tpLv>0&&!o.quiet&&!e.stun&&(e.slow||0)<=0&&T>(e.traitTimers?.tp||0)&&Math.random()<tpLv*.18){e.traitTimers=e.traitTimers||{};e.traitTimers.tp=T+4;const ang=rnd(0,TAU),nx=clamp(e.x+Math.cos(ang)*115,64,MW-64),ny=clamp(e.y+Math.sin(ang)*115,64,MH-64);if(!solidAt(nx,ny)){FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.3,r:26,c:'purple'});e.x=nx;e.y=ny;FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.3,r:26,c:'purple'});num(e.x,e.y-e.r-14,'瞬移閃避',{col:'#d09aff',sz:12});return}}
+  const tankLv=enemyTraitLv(e,'tank');if(tankLv>0)d*=Math.max(.25,1-tankLv*.08);
+  const adaptLv=enemyTraitLv(e,'adaptive');if(adaptLv>0){const dk=o.damageKind||(o.quiet?'blast':'normal');e.adaptHist=e.adaptHist||[];if(e.adaptHist.includes(dk)){d*=Math.max(.2,1-adaptLv*.16);if(!o.quiet)num(e.x,e.y-e.r-22,'適應減傷',{col:'#a68aff',sz:11})}else{e.adaptHist.push(dk);if(e.adaptHist.length>adaptLv)e.adaptHist.shift()}}
+  const tpLv=enemyTraitLv(e,'teleport');if(tpLv>0&&!o.quiet&&!e.stun&&(e.slow||0)<=0&&T>(e.traitTimers?.tp||0)&&Math.random()<Math.min(.65,tpLv*.12)){e.traitTimers=e.traitTimers||{};e.traitTimers.tp=T+4;const ang=rnd(0,TAU),nx=clamp(e.x+Math.cos(ang)*115,64,MW-64),ny=clamp(e.y+Math.sin(ang)*115,64,MH-64);if(!solidAt(nx,ny)){FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.3,r:26,c:'purple'});e.x=nx;e.y=ny;FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.3,r:26,c:'purple'});num(e.x,e.y-e.r-14,'瞬移閃避',{col:'#d09aff',sz:12});return}}
   d=Math.round(Math.max(1,d));
   const refLv=enemyTraitLv(e,'reflect');if(refLv>0&&!o.quiet&&attacker===P&&T>(e.traitTimers?.ref||0)&&P.hp>1){e.traitTimers=e.traitTimers||{};e.traitTimers.ref=T+.7;const rd=Math.min(P.hp-1,Math.max(1,Math.round(d*refLv*.1)));if(rd>0){P.hp-=rd;num(P.x,P.y-28,'反射 -'+rd,{col:'#ff5a8a',sz:13});FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.2,r:22,c:'red'})}}
-  const ctrLv=enemyTraitLv(e,'counter');if(ctrLv>0&&!o.quiet&&T>(e.traitTimers?.ctr||0)&&Math.random()<ctrLv*.18){e.traitTimers=e.traitTimers||{};e.traitTimers.ctr=T+2.5;const ca=Math.atan2(P.y-e.y,P.x-e.x);EA.push({x:e.x,y:e.y,vx:Math.cos(ca)*380,vy:Math.sin(ca)*380,a:ca,life:1.3,dmg:e.dmg*.75,tr:[],ty:e.type});FX.push({k:'flare',x:e.x,y:e.y,t:0,max:.18,r:20,c:'orange'})}
+  const ctrLv=enemyTraitLv(e,'counter');if(ctrLv>0&&!o.quiet&&T>(e.traitTimers?.ctr||0)&&Math.random()<Math.min(.7,ctrLv*.12)){e.traitTimers=e.traitTimers||{};e.traitTimers.ctr=T+2.5;const ca=Math.atan2(P.y-e.y,P.x-e.x);EA.push({x:e.x,y:e.y,vx:Math.cos(ca)*380,vy:Math.sin(ca)*380,a:ca,life:1.3,dmg:e.dmg*.75,tr:[],ty:e.type});FX.push({k:'flare',x:e.x,y:e.y,t:0,max:.18,r:20,c:'orange'})}
   if(ast||(attacker===P&&P.effM)){if(attacker===P&&ast&&ast.oh)P.mp=Math.min(P.maxmp,P.mp+ast.oh);const _hem2=attacker===P?envMods():{ls:0,leech:0};const effLs=((attacker===P&&P.effM)?(Number(P.effM.ls)||0):0)+_hem2.ls,effLeech=((attacker===P&&P.effM)?(Number(P.effM.leech)||0):0)+_hem2.leech,lsChance=clamp((Number(ast&&ast.ls)||0)+effLs,0,60),healAmount=Math.max(0,Math.round((Number(ast&&ast.leech)||0)+effLeech));if(healAmount>0&&lsChance>0&&Math.random()<lsChance/100){if(attacker===P){const before=P.hp;P.hp=Math.min(P.maxhp,P.hp+healAmount);const healed=P.hp-before;if(healed>0)num(P.x,P.y-26,'+'+healed,{col:'#ff7a8a',sz:16})}else if(attacker&&attackerId&&MPon&&mpRole==='host'){const before=Number(attacker.hp)||0,cap=Number(attacker.mhp)||before;attacker.hp=Math.min(cap,before+healAmount);const healed=attacker.hp-before;if(healed>0&&peers.has(attackerId))tx(peers.get(attackerId),{t:'lifesteal',amount:healed},false)}}}
   e.lastHitBy=attackerId;e.lastHitAt=T;
   if(e.shield>0){const ab=Math.min(e.shield,d);e.shield-=ab;d-=ab;if(e.shield<=0){e.shield=0;e.stun=Math.max(e.stun||0,1.8);FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.5,r:120,c:'cyan'});shake_(4);toast('護盾破碎！頭目暈眩')}}e.hp-=d;e.flash=.1;e.ag=true;if(attacker===P){const _hem3=envMods();if(_hem3.chillHit>0&&!o.quiet&&Math.random()<_hem3.chillHit)e.slow=Math.max(e.slow||0,1.2);if(_hem3.burnHit>0&&!o.quiet&&Math.random()<_hem3.burnHit){e.burnT=Math.max(e.burnT||0,2);e.burnD=Math.max(e.burnD||0,Math.max(1,Math.round(P.atk*.12)));e.burnTick=e.burnTick||.5;e.burnOwner=attackerId}}if(Number(o.slow)>0)e.slow=Math.max(e.slow||0,Number(o.slow));if(Number(o.burn)>0){e.burnT=Math.max(e.burnT||0,(1.5+Number(o.burn)*.75)*(envMods().extinguish||1));e.burnD=Math.max(e.burnD||0,Math.max(1,Math.round(Number(o.burn)*Math.max(1,dmg)*.015)));e.burnTick=e.burnTick||.5;e.burnOwner=attackerId}const l=Math.hypot(dx,dy)||1,kb=(o.kb||(e.boss?25:e.elite?70:150));
@@ -1896,7 +2335,7 @@ function hitEnemy(e,dmg,dx,dy,o){
   }}
 
 /* ---------- collectible showcase ---------- */
-const COLLECTION_NAMES={goblin_amulet:'哥布林王的護身符',snow_claw:'雪狼利爪',flavor_pork_rind:'風味豬皮',iron_block:'鐵塊',rare_square_pebble:'稀有的方形鵝卵石',stack_blocks:'堆疊積木',wood_carving:'木工精雕',grass_bundle:'捆小草',golden_leaf:'金葉',mini_stele:'迷你傳送石碑',loot_orb:'搶奪寶珠',split_statue:'分裂雕像',iron_compass:'鐵製航海羅盤',ancient_phoenix_totem:'古老的鳳凰圖騰'};
+const COLLECTION_NAMES={goblin_amulet:'哥布林王的護身符',snow_claw:'雪狼利爪',boar_hoof:'野豬迅蹄',imp_wing:'煉獄疾翼',wraith_feather:'幽影迅羽',golem_crystal:'石像之晶',flavor_pork_rind:'風味豬皮',iron_block:'鐵塊',rare_square_pebble:'稀有的方形鵝卵石',stack_blocks:'堆疊積木',wood_carving:'木工精雕',grass_bundle:'捆小草',golden_leaf:'金葉',mini_stele:'傳送石碑碎塊',loot_orb:'搶奪寶珠',split_statue:'分裂雕像',iron_compass:'鐵製航海羅盤',ancient_phoenix_totem:'古老的鳳凰圖騰',storage_crystal_shard:'存物水晶碎片',delivery_treasure:'配達之寶',plantain_crystal:'車前草之晶'};
 const GOLDEN_LEAF_THRESHOLDS=[1000,5000,25000,125000,625000];
 function goldenLeafQuality(bg){const g=Math.max(0,Number(bg)||0);let q=0;for(const th of GOLDEN_LEAF_THRESHOLDS)if(g>=th)q++;return clamp(q,0,5)}
 function syncGoldenLeafQuality(){if(!P)return;const q=goldenLeafQuality(P.bankGold);const upd=arr=>{if(!Array.isArray(arr))return;for(const it of arr)if(it&&itemDisplayId(it)==='golden_leaf')it.q=q};upd(P.collection);upd(P.bag);upd(P.bankBox);if(Array.isArray(P.carts))for(const c_ of P.carts)upd(c_.items)}
@@ -1908,7 +2347,7 @@ function rarePebbleRates(c){c=c||((ITEM_DEFINITIONS.collectibles.rare_square_peb
 function collectionDescription(it){
  if(!it)return '';
  const c=collectionEffectParams(it),q=Math.max(0,it.q|0),id=itemDisplayId(it);
- if(id==='snow_claw')return '存放於紀念品展櫃時，在雪地移動速度 +'+((Math.min(Number(c.maxEffectTier)||2,q)+1)*(Number(c.speedPerTier)||10))+' 點。可於紀念品分頁將 '+(Number(c.mergeUpgrade&&c.mergeUpgrade.requiredCount)||4)+' 個同品級利爪 4 合 1 升級，最高 '+(QN[Math.min(Number(c.mergeUpgrade&&c.mergeUpgrade.maxInputTier)||1,6)+1]||'Rare')+'。';
+ if(['snow_claw','boar_hoof','imp_wing','wraith_feather','golem_crystal'].includes(id)){const bname={snow_claw:'雪地',boar_hoof:'草原',imp_wing:'煉獄',wraith_feather:'冥界',golem_crystal:'石域'}[id];return '存放於紀念品展櫃時，在'+bname+'移動速度 +'+((Math.min(Number(c.maxEffectTier)||2,q)+1)*(Number(c.speedPerTier)||10))+' 點。可於紀念品分頁將 '+(Number(c.mergeUpgrade&&c.mergeUpgrade.requiredCount)||4)+' 個同品級紀念品 4 合 1 升級，最高 '+(QN[Math.min(Number(c.mergeUpgrade&&c.mergeUpgrade.maxInputTier)||1,6)+1]||'Rare')+'。';}
  if(id==='goblin_amulet')return '減少來自哥布林系敵人的傷害；每階減傷 '+Math.round((Number(c.damageReductionPerTier)||.1)*100)+'%，品質越高減傷越高。';
  if(id==='flavor_pork_rind')return 'Epic 紀念品，不可升級。存放於展櫃時 +'+(Number(c.defenseBonus)||4)+' 防禦、+'+(Number(c.maxHealthBonus)||20)+' 最大生命。';
  if(id==='iron_block')return 'Uncommon 起始。攜帶時移動速度 '+(Number(c.uncommonSpeed)||-10)+' 點、+'+(Number(c.uncommonDefense)||10)+' 防禦；每次衝刺獲得 1 經驗，'+(Number(c.rareSprintXp)||30)+' 經驗升級 Rare（+'+(Number(c.rareDefense)||15)+' 防禦），累積 '+(Number(c.epicSprintXp)||100)+' 經驗升級 Epic（+'+(Number(c.epicSpeed)||5)+' 點移動速度、+'+(Number(c.epicDefense)||20)+' 防禦）。';
@@ -1919,7 +2358,10 @@ function collectionDescription(it){
   if(id==='mini_stele')return 'Epic 紀念品｜放置或收回傳送石碑時 1% 機率獲得。存放於展櫃時，傳送所需金幣縮減 20%，回程按鈕只需花費 1 秒。';
  if(id==='loot_orb')return 'Epic 紀念品｜工作臺鍛造獲得。存放於展櫃時，擊殺帶有詞條的怪物有機率掉落該詞條對應的信物。';
  if(id==='split_statue')return 'Epic 紀念品｜以分裂信物與木材雕刻而成。存放於展櫃時，允許額外再裝備一件相同的紀念品（不包括分裂雕像本身）。';
- if(id==='ancient_phoenix_totem')return 'Legendary 紀念品｜存放於展櫃時獲得 1 次死後原地復活機會（回血 60%、回魔 100%，圖騰顯現後消散），僅於真正死亡後刷新；搭配「分裂雕像」可額外裝配第 2 個獲得 2 次復活。';
+ if(id==='storage_crystal_shard')return 'Rare 紀念品，用工具破壞已放置的存物水晶時有 1% 機率掉落。存放於展櫃時直接拾取率 +5%（砍樹、挖礦或殺怪時有機率直接將金幣與掉落物收入背包或連通車箱）。';
+ if(id==='delivery_treasure')return 'Epic 紀念品｜以 16 個傳送信物與 32 個寶石粉末於工作臺合成。存放於展櫃時直接拾取率 +5%（砍樹、挖礦或殺怪時有機率直接將金幣與掉落物收入背包或連通車箱）。';
+ if(id==='plantain_crystal')return 'Epic 紀念品｜收穫車前草時 1% 機率掉落。存放於展櫃時移動速度 +5、速度上限 +1。';
+  if(id==='ancient_phoenix_totem')return 'Legendary 紀念品｜存放於展櫃時獲得 1 次死後原地復活機會（回血 60%、回魔 100%，圖騰顯現後消散），僅於真正死亡後刷新；搭配「分裂雕像」可額外裝配第 2 個獲得 2 次復活。';
  if(id==='iron_compass')return 'Rare 紀念品｜存放於展櫃時，開採鐵礦掉落額外 +1，並在小地圖上顯示生怪物建築（城堡／瞭望塔／石塔）圖示。';
   if(id==='golden_leaf'){const lv=clamp(q,0,5)+1,next=q<5?GOLDEN_LEAF_THRESHOLDS[q]:0;return (QN[clamp(q,0,5)]||'common')+' 紀念品（依銀行存款動態升降級，最高 mythic）。存放於展櫃時：+'+(2*lv)+'% 金幣掉落率、+'+lv+' 幸運、+'+(2*lv)+' 移動速度。'+(next?'下一級需銀行存款 '+fmtN(next)+' 金幣。':'已達最高等級！')}
  const parts=[];
@@ -1937,12 +2379,13 @@ function collectionDescription(it){
 }
 function makeGoblinAmulet(){return normalizeItemData({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'collectible',collectionId:'goblin_amulet',collectionKills:0,collectionBonusPoints:0,n:1,nm:'哥布林王的護身符'})}
 function makeSnowClaw(q=0){return normalizeItemData({id:uid(),s:'tool',q:clamp(q|0,0,2),lv:1,af:[],pot:'collectible',collectionId:'snow_claw',n:1,nm:'雪狼利爪'})}
+function makeBiomeSpeedCollectible(id,nm,q=0){return normalizeItemData({id:uid(),s:'tool',q:clamp(q|0,0,2),lv:1,af:[],pot:'collectible',collectionId:id,n:1,nm})}
 function makeFlavorPorkRind(){return normalizeItemData({id:uid(),s:'tool',q:3,lv:1,af:[],pot:'collectible',collectionId:'flavor_pork_rind',tierBoosted:false,collectionBonusPoints:0,n:1,nm:'風味豬皮'})}
 function makeIronBlock(){return normalizeItemData({id:uid(),s:'tool',q:1,lv:1,af:[],pot:'collectible',collectionId:'iron_block',collectionXp:0,tierBoosted:false,collectionBonusPoints:0,n:1,nm:'鐵塊'})}
 function makeRareSquarePebble(q=2){return normalizeItemData({id:uid(),s:'tool',q:clamp(q|0,2,5),lv:1,af:[],pot:'collectible',collectionId:'rare_square_pebble',tierBoosted:false,collectionBonusPoints:0,n:1,nm:'稀有的方形鵝卵石'})}
 function makeNamedCollectible(id,name,q=1){return normalizeItemData({id:uid(),s:'tool',q,lv:1,af:[],pot:'collectible',collectionId:id,tierBoosted:false,collectionBonusPoints:0,n:1,nm:name})}
 const COLLECTION_FACTORIES=Object.freeze({
- goblin_amulet:makeGoblinAmulet,snow_claw:makeSnowClaw,flavor_pork_rind:makeFlavorPorkRind,iron_block:makeIronBlock,rare_square_pebble:makeRareSquarePebble,stack_blocks:()=>makeNamedCollectible('stack_blocks','堆疊積木',2),grass_bundle:()=>makeNamedCollectible('grass_bundle','捆小草',2),
+ goblin_amulet:makeGoblinAmulet,snow_claw:makeSnowClaw,boar_hoof:(q=0)=>makeBiomeSpeedCollectible('boar_hoof','野豬迅蹄',q),imp_wing:(q=0)=>makeBiomeSpeedCollectible('imp_wing','煉獄疾翼',q),wraith_feather:(q=0)=>makeBiomeSpeedCollectible('wraith_feather','幽影迅羽',q),golem_crystal:(q=0)=>makeBiomeSpeedCollectible('golem_crystal','石像之晶',q),flavor_pork_rind:makeFlavorPorkRind,iron_block:makeIronBlock,rare_square_pebble:makeRareSquarePebble,stack_blocks:()=>makeNamedCollectible('stack_blocks','堆疊積木',2),grass_bundle:()=>makeNamedCollectible('grass_bundle','捆小草',2),
  wood_carving:()=>makeNamedCollectible('wood_carving','木工精雕',2),
  ancient_bone:()=>makeNamedCollectible('ancient_bone','遠古獸骨',1),
  frost_heart:()=>makeNamedCollectible('frost_heart','霜狼之心',2),
@@ -1955,16 +2398,20 @@ const COLLECTION_FACTORIES=Object.freeze({
  guardian_scale:()=>makeNamedCollectible('guardian_scale','守護者鱗片',3),
  void_shard:()=>makeNamedCollectible('void_shard','虛空碎晶',4),
  golden_leaf:makeGoldenLeaf,
- mini_stele:()=>makeNamedCollectible('mini_stele','迷你傳送石碑',3),
+ mini_stele:()=>makeNamedCollectible('mini_stele','傳送石碑碎塊',3),
  loot_orb:()=>makeNamedCollectible('loot_orb','搶奪寶珠',3),
  split_statue:()=>makeNamedCollectible('split_statue','分裂雕像',3),
  iron_compass:()=>makeNamedCollectible('iron_compass','鐵製航海羅盤',2),
- ancient_phoenix_totem:()=>makeNamedCollectible('ancient_phoenix_totem','古老的鳳凰圖騰',4)
+ ancient_phoenix_totem:()=>makeNamedCollectible('ancient_phoenix_totem','古老的鳳凰圖騰',4),
+  storage_crystal_shard:()=>makeNamedCollectible('storage_crystal_shard','存物水晶碎片',2),
+  delivery_treasure:()=>makeNamedCollectible('delivery_treasure','配達之寶',3),
+  plantain_crystal:()=>makeNamedCollectible('plantain_crystal','車前草之晶',3)
 });
 function makeGoldenLeaf(){return normalizeItemData({id:uid(),s:'tool',q:goldenLeafQuality(typeof P!=='undefined'&&P?P.bankGold:0),lv:1,af:[],pot:'collectible',collectionId:'golden_leaf',tierBoosted:false,collectionBonusPoints:0,n:1,nm:'金葉'})}
 function createCollectible(id,...args){const factory=COLLECTION_FACTORIES[id];return factory?factory(...args):null}
 function collectionSprintProgress(){const it=(P.collection||[]).find(x=>getItemComponent(x,'effect')==='sprint_progress_defense'&&getItemComponent(x,'upgradeable')!==false&&(x.q|0)<3);if(!it)return;const handler=collectionEffectHandler(it);if(!handler||!handler.onSprint)return;handler.onSprint(it,collectionEffectParams(it));applyEquip();save()}
-function collectionSnowSpeed(){let bonus=0;for(const it of P.collection||[]){const handler=collectionEffectHandler(it);if(handler&&handler.snowSpeed)bonus+=handler.snowSpeed(it,collectionEffectParams(it))}return bonus}
+function collectionBiomeSpeed(region){let bonus=0;for(const it of P.collection||[]){const handler=collectionEffectHandler(it),c=collectionEffectParams(it);if(!handler)continue;if(handler.biomeSpeed)bonus+=handler.biomeSpeed(it,c,region);else if(region===1&&handler.snowSpeed)bonus+=handler.snowSpeed(it,c)}return bonus}
+function collectionSnowSpeed(){return collectionBiomeSpeed(1)}
 function allAmulets(){return [...(P.bag||[]),...(P.collection||[])].filter(x=>x&&getItemComponent(x,'effect')==='goblin_damage_reduction')}
 function collectionGoblinKingKill(){for(const it of allAmulets()){const handler=collectionEffectHandler(it);if(!handler||!handler.onKingKill)continue;if(handler.onKingKill(it,collectionEffectParams(it))){const c=collectionEffectParams(it);toast((c.upgradeMessage||'紀念品提升至 ')+collectionRankName(it.q)+'！');sfx('level')}}applyEquip();save()}
 function collectionGoblinDamageReduction(src){if(!src)return 0;let reduction=0;for(const it of P.collection||[]){const handler=collectionEffectHandler(it);if(!handler||!handler.damageReduction)continue;const c=collectionEffectParams(it),types=handler.affectedEnemyTypes(c),type=src.type||src.ty;if(!types.includes(type))continue;reduction+=handler.damageReduction(it,c)*handler.reductionPerTier(c)}return Math.min(.5,reduction)}
@@ -1975,7 +2422,7 @@ function findMergeableCollectible(targetIt){
   for(const it of list){
     if(!it||!isCollectible(it)||it.locked)continue;
     const id=itemDisplayId(it),q=it.q|0;
-    const maxQ=id==='rare_square_pebble'?5:id==='snow_claw'?2:-1;
+    const maxQ=id==='rare_square_pebble'?5:['snow_claw','boar_hoof','imp_wing','wraith_feather','golem_crystal'].includes(id)?2:-1;
     if(maxQ<0||q>=maxQ)continue;
     const pool=[...(P.collection||[]).filter(x=>x&&itemDisplayId(x)===id&&(x.q|0)===q&&!x.locked),...(P.bag||[]).filter(x=>x&&itemDisplayId(x)===id&&(x.q|0)===q&&!x.locked)];
     if(pool.length>=4)return{target:pool[0],pool,q,id,maxQ};
@@ -2028,13 +2475,14 @@ function killE(e,dx,dy){
   FX.push({k:'flare',x:e.x,y:e.y,t:0,max:.25,r:e.r*3});FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.3,r:e.r*3.2});
   if(MPon&&mpRole==='host')bcast({t:'killfx',x:e.x,y:e.y,r:e.r},false);
   const tSum=(e.traits||[]).reduce((a,t)=>a+(t.lv||1),0);
-  if((isLocalKill&&((P&&getSkinBowKind(P.wm)==='pirate')||e._lastHitSkinBow==='pirate'))&&Math.random()<(e.boss?.65:e.elite?.45:.28)){const _pg=e.boss||e.elite?2:1;for(let i=0;i<_pg;i++)CO.push({cid:++mpCoinSeq,k:'gem',x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-40),z:0,t:0,v:1})}
+  if((isLocalKill&&((P&&getSkinBowKind(P.wm)==='pirate')||e._lastHitSkinBow==='pirate'))&&Math.random()<(e.boss?.65:e.elite?.45:.28)){const _pg=e.boss||e.elite?2:1;for(let i=0;i<_pg;i++)spawnCoinOrDirect({cid:++mpCoinSeq,k:'gem',x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-40),z:0,t:0,v:1})}
   if((e.elite||tSum>0)&&Math.random()<Math.min(.22,.025*(e.elite?2:0)+.03*tSum)&&(isLocalKill||isCrystalKill)){const gq=clamp(Math.floor((e.lv||1)/12)+(e.boss?2:e.elite?1:0)+(Math.random()<.2?1:0),0,5);const gm=dropItem(false,e.x,e.y,0,()=>makeApothGem(null,gq),e.lv);toast('稀有掉落：'+itemDisplayName(gm)+'（'+QN[gm.q]+'）')}
   if(!e.splitChild&&(isLocalKill||isCrystalKill)){for(const[pid,pnm]of[['rebirth_jade','新生寶玉'],['ascend_jade','脫胎寶玉'],['hollow_jade','空心寶玉'],['disenchant_jade','厭魔寶玉'],['constant_jade','恆定寶玉'],['transfer_jade','拓移寶玉'],['ultimate_jade','極致寶玉']])if(Math.random()<0.0033){dropItem(false,e.x,e.y,0,()=>({id:uid(),s:'tool',q:4,lv:1,af:[],pot:pid,nm:pnm,n:1}),e.lv);toast('傳說掉落：'+pnm+'！')}}
+  if((isLocalKill||isCrystalKill)&&enemyTraitLv(e,'split')>0&&(e.type==='stonegolem'||/魔像/.test(e.nm||''))&&Math.random()<0.05){dropMaterial(e,'golem_split_remnant',1);toast('稀有掉落：魔象的分裂殘次 ×1')}
   if(enemyTraitLv(e,'split')>0)spawnSplitClones(e);
   const n=rint(1,3),per=Math.round(rnd(e.gold[0],e.gold[1])*(1+goldBonus/100)*(1+tSum*.3)/n);
   const dropOwner=isCrystalKill?undefined:(killerId||undefined);
-  for(let i=0;i<n;i++)CO.push({cid:++mpCoinSeq,k:'gold',x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-40),z:0,t:0,v:per,ownerId:dropOwner,targetId:(MPon&&dropOwner)?dropOwner:undefined});
+  for(let i=0;i<n;i++)spawnCoinOrDirect({cid:++mpCoinSeq,k:'gold',x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-40),z:0,t:0,v:per,ownerId:dropOwner,targetId:(MPon&&dropOwner)?dropOwner:undefined});
   const _killSl=slayerOf(e.type);let _slCombatMul=1;
   if(isLocalKill&&_killSl){
     const _sg=playerSlayerGearBonus(_killSl.id);
@@ -2154,8 +2602,14 @@ function hurt(d,src){
   const hostMenu=MPon&&mpRole==='host'&&['equip','smith','shop','slayer','craft','stele','chest'].includes(state);
   const bypassCre=!!(src&&src.bypassCreative);
   if(P.inv>0||P.dash>0||(!bypassCre&&(P.creative||(P.isAdmin&&adminGod)))||(state!=='play'&&!hostMenu))return;
-  const _uhem=envMods();if(_uhem.evade>0&&Math.random()<_uhem.evade){P.inv=Math.max(P.inv,.35);num(P.x,P.y-26,'風沙閃避',{col:'#ffe27a',sz:14});return}d*=Math.max(.2,1+(P.effM?P.effM.taken:0)+_uhem.taken+(src&&!src.testDummy?_uhem.mobDmg:0));
-  let _slBulwark=0;if(src){const sl=slayerOf(src.type||src.ty);if(sl){const sg=playerSlayerGearBonus(sl.id);d*=1-Math.min(.5,sl.defPer*slLv(sl.id));d*=1-sg.defPct;_slBulwark=sg.bulwarkDef}d*=1-collectionGoblinDamageReduction(src);if(P.st&&P.st.thorns>0&&src.hp>0&&!src.dead){const td=Math.max(1,Math.round(d*P.st.thorns/100));hitEnemy(src,td,src.x-P.x,src.y-P.y,{quiet:true,damageKind:'blast'})}}const _effDef=Math.max(0,((P.st&&P.st.def||0)+_slBulwark)*(1+((P.effM&&P.effM.defPct)||0)+_uhem.def));d=Math.max(1,Math.round(d-Math.min(d*.65,_effDef)));if(P.st&&P.st.counter&&Math.random()<.3){counterBlast(d,src);return}P.hp-=d;GameHooks.emit('hurt',{dmg:d,src});if(P.rt>0)toast('傳送門開啟中斷');P.rt=0;P.inv=.7;shake_(6);flashR=.35;sfx('hurt');
+  const _uhem=envMods();if(_uhem.evade>0&&Math.random()<_uhem.evade){P.inv=Math.max(P.inv,.35);num(P.x,P.y-26,'風沙閃避',{col:'#ffe27a',sz:14});return}
+  if(P._bulwark&&P._bulwark.plates>0){
+    const _bw=P._bulwark;_bw.curHits=(_bw.curHits|0)-1;
+    if(_bw.curHits<=0){_bw.plates--;_bw.curHits=_bw.plates>0?2:0;num(P.x,P.y-30,'壁壘碎裂!',{col:'#7fd4ff',sz:14});FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.35,r:44,c:'cyan'});sparks(P.x,P.y,0,-1,8,'cyan',150)}
+    else{num(P.x,P.y-30,'壁壘抵擋 ('+_bw.curHits+'/2)',{col:'#9ee8ff',sz:14});FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.24,r:34,c:'cyan'})}
+    P.inv=Math.max(P.inv,.45);sfx('pot');return;
+  }d*=Math.max(.2,1+(P.effM?P.effM.taken:0)+_uhem.taken+(src&&!src.testDummy?_uhem.mobDmg:0));
+  let _slBulwark=0;if(src){const sl=slayerOf(src.type||src.ty);if(sl){const sg=playerSlayerGearBonus(sl.id);d*=1-Math.min(.5,sl.defPer*slLv(sl.id));d*=1-sg.defPct;_slBulwark=sg.bulwarkDef}d*=1-collectionGoblinDamageReduction(src);if(P.st&&P.st.thorns>0&&src.hp>0&&!src.dead){const td=Math.max(1,Math.round(d*P.st.thorns/100));hitEnemy(src,td,src.x-P.x,src.y-P.y,{quiet:true,damageKind:'blast'})}}const _effDef=Math.max(0,((P.st&&P.st.def||0)+_slBulwark)*(1+((P.effM&&P.effM.defPct)||0)+_uhem.def));d=Math.max(1,Math.round(d-Math.min(d*.65,_effDef)));if(P.st&&P.st.counter&&Math.random()<.3){counterBlast(d,src);return}P.hp-=d;GameHooks.emit('hurt',{dmg:d,src});if(P.st&&P.st.impotentRage>0){const _ph=P._lastHurtAt;P._lastHurtAt=T;if(_ph!=null&&T-_ph<=2){addEffect('rage',1,2);num(P.x,P.y-36,'無能之怒!',{col:'#ff5a4a',sz:14});FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.32,r:40,c:'red'})}}if(P.rt>0)toast('傳送門開啟中斷');P.rt=0;P.inv=.7;shake_(6);flashR=.35;sfx('hurt');
   FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.25,r:38,c:'red'});num(P.x,P.y-24,'-'+d,{col:'#ff5a4a',sz:20});if(MPon&&mpRole==='host')bcast({t:'playerhurt',x:P.x,y:P.y-24,d},false);
   if(src&&Number.isFinite(src.x)&&Number.isFinite(src.y)){const dx=P.x-src.x,dy=P.y-src.y,l=Math.hypot(dx,dy)||1;P.rvx=(P.rvx||0)+dx/l*420;P.rvy=(P.rvy||0)+dy/l*420}
   P.hs=.22;
@@ -2213,7 +2667,11 @@ function drawArrowBadge(){const r=arrowBadgeRect(),a=findAmmoIn(P.bag);rb(r.x,r.
   if(a){tile(r.x,r.y,r.w,Object.assign({},a,{n:arrowStock(a.pot)}),false);txt(ARROW_SHORT[a.pot]||'',r.x+r.w-8,r.y+8,10,'#ffe27a','right','#000',3)}else txt('無箭',r.x+r.w/2,r.y+r.h/2,11,'#ff9a8a','center','#000',3);
   if(!touchMode)txt('R',r.x+7,r.y+8,9,'#cfc8e8','left','#000',3)}
 /* ---- 熔爐 ---- */
-const FUEL={wood:9,coal:48,charcoal:48};           /* 燃燒秒數：木材 1.5 個、煤礦／木炭 8 個（每個 6 秒） */
+const FUEL={wood:9,coal:48,charcoal:48,seed_plantain:6};
+const isPotFuel=id=>!!(POT_META[id]&&FUEL[id]);
+const fuelItemCount=id=>isPotFuel(id)?chestCount(id):getMaterialCount(id);
+function consumeFuelItem(id,k){if(!isPotFuel(id))return consumeMaterial(id,k);if(chestCount(id)<k)return false;for(let i=0;i<k;i++)useChestItem(id);return true}
+function addFuelItem(id,k){if(isPotFuel(id)){addBagItem({id:uid(),s:'tool',q:0,lv:1,af:[],pot:id,nm:POT_META[id].name,n:k})}else addMaterial(id,k)}           /* 燃燒秒數：木材 1.5 個、煤礦／木炭 8 個（每個 6 秒） */
 const SMELT={ironore:{out:'ironingot',in:1,n:1},copper:{out:'copperingot',in:1,n:1},goldore:{out:'goldingot',in:1,n:1},goldfrag:{out:'goldingot',in:4,n:1},wood:{out:'charcoal',in:1,n:1}};
 const SMELT_T=6,FU={cid:null,pg:0,selId:null};
 function mkFurnaceItem(){return{id:uid(),s:'tool',q:1,lv:1,af:[],pot:'storefurnace',nm:'熔爐',n:1}}
@@ -2222,10 +2680,10 @@ function furnaceCanSmelt(f){const r=f.inId&&SMELT[f.inId];return !!r&&f.inN>=r.i
 function updateSaplings(dt){
   if(!SAPLINGS.length)return;
   for(let i=SAPLINGS.length-1;i>=0;i--){
-    const s=SAPLINGS[i],abHit=ABUND_STELES.filter(a=>Math.hypot(a.x-s.x,a.y-s.y)<=ABUND_R),abMul=abHit.length?Math.max(...abHit.map(a=>2+(a.powerLv|0))):1;s.t+=dt*abMul;
+    const s=SAPLINGS[i],abHit=ABUND_STELES.filter(a=>Math.hypot(a.x-s.x,a.y-s.y)<=ABUND_R),petAb=PETR.some(pt=>pt.id==='golem_bearer'&&pt.auraActive&&Array.isArray(pt.steles)&&pt.steles.some(st=>st&&st.pot==='abundance_stele')&&Math.hypot(pt.x-s.x,pt.y-s.y)<=ABUND_R*.5),abMul=Math.max(petAb?2:1,abHit.length?Math.max(...abHit.map(a=>2+(a.powerLv|0))):1);s.t+=dt*abMul;
     if(s.t>=s.max){
       SAPLINGS.splice(i,1);
-      if(TESTROOM.on){TESTROOM.trees.add(s.tx+','+s.ty)}else{WEDIT.set(s.tx*65537+s.ty,4);TC.clear()}TREE_CUT.delete(s.tx+','+s.ty);delete TREE_HP[s.tx+','+s.ty];
+      if(TESTROOM.on){TESTROOM.trees.add(s.tx+','+s.ty)}else{WEDIT.set(s.tx*65537+s.ty,4);invalidateWorldTile(s.tx,s.ty)}TREE_CUT.delete(s.tx+','+s.ty);delete TREE_HP[s.tx+','+s.ty];
       FX.push({k:'ring',x:s.x,y:s.y-8,t:0,max:.45,r:38,c:'green'});sparks(s.x,s.y-8,0,-1,8,'#7ed35c',120);saveDirty=true;
     }
   }
@@ -2494,15 +2952,15 @@ function placeFurnace(){if(chestCount('storefurnace')<=0){toast('沒有熔爐了
   FURN.push(normFurn({x,y}));useChestItem('storefurnace');chestPlaceFx(x,y);toast('已放置熔爐（世界共用，所有玩家都能使用）');save()}
 function openFurnace(f){if(state!=='play'||!f)return;if(Math.hypot(P.x-f.x,P.y-f.y)>110){toast('請靠近熔爐');return}
   FU.cid=f.id;FU.pg=0;save();state='furnace';EQ.dn=null;EQ.hits=[];atkPtr=null;J.id=null;for(const k in Keys)Keys[k]=false;sfx('pot')}
-function furnaceTake(f,w){if(MPon&&mpRole==='guest'){bcast({t:'furnTake',i:mpId,fid:f.id,w},false);return}const r=furnaceTakeNow(f,w);if(r){addMaterial(r.id,r.n);sfx('pot')}save()}
-function furnacePut(f,id,all,fuel){const have=getMaterialCount(id);if(have<=0)return;
+function furnaceTake(f,w){if(MPon&&mpRole==='guest'){bcast({t:'furnTake',i:mpId,fid:f.id,w},false);return}const r=furnaceTakeNow(f,w);if(r){addFuelItem(r.id,r.n);sfx('pot')}save()}
+function furnacePut(f,id,all,fuel){const have=fuel?fuelItemCount(id):getMaterialCount(id);if(have<=0)return;
   if(fuel){if(f.fuId&&f.fuId!==id&&f.fuN>0){toast('燃料欄還有其他燃料，請先取回');return}}
   else if(f.inId&&f.inId!==id&&f.inN>0){toast('輸入欄還有其他材料，請先取回');return}
-  const k=Math.min(all?have:1,999-(fuel?f.fuN:f.inN));if(k<=0||!consumeMaterial(id,k))return;
+  const k=Math.min(all?have:1,999-(fuel?f.fuN:f.inN));if(k<=0||!(fuel?consumeFuelItem(id,k):consumeMaterial(id,k)))return;
   if(MPon&&mpRole==='guest'){bcast({t:'furnPut',i:mpId,fid:f.id,id,n:k,fuel:!!fuel},false);sfx('pot');return}
-  if(!furnaceAccept(f,id,k,fuel)){addMaterial(id,k);return}
+  if(!furnaceAccept(f,id,k,fuel)){addFuelItem(id,k);return}
   sfx('pot');save()}
-function furnaceRecover(f){if(f.inN||f.fuN||f.outN)return;if(MPon&&mpRole==='guest'){bcast({t:'furnBreak',i:mpId,fid:f.id},false);return}const i=FURN.indexOf(f);if(i<0)return;FURN.splice(i,1);dropItem(false,x,y,0,()=>mkFurnaceItem());toast('已收回熔爐');closeSmith()}
+function furnaceRecover(f){if(f.inN||f.fuN||f.outN)return;if(MPon&&mpRole==='guest'){bcast({t:'furnBreak',i:mpId,fid:f.id},false);return}const i=FURN.indexOf(f);if(i<0)return;FURN.splice(i,1);dropItem(false,x,y,0,()=>mkFurnaceItem(),undefined,true);toast('已收回熔爐');closeSmith()}
 /* 匠人工作台風格：深木框架＋木板高光＋鐵件鉚釘，同樣的 OUT 描邊 */
 function drawFurnaceBody(cx,by,w,lit){const x=cx-w/2;
   rr(x+w*.05,by-w*.1,w*.13,w*.1,w*.02,'#4a2f16');rr(x+w*.82,by-w*.1,w*.13,w*.1,w*.02,'#4a2f16');
@@ -2530,15 +2988,15 @@ function drawFurnaceUI(){
   /* 與鐵匠／附魔台相同的版型：左＝熔爐本體（置中的小面板），右＝材料清單（可由側邊分頁收合）；
      點選右側材料後，用左側按鈕決定放入「輸入」或「燃料」，不再使用熔爐專屬的整頁介面。 */
   const f=FURN.find(c=>c.id===FU.cid);if(!f){state='play';EQ.dn=null;return}
-  const IDS=[...new Set(['ironore','copper','goldore','iron','wood','coal','charcoal',...Object.keys(SMELT),...Object.keys(FUEL)])].filter(id=>MATK[id]&&(SMELT[id]||FUEL[id]));
-  if(!FU.selId||!IDS.includes(FU.selId))FU.selId=IDS.find(id=>getMaterialCount(id)>0)||IDS[0];
+  const IDS=[...new Set(['ironore','copper','goldore','iron','wood','coal','charcoal',...Object.keys(SMELT),...Object.keys(FUEL)])].filter(id=>(MATK[id]||isPotFuel(id))&&(SMELT[id]||FUEL[id]));
+  if(!FU.selId||!IDS.includes(FU.selId))FU.selId=IDS.find(id=>fuelItemCount(id)>0)||IDS[0];
   EQ.hits=[];ctx.fillStyle='rgba(8,6,16,.5)';ctx.fillRect(0,0,VW,VH);
   const lw=Math.max(290,Math.min(320,VW*.4)),rw=Math.max(200,Math.min(250,VW*.3)),ph=Math.min(VH-28,430),py=Math.round((VH-ph)/2),
     lx=Math.max(12,Math.round((VW-lw-14-rw)/2)),rx=lx+lw+14,ix=lx+16,iw=lw-32,S=56;
   const _S=sideStep('furnace',lx,lw,rx,rw,null);const _h0=EQ.hits.length;ctx.save();ctx.translate(_S.l,0);
   /* left: furnace body */
   uiFrame(lx,py,lw,ph);txt('熔爐',lx+lw/2,py+26,16,'#d9d1ea','center');
-  const slot=(x,y,id,n,fn)=>{if(id&&n>0){tile(x,y,S,{mat:id,n},false);EQ.hits.push({x,y,w:S,h:S,f:fn})}else crEmpty(x,y,S)};
+  const slot=(x,y,id,n,fn)=>{if(id&&n>0){tile(x,y,S,isPotFuel(id)?{pot:id,n}:{mat:id,n},false);EQ.hits.push({x,y,w:S,h:S,f:fn})}else crEmpty(x,y,S)};
   const ox=ix+iw-S,oy=py+62,fy=oy+S+34,bx=ix+S+10,bw=ox-bx-10;
   txt('輸入',ix+S/2,oy-10,11,'#cfc8e8','center','#000',3);txt('輸出',ox+S/2,oy-10,11,'#b6f08a','center','#000',3);
   slot(ix,oy,f.inId,f.inN,()=>furnaceTake(f,'in'));slot(ox,oy,f.outId,f.outN,()=>furnaceTake(f,'out'));
@@ -2549,9 +3007,9 @@ function drawFurnaceUI(){
   txt(f.lit?'燃燒中':(furnaceCanSmelt(f)?(f.fuN>0?'準備點火':'缺少燃料'):'待機'),bx+fbw/2,fy+S/2+22,10,f.lit?'#ffb86a':'#a89ec0','center','#000',3);
   drawFurnaceBody(ox+S/2,fy+S,44,f.lit);
   /* selected material + put-in actions */
-  const sy=fy+S+22,sid=FU.selId,have=sid?getMaterialCount(sid):0,sh=ph-(sy-py)-56;
+  const sy=fy+S+22,sid=FU.selId,have=sid?fuelItemCount(sid):0,sh=ph-(sy-py)-56;
   rb(ix,sy,iw,sh,7,'rgba(14,10,24,.78)','#51466a');
-  if(sid){tile(ix+8,sy+8,48,{mat:sid,n:have},true);txt(MATK[sid].n,ix+66,sy+22,13,have?'#fff':'#8a80a4','left','#000',3);
+  if(sid){const _sn=(MATK[sid]&&MATK[sid].n)||(POT_META[sid]&&POT_META[sid].name)||sid;tile(ix+8,sy+8,48,isPotFuel(sid)?{pot:sid,n:have}:{mat:sid,n:have},true);txt(_sn,ix+66,sy+22,13,have?'#fff':'#8a80a4','left','#000',3);
     const sub=[];if(SMELT[sid])sub.push('熔→'+MATK[SMELT[sid].out].n+(SMELT[sid].in>1?'（×'+SMELT[sid].in+'）':''));if(FUEL[sid])sub.push('燃料');txt(sub.join('・'),ix+66,sy+42,10,'#cfc8e8','left','#000',3);
     const bw2=Math.floor((iw-16-6)/2),b1=ix+8,b2=b1+bw2+6,by1=sy+64,by2=by1+32;
     if(SMELT[sid]&&have>0){ebtn(b1,by1,bw2,28,'入料 ×1',()=>furnacePut(f,sid,false,false));ebtn(b2,by1,bw2,28,'入料 全部',()=>furnacePut(f,sid,true,false))}
@@ -2564,8 +3022,8 @@ function drawFurnaceUI(){
   const cols=Math.max(1,Math.floor((rw-24)/62)),top=py+52,vh=Math.max(62,py+ph-102-top),fa=scrArea('furnaceBag',rx+4,top,rw-8,vh,Math.ceil(IDS.length/cols)*62-6);
   const gx=rx+(rw-(cols*62-6))/2;
   scrBegin(fa);
-  IDS.forEach((id,i)=>{const xx=gx+(i%cols)*62,yy=top+Math.floor(i/cols)*62;if(!scrVis(fa,yy,56))return;const sel=id===sid,n=getMaterialCount(id);
-    tile(xx,yy,56,{mat:id,n},sel);if(sel)rb(xx-3,yy-3,62,62,9,null,'#ffe27a');
+  IDS.forEach((id,i)=>{const xx=gx+(i%cols)*62,yy=top+Math.floor(i/cols)*62;if(!scrVis(fa,yy,56))return;const sel=id===sid,n=fuelItemCount(id);
+    tile(xx,yy,56,isPotFuel(id)?{pot:id,n}:{mat:id,n},sel);if(sel)rb(xx-3,yy-3,62,62,9,null,'#ffe27a');
     if(n<=0){ctx.fillStyle='rgba(14,10,24,.55)';ctx.beginPath();ctx.roundRect(xx,yy,56,56,6);ctx.fill()}
     scrHit(fa,xx,yy,56,56,{f:()=>{FU.selId=id;sfx('pot')}})});
   scrEnd(fa);
@@ -2680,14 +3138,14 @@ function useSkill(id){
     P.rf={id:w.ws,left:d.volleys,t:0,weaponId:w.id||null,skillAtk,skillMul,giantScale:gs};return}
   if(id==='hbnext'||id==='hbprev'){hbCycle(id==='hbnext'?1:-1);return}
   if(/^hb\d$/.test(id)){hbActivate(+id[2]);return}
-  if(id==='hpot'){if(P.hpPot>0&&P.cd.pot<=0&&P.hp<P.maxhp){P.hpPot--;P.cd.pot=1;const h=Math.round(P.maxhp*.4*(1+0.1*((P.st&&P.st.buddhaLight)||0)));P.hp=Math.min(P.maxhp,P.hp+h);num(P.x,P.y-26,'+'+h,{col:'#6dff7a',sz:20});sfx('pot');FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.4,r:40,c:'green'})}return}
-  if(id==='mpot'){if(P.mpPot>0&&P.cd.pot<=0&&P.mp<P.maxmp){P.mpPot--;P.cd.pot=1;const h=Math.round(P.maxmp*.5*(1+0.1*((P.st&&P.st.buddhaLight)||0)));P.mp=Math.min(P.maxmp,P.mp+h);num(P.x,P.y-26,'+'+h,{col:'#6ab8ff',sz:20});sfx('pot');FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.4,r:40,c:'cyan'})}return}
+  if(id==='hpot'){if(P.hpPot>0&&P.cd.pot<=0&&P.hp<P.maxhp){P.hpPot--;P.cd.pot=1;const h=Math.round(20*(1+0.1*((P.st&&P.st.buddhaLight)||0)));P.hp=Math.min(P.maxhp,P.hp+h);num(P.x,P.y-26,'+'+h,{col:'#6dff7a',sz:20});sfx('pot');FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.4,r:40,c:'green'})}return}
+  if(id==='mpot'){if(P.mpPot>0&&P.cd.pot<=0&&P.mp<P.maxmp){P.mpPot--;P.cd.pot=1;const h=Math.round(20*(1+0.1*((P.st&&P.st.buddhaLight)||0)));P.mp=Math.min(P.maxmp,P.mp+h);num(P.x,P.y-26,'+'+h,{col:'#6ab8ff',sz:20});sfx('pot');FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.4,r:40,c:'cyan'})}return}
   if(id==='dash'){if(P.dch<=0||P.dash>0)return;P.soulDash=null;mouseSetDashDir();P.dch--;if(P.dct<=0)P.dct=dcd();P.dash=.2;FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.22,r:34,c:'cyan'});sparks(P.x,P.y,-P.dx,-P.dy,7,'cyan',190);P.sq=.12;collectionSprintProgress();GameHooks.emit('dash',{});const extra=Math.min(12,P.st.dashArrows||0),da=Math.atan2(P.dy,P.dx);for(let i=0;i<extra;i++){const a=da+(i-(extra-1)/2)*.16;shootArrow(P.x+Math.cos(a)*20,P.y+Math.sin(a)*20,a,P.atk*.55,P.pierce,'g')}P.inv=Math.max(P.inv,.3);sfx('dash');return}
 }
 
 function playerXpNeed(lv){const level=Math.max(1,Math.floor(Number(lv)||1));return 80*Math.round(6*(1+.2*(level-1)))}
-function levelUp(){if(P.lv>=PLAYER_MAX_LV){P.lv=PLAYER_MAX_LV;P.xp=Math.min(P.xp,P.xpNext);return}FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.48,r:86,c:'yellow'});for(let i=0;i<14;i++){const a=i*TAU/14;addPT({k:'star',x:P.x+Math.cos(a)*12,y:P.y+Math.sin(a)*12,vx:Math.cos(a)*110,vy:Math.sin(a)*110-30,life:.55,max:.55,col:i%2?'#ffe27a':'#fff',sz:rnd(2.5,4.2)})}
-  P.lv++;P.xp=P.lv>=PLAYER_MAX_LV?0:P.xp-P.xpNext;P.xpNext=playerXpNeed(P.lv);P.maxhp+=5;P.hp=Math.min(P.maxhp,P.hp+5);sfx('level');
+function levelUp(){FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.48,r:86,c:'yellow'});for(let i=0;i<14;i++){const a=i*TAU/14;addPT({k:'star',x:P.x+Math.cos(a)*12,y:P.y+Math.sin(a)*12,vx:Math.cos(a)*110,vy:Math.sin(a)*110-30,life:.55,max:.55,col:i%2?'#ffe27a':'#fff',sz:rnd(2.5,4.2)})}
+  P.lv++;P.xp-=P.xpNext;P.xpNext=playerXpNeed(P.lv);P.maxhp+=5;P.hp=Math.min(P.maxhp,P.hp+5);sfx('level');
   FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.6,r:120,c:'yellow'});FX.push({k:'flare',x:P.x,y:P.y,t:0,max:.4,r:90,c:'yellow'});
   toast('等級 '+P.lv)}
 
@@ -2768,7 +3226,8 @@ function update(dt){
   const _em=envMods();
   if(T-lastSave>8){lastSave=T;saveSoft()}
   if(saveDirty&&T-lastFlush>12){lastFlush=T;save()}
-  P.inv-=dt;P.arrowSlowT=Math.max(0,(P.arrowSlowT||0)-dt);const at=P.adminTune||{};P.speedStat=clamp(1+(P.st.spd||0)+(bioAt(P.x,P.y)?collectionSnowSpeed():0)+(Number(at.speed)||0),1,Math.max(1,100+(Number(at.speedCap)||0)));P.speed=150*(1+(P.speedStat-1)/100)*Math.max(.35,1+(P.effM?P.effM.move:0)+_em.spd);P.crit=clamp(.18+((P.st&&P.st.crit)||0)/100+_em.crit,0,1);P.critMul=1.75+((P.st&&P.st.critDmg)||0)/100+_em.critDmg;P.rateStat=clamp(1+((P.st&&P.st.rate)||0)+_em.rate+(P.enchRapid||0)*5+(Number(at.rate)||0),1,Math.max(1,100+(P.enchRapid||0)*5+(Number(at.rateCap)||0)));P.rate=BASE_FIRE_INTERVAL/(1+(P.rateStat-1)/100);P.range=Math.max(1,Math.round((8+((P.st&&P.st.range)||0))*Math.max(.75,1+_em.range)*10)/10);P.mpRegen=(7+((P.st&&P.st.mr)||0))*Math.max(.2,1+_em.mr);for(const k in P.cd)P.cd[k]=Math.max(0,P.cd[k]-dt);if((P.undyingHelmCd||0)>0)P.undyingHelmCd=Math.max(0,P.undyingHelmCd-dt);
+  P.inv-=dt;P.arrowSlowT=Math.max(0,(P.arrowSlowT||0)-dt);
+  if(P._bulwark){const _bw=P._bulwark,_mx=Math.max(0,(P.st&&P.st.timidBulwark)|0);if(_bw.plates<_mx){_bw.regenT=(_bw.regenT||0)+dt;if(_bw.regenT>=20){_bw.regenT-=20;_bw.plates++;if(_bw.curHits<=0)_bw.curHits=2;num(P.x,P.y-32,'壁壘恢復 +1',{col:'#7fd4ff',sz:13});FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.35,r:36,c:'cyan'})}}else _bw.regenT=0}const at=P.adminTune||{};const _wbOn=activeWingBonus();P.speedStat=clamp(1+(P.st.spd||0)+collectionBiomeSpeed(regionAt(P.x,P.y))+(_wbOn?10:0)+(Number(at.speed)||0),1,Math.max(1,Math.round((100+((P.st&&P.st.speedCap)||0)+(Number(at.speedCap)||0))*(_wbOn?1.1:1))));P.speed=150*(1+(P.speedStat-1)/100)*Math.max(.35,1+(P.effM?P.effM.move:0)+_em.spd);P.crit=clamp(.18+((P.st&&P.st.crit)||0)/100+_em.crit,0,1);P.critMul=1.75+((P.st&&P.st.critDmg)||0)/100+_em.critDmg;P.rateStat=clamp(1+((P.st&&P.st.rate)||0)+_em.rate+(P.enchRapid||0)*5+(Number(at.rate)||0),1,Math.max(1,100+(P.enchRapid||0)*5+(Number(at.rateCap)||0)));P.rate=BASE_FIRE_INTERVAL/(1+(P.rateStat-1)/100);P.range=Math.max(1,Math.round((8+((P.st&&P.st.range)||0))*Math.max(.75,1+_em.range)*10)/10);P.mpRegen=(7+((P.st&&P.st.mr)||0))*Math.max(.2,1+_em.mr);for(const k in P.cd)P.cd[k]=Math.max(0,P.cd[k]-dt);if((P.undyingHelmCd||0)>0)P.undyingHelmCd=Math.max(0,P.undyingHelmCd-dt);
   {const mx=P.st.dm;P.dch=Math.min(P.dch,mx);if(P.creative)P.dch=mx;if(P.dch<mx){if(P.dct<=0)P.dct=dcd();P.dct-=dt;if(P.dct<=0){P.dch++;P.dct=P.dch<mx?dcd():0}}else P.dct=0}
   while(acts.length)useSkill(acts.shift());
   // movement (locked during dash so accidental micro-inputs cannot alter dash direction or distance)
@@ -2780,6 +3239,7 @@ function update(dt){
   const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
   if(P.dash<=0&&ml>.1){const nl=Math.hypot(mx,my)||1;P.dx=mx/nl;P.dy=my/nl}
   const hsel=P.hb[P.hbSel],potSel=!!hsel&&!isW(hsel),hasWeaponSel=isW(hsel),rooted=!!(Keys.j||atkPtr!=null)&&P.dash<=0&&hasWeaponSel&&!P.burstGap;P.hs=Math.max(0,(P.hs||0)-dt);const mvs=(rooted?SHOOT_SLOW:1)*Math.max(.2,1-(P.effM?P.effM.slow:0))*(P.hs>0?.15:1); /* shooting = crawl at SHOOT_SLOW x speed; momentum is kept, not zeroed */
+  const _retroBack=!!(P.st&&P.st.retrograde>0&&ml>.1&&P.dash<=0&&((mx/ml)*Math.cos(P.ang)+(my/ml)*Math.sin(P.ang))<-0.25);P._retroActive=_retroBack;if(_retroBack)P.speed*=1.2;
   P.mv=ml>.1;if(P.mv){P.step+=dt*mvs;P.dustT=(P.dustT||0)-dt;if(P.dustT<=0&&P.dash<=0){P.dustT=.16;addPT({k:'smoke',x:P.x+rnd(-5,5),y:P.y+13,vx:-mx*18+rnd(-8,8),vy:rnd(-10,-2),life:.26,max:.26,sz:rnd(2.4,4)})}}
   const wasDashing=P.dash>0;if(P.dash>0){P.dash-=dt;
     if(P.soulDash){const sd=P.soulDash,dx=sd.x-P.x,dy=sd.y-P.y,dist=Math.hypot(dx,dy)||1;P.dx=dx/dist;P.dy=dy/dist;const step=Math.min(dist,1900*dt);adminMovePlayer(P.dx*step,P.dy*step);sd.t-=dt;if(dist<=18||sd.t<=0||P.dash<=0){P.soulDash=null;P.dash=0;P.sEnd=T}}
@@ -2911,8 +3371,8 @@ if(potSel){if(TOOL_DEFS[_hsKey]){if(atk&&P.dash<=0){const _tObj=(hsel&&typeof hs
       const regLv=enemyTraitLv(e,'regen');if(regLv>0&&e.hp<e.max){const mul=(e.burnT>0||e.slow>0)?.5:1;e.hp=Math.min(e.max,e.hp+e.max*.015*regLv*mul*dt)}
       if(e.ag){
         const tt=e.traitTimers||(e.traitTimers={});
-        const grLv=enemyTraitLv(e,'grenade');if(grLv>0){tt.grenade=(tt.grenade||3)-dt;if(tt.grenade<=0){tt.grenade=4.2-grLv*.6;const tx=P.x+rnd(-20,20),ty=P.y+rnd(-20,20);FX.push({k:'ringw',x:tx,y:ty,t:0,max:1.05,r:56,c:'red',step:(f,dt2)=>{if(f.t+dt2>=f.max&&!f._det){f._det=true;FX.push({k:'flare',x:f.x,y:f.y,t:0,max:.25,r:56,c:'orange'});sparks(f.x,f.y,0,-1,10,'orange',220);if(Math.hypot(P.x-f.x,P.y-f.y)<56&&P.inv<=0&&P.dash<=0&&!P.creative)hurt(e.dmg*(0.75+grLv*0.2),e)}}});sfx('skill')}}
-        const kaLv=enemyTraitLv(e,'killer_aura');if(kaLv>0){tt.ka=(tt.ka||3.5)-dt;if(tt.ka<=0){tt.ka=4.5-kaLv*.7;FX.push({k:'ringw',x:e.x,y:e.y,t:0,max:.65,r:120,c:'red',step:(f,dt2)=>{if(f.t+dt2>=f.max&&!f._det){f._det=true;if(Math.hypot(P.x-e.x,P.y-e.y)<120&&P.inv<=0&&P.dash<=0&&!P.creative)hurt(e.dmg*(.45+kaLv*.15),e)}}})}}
+        const grLv=enemyTraitLv(e,'grenade');if(grLv>0){tt.grenade=(tt.grenade||3)-dt;if(tt.grenade<=0){tt.grenade=Math.max(1.2,4.2-grLv*.4);const tx=P.x+rnd(-20,20),ty=P.y+rnd(-20,20);FX.push({k:'ringw',x:tx,y:ty,t:0,max:1.05,r:56,c:'red',step:(f,dt2)=>{if(f.t+dt2>=f.max&&!f._det){f._det=true;FX.push({k:'flare',x:f.x,y:f.y,t:0,max:.25,r:56,c:'orange'});sparks(f.x,f.y,0,-1,10,'orange',220);if(Math.hypot(P.x-f.x,P.y-f.y)<56&&P.inv<=0&&P.dash<=0&&!P.creative)hurt(e.dmg*(0.75+grLv*0.2),e)}}});sfx('skill')}}
+        const kaLv=enemyTraitLv(e,'killer_aura');if(kaLv>0){tt.ka=(tt.ka||3.5)-dt;if(tt.ka<=0){tt.ka=Math.max(1.4,4.5-kaLv*.45);FX.push({k:'ringw',x:e.x,y:e.y,t:0,max:.65,r:120,c:'red',step:(f,dt2)=>{if(f.t+dt2>=f.max&&!f._det){f._det=true;if(Math.hypot(P.x-e.x,P.y-e.y)<120&&P.inv<=0&&P.dash<=0&&!P.creative)hurt(e.dmg*(.45+kaLv*.15),e)}}})}}
         const repLv=enemyTraitLv(e,'repelling'),pulLv=enemyTraitLv(e,'pulling');
         if(repLv>0||pulLv>0){tt.force=(tt.force||3.5)-dt;if(tt.force<=0){tt.force=repLv>0?3.4:4.4;const pd=Math.hypot(P.x-e.x,P.y-e.y)||1;if(pd<240&&P.dash<=0){const sgn=repLv>0?1:-1,pwr=(repLv>0?340:280)*Math.max(repLv,pulLv);P.rvx=(P.rvx||0)+(P.x-e.x)/pd*sgn*pwr;P.rvy=(P.rvy||0)+(P.y-e.y)/pd*sgn*pwr;FX.push({k:'ring',x:e.x,y:e.y,t:0,max:.35,r:130,c:repLv>0?'yellow':'purple'})}}}
       }
@@ -3065,7 +3525,7 @@ if(potSel){if(TOOL_DEFS[_hsKey]){if(atk&&P.dash<=0){const _tObj=(hsel&&typeof hs
   if(P.flame>0&&!(MPon&&mpRole==='guest')){P.burnT-=dt;if(P.burnT<=0){P.burnT=.5;for(const q of E){if(q.dead||q.spawnT>0)continue;const dx=q.x-P.x,dy=q.y-P.y;if(dx*dx+dy*dy<(62+q.r)**2){const d=Math.round(P.atk*.25*P.flame);q.hp-=d;q.flash=.06;q.lastHitBy=MPon?mpId:'local';num(q.x,q.y-q.r-4,fmtN(d),{col:'#ff9a3a',sz:14});if(q.hp<=0&&!q.dead)killE(q,dx||1,dy||1)}}}}
   if(P.flame>0&&Math.random()<.5)addPT({k:'spark',x:P.x+rnd(-14,14),y:P.y+rnd(-4,8),vx:rnd(-10,10),vy:rnd(-60,-25),life:rnd(.4,.8),max:.8,gl:'orange',sz:rnd(1.5,3)});
   if(banner){banner.t-=dt;if(banner.t<=0)banner=null}
-  npcT-=dt;hintT-=dt;updateVillagers(dt);updateSaplings(dt);{P.nk=nearKind()}
+  npcT-=dt;hintT-=dt;updateVillagers(dt);updateSaplings(dt);updateCrops(dt);{P.nk=nearKind()}
   if(P.rt>0){if(P.mv||P.sliding){P.rt=0;toast('傳送門開啟中斷')}else{P.rt-=dt;if(P.rt<=0){P.rt=0;openSteleMenu(true)}}}
   // room flow
   gT+=dt;
@@ -3080,8 +3540,9 @@ if(potSel){if(TOOL_DEFS[_hsKey]){if(atk&&P.dash<=0){const _tObj=(hsel&&typeof hs
   spawnWave(dt);
   if(TESTROOM.on)testRoomTick(dt);
   if(fade){fade.t+=dt;if(!fade.done&&fade.t>=.2){fade.done=true;fade.act()}if(fade.t>=.4)fade=null}
-  if(P.lv<PLAYER_MAX_LV&&P.xp>=P.xpNext&&state==='play')levelUp();
+  if(P.xp>=P.xpNext&&state==='play')levelUp();
   cartUpdate(dt);
+  petUpdate(dt);
   // camera
   updateZoom(dt);const lookX=state==='play'?Math.cos(P.ang)*16:0,lookY=state==='play'?Math.sin(P.ang)*12:0,camTargetX=P.x+lookX-WV/2,camTargetY=P.y+lookY-WH*.58;if(Math.hypot(camTargetX-cam.x,camTargetY-cam.y)>320){cam.x=camTargetX;cam.y=camTargetY}else{const ck=1-Math.exp(-dt*15);cam.x+=(camTargetX-cam.x)*ck;cam.y+=(camTargetY-cam.y)*ck}
   
@@ -3091,8 +3552,40 @@ if(potSel){if(TOOL_DEFS[_hsKey]){if(atk&&P.dash<=0){const _tObj=(hsel&&typeof hs
 const OUT='#20140f';
 function ell(x,y,rx,ry,fill,ln){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fillStyle=fill;ctx.fill();if(ln!==false){ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.stroke()}}
 function rr(x,y,w,h,r,fill,ln){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(ln!==false){ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.stroke()}}
-function txt(s,x,y,sz,col,al,stroke,w){s=fmtDisplayText(s);ctx.font=`700 ${sz}px ${FONT}`;ctx.textAlign=al||'left';ctx.textBaseline='middle';
-  if(stroke&&(typeof PERF==='undefined'||PERF.stroke)){ctx.lineWidth=w||3;ctx.strokeStyle=stroke;ctx.lineJoin='round';ctx.strokeText(s,x,y)}ctx.fillStyle=col;ctx.fillText(s,x,y)}
+const _txtCache=new Map();let _txtCtx=null;
+function txt(s,x,y,sz,col,al,stroke,w){
+  s=fmtDisplayText(s);
+  const useSt=!!(stroke&&(typeof PERF==='undefined'||PERF.stroke));
+  if(s.length>0&&s.length<=26){
+    const sw=useSt?(w||3):0,k=`${s}|${sz}|${col}|${useSt?stroke:''}|${sw}`;
+    let sp=_txtCache.get(k);
+    if(!sp){
+      if(!_txtCtx){const tc=document.createElement('canvas');tc.width=16;tc.height=16;_txtCtx=tc.getContext('2d')}
+      const fnt=`700 ${sz}px ${FONT}`;
+      _txtCtx.font=fnt;
+      const tw=_txtCtx.measureText(s).width;
+      if(tw>0&&tw<400){
+        const pad=Math.ceil(sw+2),cw=Math.ceil(tw+pad*2),ch=Math.ceil(sz*1.45+pad*2),sc=2;
+        const cvc=document.createElement('canvas');cvc.width=cw*sc;cvc.height=ch*sc;
+        const g=cvc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);
+        g.font=fnt;g.textAlign='left';g.textBaseline='middle';
+        if(useSt){g.lineWidth=sw;g.strokeStyle=stroke;g.lineJoin='round';g.strokeText(s,pad,ch/2)}
+        g.fillStyle=col;g.fillText(s,pad,ch/2);
+        sp={cv:cvc,tw,pad,w:cw,h:ch};
+        if(_txtCache.size>=450)_txtCache.delete(_txtCache.keys().next().value);
+        _txtCache.set(k,sp);
+      }
+    }
+    if(sp){
+      const dx=al==='center'?(x-sp.tw*.5-sp.pad):al==='right'?(x-sp.tw-sp.pad):(x-sp.pad);
+      ctx.drawImage(sp.cv,dx,y-sp.h*.5,sp.w,sp.h);
+      return;
+    }
+  }
+  ctx.font=`700 ${sz}px ${FONT}`;ctx.textAlign=al||'left';ctx.textBaseline='middle';
+  if(useSt){ctx.lineWidth=w||3;ctx.strokeStyle=stroke;ctx.lineJoin='round';ctx.strokeText(s,x,y)}
+  ctx.fillStyle=col;ctx.fillText(s,x,y);
+}
 _AM.bindEnv({TAU,p2d,ell,rr,txt,clamp});
 function playerLevelStyle(lv){
   const L=Math.max(1,Number(lv)||1);
@@ -3139,6 +3632,89 @@ function shadow(x,y,rx){ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.elli
 let NOGLOW=false;
 const {bowLook,drawBow}=_AM;
 const {heroArmorStyle,drawHeroChest,drawHeroBoots,drawHeroGlove,drawHeroNeck,drawHeroMask}=_AM;
+function activeWingBonus(){
+  if(!P||!P.st)return 0;
+  const night=typeof ENV!=='undefined'&&(ENV.phase==='night'||ENV.phase==='midnight');
+  if(!night&&P.st.sunWings)return 1;
+  if(night&&P.st.moonWings)return 2;
+  return 0;
+}
+function drawHeroWings(kind){
+  if(!kind)return;
+  ctx.save();
+  ctx.translate(P.x,P.y-3);
+  ctx.globalCompositeOperation='lighter';
+  const pulse=.88+.12*Math.sin(T*3.2);
+  if(kind===1){
+    // 日之翼：漂浮於角色兩側的半透明金色輝光小翼
+    for(const side of [-1,1]){
+      const fy=Math.sin(T*3.2+side*.35)*1.4;
+      ctx.save();
+      ctx.translate(side*16,fy);
+      ctx.scale(side,1);
+      ctx.rotate(-0.06+Math.sin(T*4.2)*0.04);
+      glow('yellow',5,-2,13*pulse,.28);
+      const gr=ctx.createLinearGradient(0,2,13,-10);
+      gr.addColorStop(0,'rgba(255,245,190,0.68)');
+      gr.addColorStop(0.55,'rgba(255,195,64,0.48)');
+      gr.addColorStop(1,'rgba(255,120,28,0.16)');
+      ctx.fillStyle=gr;
+      ctx.strokeStyle='rgba(255,236,150,0.68)';
+      ctx.lineWidth=1.0;
+      const blades=[
+        [[0,0],[5,-8],[13,-10],[9,-2],[3,2]],
+        [[0,2],[6,-2],[12,0],[7,4],[2,4]]
+      ];
+      for(const pts of blades){
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0],pts[0][1]);
+        for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle='rgba(255,250,215,0.8)';
+      ctx.beginPath();ctx.arc(2.5,0,1.2,0,TAU);ctx.fill();
+      ctx.restore();
+    }
+  }else{
+    // 月之翼：漂浮於角色兩側的半透明銀藍新月小翼
+    for(const side of [-1,1]){
+      const fy=Math.sin(T*2.6+side*.45)*1.5;
+      ctx.save();
+      ctx.translate(side*16,fy);
+      ctx.scale(side,1);
+      ctx.rotate(-0.04+Math.sin(T*3.0)*0.035);
+      glow('cyan',5,-1,13*pulse,.26);
+      const gr=ctx.createLinearGradient(0,2,12,-9);
+      gr.addColorStop(0,'rgba(224,250,255,0.66)');
+      gr.addColorStop(0.55,'rgba(120,214,255,0.46)');
+      gr.addColorStop(1,'rgba(155,112,255,0.2)');
+      ctx.fillStyle=gr;
+      ctx.strokeStyle='rgba(195,242,255,0.7)';
+      ctx.lineWidth=1.0;
+      ctx.beginPath();
+      ctx.moveTo(0,1);
+      ctx.quadraticCurveTo(5,-10,13,-6);
+      ctx.quadraticCurveTo(8,-1,10,3);
+      ctx.quadraticCurveTo(5,3,0,4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(1,3);
+      ctx.quadraticCurveTo(6,4,8,9);
+      ctx.quadraticCurveTo(3,7,1,5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle='rgba(240,252,255,0.8)';
+      ctx.beginPath();ctx.arc(7,-3.5,1.0,0,TAU);ctx.arc(10,-5,0.8,0,TAU);ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
 function drawHero(){if(P.dash>0){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=1;i<=2;i++){ctx.globalAlpha=.28/i;let _dashCol=(P.piratePieces|0)>=4?'#ffd45a':((P.maidPieces|0)>=4?'#ff9ec4':'#8fe8ff');for(const _es of ADMIN_EXTRA_SETS)if((P[_es.piecesProp]|0)>=4){_dashCol=_es.color;break}ctx.fillStyle=_dashCol;ctx.beginPath();ctx.ellipse(P.x-P.dx*i*13,P.y-P.dy*i*13,11,15,0,0,TAU);ctx.fill()}ctx.restore()}ctx.save();ctx.translate(P.x,P.y);ctx.scale(1.5,1.5);ctx.translate(-P.x,-P.y);drawHero0();ctx.restore()}
 /* 玩家頭盔穿戴模型（局部座標＝drawHero0 內的 ctx.translate(P.x+P.rx, P.y+bob+P.ry) 之後）。
    與皇冠同一套畫法：OUT 描邊 1.3、純色塊、無漸層；臉區 (y>-15) 不遮擋，眼睛仍由 drawHero0 後續繪製。
@@ -3146,7 +3722,7 @@ function drawHero(){if(P.dash>0){ctx.save();ctx.globalCompositeOperation='lighte
 const {drawHeroHelm}=_AM;
 
 function drawHero0(){
-  const bob=P.mv?Math.sin(P.step*14)*1.6:Math.sin(T*3)*.8;
+  const _wp=GearPng.walkPose(P.mv,P.step,T),bob=_wp.bob;
   // flame aura (equipment affix)
   if(P.flame>0){ctx.globalCompositeOperation='lighter';
   glow('orange',P.x,P.y+2,36+P.sq*100,.55+.12*Math.sin(T*9)+P.sq*1.5);
@@ -3156,12 +3732,11 @@ function drawHero0(){
   ctx.strokeStyle='rgba(255,120,20,.85)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(P.x,P.y+3,22,19,0,0,TAU);ctx.stroke()}
   shadow(P.x,P.y+14,11);
   const blink=P.inv>0&&Math.floor(T*20)%2===0;if(blink)ctx.globalAlpha=.45;
-  const q=P.sq/.16;ctx.save();ctx.translate(P.x+P.rx,P.y+bob+P.ry);if(P.mv&&P.dash<=0)ctx.rotate(Math.sin(P.step*14)*.045);ctx.scale(P.face*(1+.1*q),1-.08*q);
-  // legs
+  const _wingKind=activeWingBonus();if(_wingKind)drawHeroWings(_wingKind);
   const _blLv=(P.st&&P.st.buddhaLight)|0;
   if(_blLv>0){
     ctx.save();
-    const hx=-1,hy=-7,rBase=14.5+_blLv*1.4,pulse=1+Math.sin(T*3.2)*.04;
+    const hx=P.x,hy=P.y-7,rBase=14.5+_blLv*1.4,pulse=1+Math.sin(T*3.2)*.04;
     ctx.globalCompositeOperation='lighter';
     glow('yellow',hx,hy,rBase*1.7*pulse,.28+_blLv*.08);
     ctx.strokeStyle=`rgba(255,232,128,${.58+_blLv*.1})`;
@@ -3181,33 +3756,61 @@ function drawHero0(){
     }
     ctx.restore();
   }
-  const lg=P.mv?Math.sin(P.step*14)*2.6:0;
+  if(P._bulwark&&P._bulwark.plates>0){
+    const _bw=P._bulwark,_cnt=_bw.plates,_mx=Math.max(_cnt,(P.st&&P.st.timidBulwark)|0);
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    const hx=P.x,hy=P.y-2,rOrb=22.5+Math.sin(T*2.6)*.8;
+    for(let i=0;i<_cnt;i++){
+      const ang=T*1.35+i*(TAU/_mx),sx=hx+Math.cos(ang)*rOrb,sy=hy+Math.sin(ang)*(rOrb*.82);
+      const halfHit=i===0&&_bw.curHits===1;
+      glow('cyan',sx,sy,halfHit?9:12.5,halfHit?.26:.42);
+      ctx.save();ctx.translate(sx,sy);ctx.rotate(ang+Math.PI/2);
+      ctx.strokeStyle=halfHit?'rgba(130,210,255,.55)':'rgba(145,225,255,.82)';
+      ctx.lineWidth=halfHit?1.6:2.2;
+      if(halfHit)ctx.setLineDash([3,2]);
+      ctx.beginPath();ctx.arc(0,0,6.5,-Math.PI*.72,-Math.PI*.28);ctx.stroke();
+      ctx.fillStyle=halfHit?'rgba(95,180,255,.22)':'rgba(115,205,255,.36)';
+      ctx.beginPath();ctx.ellipse(0,-2,5.5,2.4,0,0,TAU);ctx.fill();
+      ctx.strokeStyle='rgba(215,245,255,.78)';ctx.lineWidth=.9;ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(-4,-2.5);ctx.lineTo(4,-2.5);ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  const q=P.sq/.16;ctx.save();ctx.translate(P.x+P.rx,P.y+bob+P.ry);if(P.mv&&P.dash<=0)ctx.rotate(_wp.rot);ctx.scale(P.face*(1+.1*q),1-.08*q);
+  // legs
+  const lg=_wp.lg;
   const _vb=visSlotItem('boots'),_vc=visSlotItem('chest'),_vg=visSlotItem('glove'),_vh=visSlotItem('helm'),_vn=visSlotItem('neck');
-  GearPng.begin({boots:_vb,chest:_vc,glove:_vg,helm:_vh,neck:_vn});GearPng.stack('bottom',lg,T);
-  if(!GearPng.hideLegs(_vb)){rr(-5,9,4,5+lg*.4,1.5,'#4a3020');rr(1,9,4,5-lg*.4,1.5,'#4a3020');}
+  const _bOc=ornateOutlineColor(_vb,T),_cOc=ornateOutlineColor(_vc,T),_gOc=ornateOutlineColor(_vg,T),_hOc=ornateOutlineColor(_vh,T),_nOc=ornateOutlineColor(_vn,T);
+  const _accOc=ornateOutlineColor(P.eq&&P.eq.ear,T)||ornateOutlineColor(P.eq&&P.eq.ring1,T)||ornateOutlineColor(P.eq&&P.eq.ring2,T);
+  GearPng.begin({boots:_vb,chest:_vc,glove:_vg,helm:_vh,neck:_vn},_wp,{boots:_bOc,chest:_cOc||(_vc?null:_accOc),glove:_gOc,helm:_hOc,neck:_nOc});GearPng.stack('bottom',lg,T);
+  if(!GearPng.hideLegs(_vb)){rr(-5-_wp.legSw*.5,9,4,5+lg*.4,1.5,'#4a3020');rr(1+_wp.legSw*.5,9,4,5-lg*.4,1.5,'#4a3020');}
   GearPng.stack('legs',lg,T);
   // boots visual (ice skates & all armored/leather boots)
-  if(_vb)drawHeroBoots(_vb,lg);GearPng.stack('boots',lg,T);
-  // back-draped flowing cloak (tinted to match equipped chest armor; hidden for maid outfit)
+  if(_vb)drawWithOrnateOutline(_bOc,-28,-16,56,48,1.1,()=>drawHeroBoots(_vb,lg));GearPng.stack('boots',lg,T);
+  // back-draped flowing cloak + torso + chest armor
   const maidOn=heroMaidOutfit(_vc);
-  const _cl=GearPng.cloak(_vc,maidOn);if(_cl.orig){const cw=Math.sin(T*5+(P.mv?P.step*14:0))*1.0,cloakCol=_vc?heroArmorStyle(_vc.nm,_vc.q).cloak:'#2b6e3e';
-   ctx.beginPath();ctx.moveTo(-4,-2);ctx.quadraticCurveTo(-9.5,0,-11.5,10+cw*.5);ctx.quadraticCurveTo(-7.5,11.5+cw*.3,-4,10);ctx.closePath();
-   ctx.fillStyle=_cl.color||cloakCol;ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle=OUT;ctx.stroke();}
-   GearPng.draw('chest',_vc,'cloak',0,T);GearPng.stack('cloak',lg,T);
-  // villager-proportioned torso + equipped chest armor & gloves
-  drawHeroChest(_vc);GearPng.stack('torso',lg,T);
-  if(_vg)drawHeroGlove(_vg);GearPng.stack('glove',lg,T);
-  const _ho=GearPng.headOff(_vh),hdx=(maidOn?-0.7:0)+_ho[0],hdy=(maidOn?1:0)+_ho[1];
+  drawWithOrnateOutline(_cOc||(_vc?null:_accOc),-44,-46,88,92,1.1,()=>{
+    const _cl=GearPng.cloak(_vc,maidOn);if(_cl.orig){const cw=_wp.cw,cloakCol=_vc?heroArmorStyle(_vc.nm,_vc.q).cloak:'#2b6e3e';
+     ctx.beginPath();ctx.moveTo(-4,-2);ctx.quadraticCurveTo(-9.5,0,-11.5,10+cw*.5);ctx.quadraticCurveTo(-7.5,11.5+cw*.3,-4,10);ctx.closePath();
+     ctx.fillStyle=_cl.color||cloakCol;ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle=OUT;ctx.stroke();}
+    GearPng.draw('chest',_vc,'cloak',0,T);GearPng.stack('cloak',lg,T);
+    drawHeroChest(_vc);
+  });GearPng.stack('torso',lg,T);
+  if(_vg){ctx.save();ctx.translate(_wp.armDx,-Math.abs(_wp.armDx)*.25);drawWithOrnateOutline(_gOc,-28,-28,56,56,1.1,()=>drawHeroGlove(_vg));ctx.restore()}GearPng.stack('glove',lg,T);
+  const _ho=GearPng.headOff(_vh),hdx=(maidOn?-0.7:0)+_ho[0],hdy=(maidOn?1:0)+_ho[1]+_wp.headDy;
   ctx.save();ctx.translate(hdx,hdy);
   // head
   if(GearPng.mode('helm',_vh,'head')==='orig'){ell(0,-11,10.5,9.5,'#ffe1c2');
   // hair
   ctx.beginPath();ctx.arc(0,-13,10.8,Math.PI*1.02,Math.PI*1.98);ctx.lineTo(8,-12);ctx.quadraticCurveTo(3,-16,-1,-11);ctx.quadraticCurveTo(-5,-15,-10,-12);ctx.closePath();ctx.fillStyle='#5a3a2a';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.stroke();}
-  GearPng.draw('helm',_vh,'head');
+  drawWithOrnateOutline(_hOc,-44,-46,88,92,1.1,()=>GearPng.draw('helm',_vh,'head'));
   ctx.restore();GearPng.stack('head',lg,T);
   ctx.save();if(_vh&&/女僕髮箍/.test(_vh.nm))ctx.translate(hdx+0.7,hdy-1);else ctx.translate(hdx,hdy);
-  if(_vh&&_vh.nm==='哥布林王的王冠'){ctx.beginPath();ctx.moveTo(-7,-19);ctx.lineTo(-8,-27);ctx.lineTo(-3,-23);ctx.lineTo(0,-29);ctx.lineTo(3,-23);ctx.lineTo(8,-27);ctx.lineTo(7,-19);ctx.closePath();ctx.fillStyle='#ffd45a';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=OUT;ctx.stroke();ell(0,-22,1.3,1.3,'#d9462f',false)}
-  else if(_vh&&_vh.nm){try{drawHeroHelm(_vh.nm)}catch(_){}}
+  drawWithOrnateOutline(_hOc,-44,-46,88,92,1.1,()=>{
+    if(_vh&&_vh.nm==='哥布林王的王冠'){ctx.beginPath();ctx.moveTo(-7,-19);ctx.lineTo(-8,-27);ctx.lineTo(-3,-23);ctx.lineTo(0,-29);ctx.lineTo(3,-23);ctx.lineTo(8,-27);ctx.lineTo(7,-19);ctx.closePath();ctx.fillStyle='#ffd45a';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=OUT;ctx.stroke();ell(0,-22,1.3,1.3,'#d9462f',false)}
+    else if(_vh&&_vh.nm){try{drawHeroHelm(_vh.nm)}catch(_){}}
+  });
   ctx.restore();GearPng.stack('helm',lg,T);
   ctx.save();ctx.translate(hdx,hdy);
   // eyes
@@ -3215,7 +3818,7 @@ function drawHero0(){
   ctx.fillStyle='#fff';ctx.fillRect(1.9,-11.3,.9,.9);ctx.fillRect(6.6,-11.3,.9,.9);
   ctx.fillStyle='rgba(255,120,110,.55)';ctx.beginPath();ctx.arc(-1,-7,1.8,0,TAU);ctx.fill();}
   ctx.restore();GearPng.stack('eyes',lg,T);
-  drawHeroNeck(_vn,maidOn);GearPng.stack('neck',lg,T);
+  drawWithOrnateOutline(_nOc,-36,-32,72,64,1.1,()=>drawHeroNeck(_vn,maidOn));GearPng.stack('neck',lg,T);
   if(_vh&&_vh.nm&&/面具/.test(_vh.nm)){ctx.save();ctx.translate(hdx,hdy);try{drawHeroMask(_vh.nm)}catch(_){}ctx.restore();}
   GearPng.stack('mask',lg,T);GearPng.stack('top',lg,T);GearPng.begin(null);
   ctx.restore();ctx.globalAlpha=1;
@@ -3228,17 +3831,19 @@ function drawHero0(){
   else if(hs_==='storefurnace'){ctx.rotate(Math.sin(swP*Math.PI)*.2);rr(-6,-6,12,11,2,'#9aa0a8','#3a3e46');rr(-3,-1,6,5,1,'#23252b',false)}
   else if(hs_==='storechest'||hs_==='storecart'){ctx.rotate(Math.sin(swP*Math.PI)*.2);rr(-6,-5,12,10,2,'#c8935a','#7a4a24');rr(-1.5,-2,3,4,1,'#ffd24a',false);if(hs_==='storecart'){ell(-4,6,2.6,2.6,'#6a4022');ell(4,6,2.6,2.6,'#6a4022')}}
   else if(hs_==='hp'||hs_==='mp'){ell(0,2,5,5.5,hs_==='hp'?'#e04a5a':'#4a8aff');rr(-2,-6,4,6,1,'#ddd')}
-  else if(hs_==='shovel'||TOOL_DEFS[hs_]||(hs_&&TOOL_DEFS[hs_.pot])){const _hk=(hs_&&hs_.pot)||hs_;ctx.rotate(a);if(Math.cos(a)<0)ctx.scale(1,-1);ctx.rotate(-.38+Math.sin(swP*Math.PI)*1.15);ctx.translate(12,0);ctx.rotate(Math.PI*.75);drawItemArt(_hk,-16,-16,32)}
+  else if(hs_==='shovel'||hs_==='hoe'||TOOL_DEFS[hs_]||(hs_&&TOOL_DEFS[hs_.pot])){const _hk=(hs_&&hs_.pot)||hs_;ctx.rotate(a);if(Math.cos(a)<0)ctx.scale(1,-1);ctx.rotate(-.38+Math.sin(swP*Math.PI)*1.15);ctx.translate(12,0);ctx.rotate(Math.PI*.75);drawItemArt(_hk,-16,-16,32)}
   else if(hs_==='sapling'){ctx.rotate(Math.sin(swP*Math.PI)*.3*P.face);drawItemArt('sapling',-10,-11,20)}
   else if(typeof hs_==='string'&&ITEM_ART.has(hs_)){ctx.rotate(Math.sin(swP*Math.PI)*.2*P.face);drawItemArt(hs_,-9,-9,18)}
   else if(isW(hs_)){const _gs=bowGiantScale(hs_);ctx.scale(_gs,_gs);
     const L_=bowLook(hs_),pullAmt=clamp(P.bow/.18,0,1),relAmt=L_.xbow&&P.xbowReload>0?clamp(P.xbowReload/(P.xbowReloadMax||.7),0,1):0;
     ctx.rotate(a+(L_.xbow?(relAmt*.55-pullAmt*.28):pullAmt*.12));
     const _pl=L_.xbow?relAmt:pullAmt,_vb_=P.bowVib||0;
-    if(!GearPng.bow(hs_,L_,_pl,_vb_,T))drawBow(L_,_pl,false,_vb_);
-    {const _vgBow=visSlotItem('glove'),handCol=_vgBow?heroArmorStyle(_vgBow.nm,_vgBow.q).main:'#ffe1c2',hx=L_.xbow?-1.5:8.2,hy=L_.xbow?3.2:0;
-     if(!GearPng.hand('hold',hs_,_vgBow,L_,_pl,_vb_,T))ell(hx,hy,2.9,2.9,handCol);
-     GearPng.hand('draw',hs_,_vgBow,L_,_pl,_vb_,T);}
+    {const _wOc=ornateOutlineColor(hs_,T);drawWithOrnateOutline(_wOc,-36,-42,72,84,1.0,()=>{if(!GearPng.bow(hs_,L_,_pl,_vb_,T))drawBow(L_,_pl,false,_vb_)});}
+    {const _vgBow=visSlotItem('glove'),_gOcBow=ornateOutlineColor(_vgBow,T),handCol=_vgBow?heroArmorStyle(_vgBow.nm,_vgBow.q).main:'#ffe1c2',hx=L_.xbow?-1.5:8.2,hy=L_.xbow?3.2:0;
+     drawWithOrnateOutline(_gOcBow,-24,-24,48,48,1.0,()=>{
+       if(!GearPng.hand('hold',hs_,_vgBow,L_,_pl,_vb_,T))ell(hx,hy,2.9,2.9,handCol);
+       GearPng.hand('draw',hs_,_vgBow,L_,_pl,_vb_,T);
+     });}
     if(L_.xbow&&P.xbowReload>0){ctx.rotate(-a-relAmt*.55);ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(-10,-16,20,3.5);ctx.fillStyle='#ffe066';ctx.fillRect(-9.5,-15.5,19*(1-relAmt),2.5)}
   }
   ctx.restore();
@@ -3273,7 +3878,33 @@ function drawEnemy0(e,visualScale=1){
   const hf=e.flash>0?clamp(e.flash/.1,0,1):0,hsx=visualScale*(1+hf*.12),hsy=visualScale*(1-hf*.1);
   ctx.save();ctx.translate(e.x,e.y+bob);ctx.scale(hsx,hsy);ctx.translate(-e.x,-(e.y+bob));
   ctx.save();ctx.translate(e.x,e.y+bob);ctx.scale(e.face,1);
-  if(typeof ENX!=='undefined'&&ENX[e.type])ENX[e.type](e);
+  const _canSpr=!_wf&&(e.type==='gob'||e.type==='goblin'||e.type==='snowwolf'||e.type==='imp'||e.type==='magma');
+  let _sprHit=false;
+  if(_canSpr){
+    if(!drawEnemy0._spr)drawEnemy0._spr=new Map();
+    const _ph=e.mv?(Math.floor((((e.anim*12)%TAU+TAU)%TAU)/TAU*8)&7):0;
+    const _sk=e.type+':'+_ph;
+    let _sp=drawEnemy0._spr.get(_sk);
+    if(_sp){ctx.drawImage(_sp,-28,-28,56,56);_sprHit=true}
+    else{
+      _sp=document.createElement('canvas');_sp.width=112;_sp.height=112;
+      const _prevCtx=ctx,_sg=_sp.getContext('2d');
+      _sg.setTransform(2,0,0,2,56,56);
+      ctx=_sg;_AM.setCtx(ctx);
+      try{
+        const _origAnim=e.anim;e.anim=_ph*TAU/(8*12);
+        if(e.type==='gob'){const sq=Math.abs(Math.sin(e.anim*12))*1.2;ell(0,4,7,6.5,'#e6f1f9');ell(0,-6-sq*.3,5.6,5.3,'#f6fbff');ctx.strokeStyle='#5a3a22';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-6,2);ctx.lineTo(-11,-2);ctx.moveTo(6,2);ctx.lineTo(11,-1);ctx.stroke();ctx.fillStyle='#d9462f';ctx.beginPath();ctx.moveTo(1,-6-sq*.3);ctx.lineTo(9,-4.5-sq*.3);ctx.lineTo(1,-3.5-sq*.3);ctx.fill();ctx.fillStyle='#1a2230';ctx.fillRect(-3,-8-sq*.3,1.7,1.7);ctx.fillRect(1.2,-8-sq*.3,1.7,1.7);ctx.fillRect(-.5,3,1.6,1.6);ctx.fillRect(-.5,6.5,1.6,1.6)}
+        else if(e.type==='goblin'){const lg=Math.sin(e.anim*12)*2;rr(-5,6,4,5+lg*.3,1.5,'#4d3220');rr(1,6,4,5-lg*.3,1.5,'#4d3220');rr(-6,-3,12,11,3,'#8a5a32');rr(6,-8,3,16,1.5,'#6a4528');ell(8,-10,4.5,5,'#7a5430');ell(0,-9,8,7.5,'#7cc24a');ctx.beginPath();ctx.moveTo(-7,-10);ctx.lineTo(-14,-14);ctx.lineTo(-6,-6);ctx.fillStyle='#7cc24a';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=OUT;ctx.stroke();ctx.beginPath();ctx.moveTo(7,-10);ctx.lineTo(14,-14);ctx.lineTo(6,-6);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-12,8.2,Math.PI,TAU);ctx.closePath();ctx.fillStyle='#8b94a0';ctx.fill();ctx.stroke();rr(-9,-13,18,3,1.5,'#5e6670');ctx.fillStyle='#c9ced6';ctx.fillRect(-.8,-21,1.8,4);ell(-2.5,-8,1.5,2,'#ffe03a',false);ell(3.5,-8,1.5,2,'#ffe03a',false);ctx.fillStyle='#fff';ctx.fillRect(-1,-5,1.3,1.8);ctx.fillRect(2,-5,1.3,1.8)}
+        else if(e.type==='snowwolf'){ctx.fillStyle='#b9e8f5';ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,1,13,8,0,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(8,-7,7,0,TAU);ctx.fillStyle='#e8f8ff';ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(4,-12);ctx.lineTo(2,-21);ctx.lineTo(10,-14);ctx.moveTo(11,-12);ctx.lineTo(17,-19);ctx.lineTo(16,-9);ctx.stroke();ell(10,-8,1.5,2,'#43cfff',false);ctx.strokeStyle='#d9f7ff';ctx.beginPath();ctx.moveTo(-10,2);ctx.lineTo(-16,9);ctx.moveTo(7,5);ctx.lineTo(12,10);ctx.stroke()}
+        else if(e.type==='imp'){ell(0,1,9,12,'#a83b25');ell(0,-11,8,7,'#e05b31');ctx.strokeStyle='#492016';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,-15);ctx.lineTo(-12,-23);ctx.lineTo(-10,-12);ctx.moveTo(5,-15);ctx.lineTo(12,-23);ctx.lineTo(10,-12);ctx.stroke();ell(-3,-11,1.6,2,'#ffe36b',false);ell(3,-11,1.6,2,'#ffe36b',false);glow('orange',0,4,14,.35)}
+        else if(e.type==='magma'){ell(0,0,17,18,'#6f3024');ell(0,-9,12,10,'#9b4a2b');ctx.strokeStyle='#ffb34d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-10,-4);ctx.lineTo(-4,3);ctx.lineTo(2,-5);ctx.lineTo(9,4);ctx.stroke();ell(-4,-10,2,2,'#ffe46c',false);ell(5,-10,2,2,'#ffe46c',false);glow('orange',0,2,24,.35)}
+        e.anim=_origAnim;
+        drawEnemy0._spr.set(_sk,_sp);
+      }finally{ctx=_prevCtx;_AM.setCtx(ctx)}
+      ctx.drawImage(_sp,-28,-28,56,56);_sprHit=true;
+    }
+  }
+  if(_sprHit){}else if(typeof ENX!=='undefined'&&ENX[e.type])ENX[e.type](e);
   else if(e.type==='gob'){
     const sq=Math.abs(Math.sin(e.anim*12))*1.2;
     ell(0,4,7,6.5,'#e6f1f9');ell(0,-6-sq*.3,5.6,5.3,'#f6fbff');
@@ -3444,14 +4075,31 @@ function drawEnemy0(e,visualScale=1){
   if(!e.testDummy){
     const headY=e.y-e.r-12,hasTr=e.traits&&e.traits.length;
     if(hasTr){
-      txt('Lv.'+(e.lv||1),e.x,headY-12,10,'#e8e2f8','center','#000',3);
       ctx.font=`700 10px ${FONT}`;ctx.textAlign='left';ctx.textBaseline='middle';
       let tl=e._trLayout;
-      if(!tl||tl.n!==e.traits.length){const sep=' / ',sepW=ctx.measureText(sep).width,segs=e.traits.map(tr=>{const d=MONSTER_TRAITS[tr.id],tx=(d?d.name:tr.id)+(ROM[tr.lv]||tr.lv);return{txt:tx,col:d?d.col:'#ffd45a',w:ctx.measureText(tx).width}});tl={n:e.traits.length,sep,sepW,segs,totW:segs.reduce((a,s,i)=>a+s.w+(i?sepW:0),0)};e._trLayout=tl}
-      let cx=e.x-tl.totW/2;ctx.lineWidth=3;ctx.strokeStyle='#000';
-      for(let i=0;i<tl.segs.length;i++){
-        if(i>0){ctx.strokeText(tl.sep,cx,headY);ctx.fillStyle='#cfc8e0';ctx.fillText(tl.sep,cx,headY);cx+=tl.sepW}
-        const sg=tl.segs[i];ctx.strokeText(sg.txt,cx,headY);ctx.fillStyle=sg.col;ctx.fillText(sg.txt,cx,headY);cx+=sg.w;
+      if(!tl||tl.n!==e.traits.length){
+        const sep=' / ',sepW=ctx.measureText(sep).width,maxW=175;
+        const segs=e.traits.map(tr=>{const d=MONSTER_TRAITS[tr.id],tx=(d?d.name:tr.id)+(ROM[tr.lv]||tr.lv);return{txt:tx,col:d?d.col:'#ffd45a',w:ctx.measureText(tx).width}});
+        const lines=[];let cur={segs:[],w:0};
+        for(const sg of segs){
+          const addW=cur.segs.length?sepW+sg.w:sg.w;
+          if(cur.segs.length&&(cur.w+addW>maxW||cur.segs.length>=3)){lines.push(cur);cur={segs:[sg],w:sg.w}}
+          else{cur.segs.push(sg);cur.w+=addW}
+        }
+        if(cur.segs.length)lines.push(cur);
+        tl={n:e.traits.length,sep,sepW,lines};e._trLayout=tl;
+      }
+      const lh=12;
+      txt('Lv.'+(e.lv||1),e.x,headY-tl.lines.length*lh,10,'#e8e2f8','center','#000',3);
+      ctx.font=`700 10px ${FONT}`;ctx.textAlign='left';ctx.textBaseline='middle';
+      ctx.lineWidth=3;ctx.strokeStyle='#000';
+      for(let li=0;li<tl.lines.length;li++){
+        const ln=tl.lines[li],ly=headY-(tl.lines.length-1-li)*lh;
+        let cx=e.x-ln.w/2;
+        for(let i=0;i<ln.segs.length;i++){
+          if(i>0){ctx.strokeText(tl.sep,cx,ly);ctx.fillStyle='#cfc8e0';ctx.fillText(tl.sep,cx,ly);cx+=tl.sepW}
+          const sg=ln.segs[i];ctx.strokeText(sg.txt,cx,ly);ctx.fillStyle=sg.col;ctx.fillText(sg.txt,cx,ly);cx+=sg.w;
+        }
       }
     }else{
       txt('Lv.'+(e.lv||1),e.x,headY,10,'#d4cde8','center','#000',3);
@@ -3470,9 +4118,10 @@ const NPCS=[['村長 艾爾德','#7a5a9a','#d8d8d8',['歡迎來到起點村。',
  ['討伐者 洛克','#7a2a2e','#2a2a2a',['想變強嗎？接下討伐任務吧。','殺夠哥布林，哥布林王就會現身。','殺夠騎士，聖騎士就會現身。','討伐等級越高，對該系怪物傷害越高。']],
  ['附魔師 米拉','#315c9a','#17294a',['將寶石交給我，為弓箭附上強大的魔法。','附魔等級越高，消耗的寶石越多。']],
  ['匠人 巴頓','#9a6a3a','#4a3a2a',[]],
- ['銀行老闆 奧利佛','#c99a3b','#3a2a1e',['需要存錢或租用個人保險箱嗎？','銀行存款在死亡時不會遺失。','個人保險箱日租 100 金幣，共有 48 格。']]]
+ ['銀行老闆 奧利佛','#c99a3b','#3a2a1e',['需要存錢或租用個人保險箱嗎？','銀行存款在死亡時不會遺失。','個人保險箱日租 100 金幣，共有 48 格。']],
+ ['寶石匠 阿梅','#7c3ea0','#2a1a14',['想整理手上的鑲嵌寶石嗎？','花 500 金幣即可租用一日「神化寶石收藏櫃」，共 96 格專屬空間。','收藏櫃會依純度自動分類，跨日未續租時寶石仍會安全保留。']]]
 .map((a,i)=>({n:a[0],rc:a[1],hc:a[2],l:a[3],x:VLG.npc[i].x,y:VLG.npc[i].y}));
-NPCS[1].kind='smith';NPCS[2].kind='shop';NPCS[3].kind='slayer';NPCS[4].kind='enchant';NPCS[5].kind='craft';NPCS[6].kind='bank';
+NPCS[1].kind='smith';NPCS[2].kind='shop';NPCS[3].kind='slayer';NPCS[4].kind='enchant';NPCS[5].kind='craft';NPCS[6].kind='bank';NPCS[7].kind='jeweler';NPCS[7].hair='long';NPCS[7].skin='#f4cfa8';
 // 尚未取得正式職業的村民：在家附近四處走動，靠近時會停下，點擊可對話
 const VIL_DEFS=[
  {n:'阿福',x:-262,y:318,r:70,rc:'#6a8a4a',hc:'#5a3a22',hat:'straw',l:['我還沒決定要當什麼職業。','田裡的活我也會，就是沒人雇我。','也許該去跟鐵匠格倫學點手藝？']},
@@ -3480,7 +4129,6 @@ const VIL_DEFS=[
  {n:'老陶',x:-70,y:140,r:36,sc:1.4,spd:14,old:1,rc:'#7a6a58',hc:'#d8d8d8',skin:'#f0c8a0',l:['年輕時我也想過當鐵匠…','現在只想曬曬太陽，看你們忙來忙去。']},
  {n:'蘇菲',x:250,y:50,r:90,rc:'#c0643a',hc:'#e0b050',hair:'long',apron:1,l:['商人莉娜說缺店員，我還在考慮。','你有看到我的籃子嗎？']},
  {n:'小石',x:110,y:-40,r:130,sc:1.15,rc:'#4a7ac0',hc:'#2a1a14',l:['我在練習射箭！','大人說起點附近不會有怪物。']},
- {n:'阿梅',x:-500,y:-170,r:90,rc:'#9a5ac0',hc:'#2a1a14',hair:'long',skin:'#f4cfa8',l:['我想學附魔，可是寶石好貴。','米拉小姐說我還差一點天分。']},
  {n:'阿凱',x:400,y:262,r:90,rc:'#a05a3a',hc:'#3a2a22',skin:'#d9a67a',l:['討伐者洛克說我不夠強壯。','我還在找適合自己的工作。']},
  {n:'老貝',x:-520,y:300,r:50,sc:1.4,spd:14,old:1,rc:'#8a5a7a',hc:'#e4e4e4',hair:'long',skin:'#f0c8a0',l:['年輕人總是急著找工作。','慢慢來，村子總有你的位置。']},
  {n:'米洛',x:-600,y:430,r:90,rc:'#3a8a8a',hc:'#7a4a22',hat:'scarf',l:['我在等一個機會。','匠人巴頓好像常常缺人手。']},
@@ -3507,6 +4155,7 @@ const INTERACTABLES=[
   {kind:'enchant',name:'附魔師米拉',tip:'附魔弓箭',action:'進入附魔介面',btn:['#477dc4','#152f5b','enchant','附魔'],nearRange:90,clickRange:90,hitRadius:34,hitOffsetY:-8,nearEntities:()=>[ENCH_BENCH,...ETABLES],clickEntities:()=>[NPCS[4],ENCH_BENCH,...ETABLES],setNear:ent=>{if(ent!==NPCS[4])P.nen=ent},open:(ent,force)=>{if(ent&&ent!==NPCS[4])P.nen=ent;openEnchant(force,ent&&ent!==NPCS[4]?ent:null)}},
   {kind:'craft',name:'匠人巴頓',tip:'使用工作臺',action:'使用工作臺',btn:['#8a6a3a','#33230f','craft','工作臺'],nearRange:90,clickRange:90,hitRadius:34,hitOffsetY:-8,entities:()=>[NPCS[5],BENCH],open:(_ent,force)=>openCraft(force)},
   {kind:'bank',name:'銀行老闆 奧利佛',tip:'進入銀行',action:'進入銀行',btn:['#d4a438','#4a3208','shop','銀行'],nearRange:90,clickRange:90,hitRadius:34,hitOffsetY:-12,entities:()=>[NPCS[6]],open:(_ent,force)=>openBank(force)},
+  {kind:'jeweler',name:'寶石匠 阿梅',tip:'開啟寶石收藏櫃',action:'開啟寶石收藏櫃',btn:['#9a4fd4','#2c124a','jeweler','寶石櫃'],nearRange:90,clickRange:90,hitRadius:34,hitOffsetY:-12,entities:()=>[NPCS[7]],open:(_ent,force)=>openJeweler(force)},
   {kind:'stele',name:'傳送石碑',tip:'使用傳送石碑',action:'使用傳送石碑',btn:['#2f8aa8','#0c2a38','stele','石碑'],nearRange:75,clickRange:75,hitRadius:27,hitOffsetY:-16,entities:()=>[HOME_STELE,...ST],setNear:ent=>{P.nst=ent},open:ent=>openStele(ent||P.nst)},
   {kind:'chest',name:'箱子',tip:'開啟箱子',action:'開啟箱子',btn:['#a8783a','#2a1808','craft','箱子'],nearRange:75,clickRange:80,hitRadius:26,hitOffsetY:-8,entities:()=>CHESTS,setNear:ent=>{P.nch=ent},open:ent=>openChest(ent||P.nch)},
   {kind:'cart',name:'箱子小車',tip:'開啟箱子小車',action:'開啟小車',btn:['#a8783a','#2a1808','craft','小車'],nearRange:90,clickRange:130,hitRadius:23,hitOffsetY:-6,entities:()=>CARTR,setNear:ent=>{P.nch=ent},open:ent=>openCart(ent||P.nch)},
@@ -3514,6 +4163,7 @@ const INTERACTABLES=[
   {kind:'chop_crystal',name:'採集水晶',tip:'設定工具',action:'設定工具',btn:['#d98a2b','#3a2008','craft','採集'],nearRange:75,clickRange:90,hitRadius:26,hitOffsetY:-10,entities:()=>CHOP_CRYSTALS,setNear:ent=>{P.ncc=ent},open:ent=>openChopCrystal(ent||P.ncc)},
   {kind:'attack_crystal',name:'攻擊水晶',tip:'設定弓箭',action:'設定弓箭',btn:['#d44052','#3a0e16','atk','攻擊'],nearRange:75,clickRange:90,hitRadius:26,hitOffsetY:-10,entities:()=>ATTACK_CRYSTALS,setNear:ent=>{P.nac=ent},open:ent=>openAttackCrystal(ent||P.nac)},
   {kind:'transfer_crystal',name:'傳遞水晶',tip:'設定清單',action:'設定清單',btn:['#9a5ad4','#2b1240','craft','傳遞'],nearRange:75,clickRange:90,hitRadius:26,hitOffsetY:-10,entities:()=>TRANSFER_CRYSTALS,setNear:ent=>{P.ntc=ent},open:ent=>openTransferCrystal(ent||P.ntc)},
+  {kind:'crop',name:'成熟農作物',tip:'收穫農作物',action:'收穫農作物',btn:['#58c964','#18381d','craft','收穫'],nearRange:64,clickRange:85,hitRadius:20,hitOffsetY:-10,entities:()=>CROPS.filter(c=>c.t>=c.max),open:ent=>{if(ent)harvestCrop(ent,MPon?mpId:'local',false)}},
   {kind:'library',name:'希羅多德圖書館',tip:'管理附魔書',action:'開啟圖書館',btn:['#2f68a8','#0e2242','library','圖書館'],nearRange:96,clickRange:100,hitRadius:40,hitOffsetY:-8,pos:lb=>({x:lb.x+TS/2,y:lb.y}),entities:()=>LIBRARIES,setNear:ent=>{P.nlb=ent},open:ent=>openLibrary(ent||P.nlb)},
   {kind:'village',clickOnly:true,clickRange:90,hitRadius:34,hitOffsetY:-12,entities:()=>NPCS.filter(n=>!n.kind),clickName:n=>n.n,open:n=>{const lines=n.l||[];if(n.vil&&lines.length){n.w=Math.max(n.w||0,3.5);n.mv=false;n.li=((n.li|0)+1)%lines.length;toast(n.n.replace('村民 ','')+'：'+lines[n.li])}else toast(lines.join('　'))}}
 ];
@@ -3553,6 +4203,7 @@ function drawNPC(n){
   if(n.hat==='scarf')rr(x-10.5,y-15+bob,21,3,1,n.rc);
   if(n.kind==='slayer'){rr(x-10.5,y-15+bob,21,3,1,'#c8323a');ell(x+8,y+7+bob,3.6,3.2,'#7cc24a');ell(x+8,y+6+bob,.8,.9,'#ffe03a',false)}
   if(n.kind==='craft'){rr(x-5,y+1+bob,10,10,2,'#c99a62');rr(x-5,y-1+bob,2,4,1,'#6a4a28');rr(x+3,y-1+bob,2,4,1,'#6a4a28');ell(x-4,y-14+bob,3.2,2.8,'#8fd0e8');ell(x+4,y-14+bob,3.2,2.8,'#8fd0e8');rr(x+8,y+3+bob,2.4,10,1,'#6a4a28');rr(x+6,y+1+bob,7,4,1,'#9aa4b0')}
+  if(n.kind==='jeweler'){rr(x-5,y+1+bob,10,10,2,'#4f2870');rr(x-5,y+1+bob,10,2,1,'#ffd24a');ell(x,y+5+bob,2,2,'#e08aff');rr(x-10.5,y-15+bob,21,2.6,1,'#c87aff');ell(x,y-15+bob,2.3,2.3,'#ffe27a');ctx.strokeStyle='#ffd24a';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x+3.5,y-9+bob,3.2,0,TAU);ctx.stroke();ell(x+3.5,y-9+bob,2.3,2.3,'rgba(140,235,255,.35)',false);ctx.fillStyle='#c87aff';ctx.beginPath();ctx.moveTo(x+9,y+1+bob);ctx.lineTo(x+12.5,y+5+bob);ctx.lineTo(x+9,y+9+bob);ctx.lineTo(x+5.5,y+5+bob);ctx.closePath();ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.stroke()}
   ctx.restore();
   const hy=28*sc;
   txt(n.n,x,y-hy+bob*sc,10,n.vil?'#d6ecff':'#ffe27a','center','#000',3);
@@ -3644,7 +4295,9 @@ function drawNums(){
   ctx.globalAlpha=1}
 
 function drawCircle(){
-  const{x,y}=CIRC,r=150,pulse=.82+.18*Math.sin(T*2.4),nb=1+(typeof ENV!=='undefined'?ENV.darkness:0)*1.15;
+  const{x,y}=CIRC,r=150;
+  if(x+r*2.2<cam.x||x-r*2.2>cam.x+WV||y+r*2.2<cam.y||y-r*2.2>cam.y+WH)return;
+  const pulse=.82+.18*Math.sin(T*2.4),nb=1+(typeof ENV!=='undefined'?ENV.darkness:0)*1.15;
   ctx.globalCompositeOperation='lighter';
   glow('green',x,y,r*2.2,Math.min(.75,.36*pulse*nb));
   glow('cyan',x,y,r*1.5,Math.min(.55,.20*pulse*nb));
@@ -3653,8 +4306,8 @@ function drawCircle(){
   ctx.strokeStyle='rgba(255,255,190,.98)';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();
   ctx.strokeStyle=`rgba(140,255,175,${Math.min(1,.82*nb)})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,r*.55,0,TAU);ctx.stroke();
   ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r*.8,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.9,0,TAU);ctx.stroke();
-  ctx.lineWidth=3;for(let i=0;i<28;i++){const a=T*.25+i*TAU/28;ctx.beginPath();ctx.arc(x,y,r*.85,a,a+.07+(i%3)*.03);ctx.stroke()}
-  ctx.lineWidth=2;for(let i=0;i<14;i++){const a=-T*.35+i*TAU/14;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58);ctx.lineTo(x+Math.cos(a+.1)*r*.72,y+Math.sin(a+.1)*r*.72);ctx.stroke()}
+  ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<28;i++){const a=T*.25+i*TAU/28;ctx.moveTo(x+Math.cos(a)*r*.85,y+Math.sin(a)*r*.85);ctx.arc(x,y,r*.85,a,a+.07+(i%3)*.03)}ctx.stroke();
+  ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<14;i++){const a=-T*.35+i*TAU/14;ctx.moveTo(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58);ctx.lineTo(x+Math.cos(a+.1)*r*.72,y+Math.sin(a+.1)*r*.72)}ctx.stroke();
   for(let i=0;i<6;i++){const a=T*.55+i*TAU/6,mx=x+Math.cos(a)*r*.96,my=y+Math.sin(a)*r*.96;glow('green',mx,my,20*pulse,.45*nb)}
   const ward=150+8*Math.sin(T*2.2);ctx.strokeStyle=`rgba(130,255,170,${Math.min(.6,.28*nb)})`;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,y,ward,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over'}
 
@@ -3791,9 +4444,10 @@ function envSyncMetrics(){
     }
     if(!nearT&&typeof LAMPS!=='undefined'){
       for(let i=0;i<LAMPS.length;i++){
-        if(Math.hypot(P.x-LAMPS[i].x,P.y-LAMPS[i].y)<175){nearT=true;break}
+        if(Math.hypot(P.x-LAMPS[i].x,P.y-LAMPS[i].y)<220){nearT=true;break}
       }
     }
+    if(!nearT&&typeof hasActiveLightPet==='function'&&hasActiveLightPet())nearT=true;
     ENV.nearTorch=nearT;
     ENV.sheltered=nearT||(typeof TESTROOM!=='undefined'&&TESTROOM.on);
   }
@@ -3930,42 +4584,83 @@ function envUpdate(dt){
     if(ENV.splashes[i].t>=ENV.splashes[i].max)ENV.splashes.splice(i,1);
   }
 }
-let _lightCv=null,_lightCtx=null;
+let _lightCv=null,_lightCtx=null,_bloomCv=null,_bloomCtx=null;
 function drawDayNightLighting(){
-  const dk=ENV.darkness*(typeof TESTROOM!=='undefined'&&TESTROOM.on?.25:1);
+  const trOn=typeof TESTROOM!=='undefined'&&TESTROOM.on;
+  const dk=ENV.darkness*(trOn?.25:1);
   const ta=ENV.sky[3];
-  if(dk<=.01&&ta<=.01)return;
-  if(ta>.01){
-    ctx.fillStyle=`rgba(${ENV.sky[0]|0},${ENV.sky[1]|0},${ENV.sky[2]|0},${ta.toFixed(3)})`;
+  const wid=trOn?'clear':ENV.weatherId;
+  const wDark=wid==='rain'?[26,52,96,.10]:wid==='thunderstorm'?[14,22,52,.22]:wid==='ash_storm'?[90,28,12,.14]:wid==='soul_mist'?[28,86,82,.11]:wid==='blood_wind'?[98,14,42,.16]:null;
+  if(ta>.01&&dk<=.08){
+    ctx.fillStyle=`rgba(${ENV.sky[0]|0},${ENV.sky[1]|0},${ENV.sky[2]|0},${(ta*.75).toFixed(3)})`;
     ctx.fillRect(0,0,VW,VH);
   }
-  if(dk<=.02)return;
-  const sc=.5,lw=Math.max(1,Math.ceil(VW*sc)),lh=Math.max(1,Math.ceil(VH*sc));
+  if(dk<=.02&&!wDark)return;
+  const sc=(PERF&&(!PERF.glow||PERF.pt<=.2))?.25:.5,lw=Math.max(1,Math.ceil(VW*sc)),lh=Math.max(1,Math.ceil(VH*sc));
   if(!_lightCv){_lightCv=document.createElement('canvas');_lightCtx=_lightCv.getContext('2d')}
   if(_lightCv.width!==lw||_lightCv.height!==lh){_lightCv.width=lw;_lightCv.height=lh}
-  const lc=_lightCtx;
-  lc.globalCompositeOperation='source-over';
+  if(!window._punchCv){const pc=document.createElement('canvas');pc.width=pc.height=128;const pg=pc.getContext('2d'),gr=pg.createRadialGradient(64,64,5,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.42,'rgba(0,0,0,.92)');gr.addColorStop(.74,'rgba(0,0,0,.52)');gr.addColorStop(1,'rgba(0,0,0,0)');pg.fillStyle=gr;pg.fillRect(0,0,128,128);window._punchCv=pc}
+  const lc=_lightCtx,pCv=window._punchCv;
+  lc.globalCompositeOperation='source-over';lc.globalAlpha=1;
   lc.clearRect(0,0,lw,lh);
-  lc.fillStyle=`rgba(6,8,24,${dk.toFixed(3)})`;
-  lc.fillRect(0,0,lw,lh);
+  if(dk>.02){
+    lc.fillStyle=`rgba(6,8,24,${dk.toFixed(3)})`;
+    lc.fillRect(0,0,lw,lh);
+    if(ta>.01){
+      lc.fillStyle=`rgba(${ENV.sky[0]|0},${ENV.sky[1]|0},${ENV.sky[2]|0},${(ta*.55).toFixed(3)})`;
+      lc.fillRect(0,0,lw,lh);
+    }
+  }
+  if(wDark){
+    lc.fillStyle=`rgba(${wDark[0]},${wDark[1]},${wDark[2]},${wDark[3]})`;
+    lc.fillRect(0,0,lw,lh);
+  }
   lc.globalCompositeOperation='destination-out';
   const punch=(wx,wy,rad,str=1)=>{
     const sx=(wx-cam.x)*Z*sc,sy=(wy-cam.y)*Z*sc,sr=rad*Z*sc;
     if(sx+sr<0||sx-sr>lw||sy+sr<0||sy-sr>lh||sr<=1)return;
-    const g=lc.createRadialGradient(sx,sy,sr*.12,sx,sy,sr);
-    g.addColorStop(0,`rgba(0,0,0,${str})`);
-    g.addColorStop(.55,`rgba(0,0,0,${(str*.55).toFixed(2)})`);
-    g.addColorStop(1,'rgba(0,0,0,0)');
-    lc.fillStyle=g;lc.beginPath();lc.arc(sx,sy,sr,0,TAU);lc.fill();
+    lc.globalAlpha=str;lc.drawImage(pCv,sx-sr,sy-sr,sr*2,sr*2);
   };
-  if(P)punch(P.x,P.y-6,ENV.inSafe?210:155,.92);
-  punch(CIRC.x,CIRC.y,290,1);
-  if(typeof TORCH!=='undefined')for(let i=0;i<TORCH.length;i++)punch(TORCH[i][0],TORCH[i][1],155,.95);
-  if(typeof LAMPS!=='undefined')for(let i=0;i<LAMPS.length;i++)punch(LAMPS[i].x,LAMPS[i].y-22*(LAMPS[i].s||.85),175,.95);
-  for(const s of [HOME_STELE,ENCH_BENCH,...ST,...ABUND_STELES,...LUANSHAN_STELES,...BERSERK_STELES,...MANA_STELES,...ENERGY_STELES,...FURN,...ATTACK_CRYSTALS])punch(s.x,s.y,110,.82);
-  for(const a of A)if(a.burn>0||a.kind==='f'||a.kind==='i'||a.kind==='x')punch(a.x,a.y,55,.65);
-  for(const f of FX)if(f.k==='flare'||f.k==='ring')punch(f.x,f.y,(f.r||40)*1.3,.75);
+  if(P)punch(P.x,P.y-6,ENV.inSafe?230:175,.95);
+  punch(CIRC.x,CIRC.y,340,1);
+  if(typeof TORCH!=='undefined')for(let i=0;i<TORCH.length;i++)punch(TORCH[i][0],TORCH[i][1],210,1);
+  if(typeof LAMPS!=='undefined')for(let i=0;i<LAMPS.length;i++)punch(LAMPS[i].x,LAMPS[i].y-22*(LAMPS[i].s||.85),290,1);
+  for(const pt of PETR){
+    const d=PET_DEFS[pt.id];
+    if(d&&d.lightRadius>0)punch(pt.x,pt.y-8,d.lightRadius*1.15,1);
+    if(pt.id==='golem_bearer'&&pt.auraActive&&Array.isArray(pt.steles)&&pt.steles.some(s=>s&&AURA_STELE_POTS.has(s.pot)))punch(pt.x,pt.y,ABUND_R*.95,.96);
+  }
+  for(const s of [...ABUND_STELES,...LUANSHAN_STELES,...BERSERK_STELES])punch(s.x,s.y,ABUND_R*1.45,1);
+  for(const s of [HOME_STELE,ENCH_BENCH,...ST,...MANA_STELES,...ENERGY_STELES,...FURN,...ATTACK_CRYSTALS])punch(s.x,s.y,165,.96);
+  for(const a of A)if(a.burn>0||a.kind==='f'||a.kind==='i'||a.kind==='x')punch(a.x,a.y,65,.7);
+  for(const f of FX)if(f.k==='flare'||f.k==='ring')punch(f.x,f.y,(f.r||40)*1.4,.8);
   ctx.drawImage(_lightCv,0,0,VW,VH);
+  if(dk>.05&&(!PERF||PERF.glow)){
+    const MAX_BLOOM_ALPHA=0.28;
+    if(!_bloomCv){_bloomCv=document.createElement('canvas');_bloomCtx=_bloomCv.getContext('2d')}
+    if(_bloomCv.width!==lw||_bloomCv.height!==lh){_bloomCv.width=lw;_bloomCv.height=lh}
+    const bc=_bloomCtx;
+    bc.globalCompositeOperation='source-over';bc.globalAlpha=1;bc.clearRect(0,0,lw,lh);
+    bc.globalCompositeOperation='screen';
+    const bloom=(wx,wy,rad,k,al)=>{
+      const sx=(wx-cam.x)*Z*sc,sy=(wy-cam.y)*Z*sc,sr=rad*Z*sc;
+      if(sx+sr<0||sx-sr>lw||sy+sr<0||sy-sr>lh||sr<=1.5)return;
+      const sp=GL[k]||GL.white;if(!sp)return;
+      bc.globalAlpha=clamp(al,0,1);bc.drawImage(sp,sx-sr,sy-sr,sr*2,sr*2);
+    };
+    const nf=clamp(dk/.6,0,1);
+    if(typeof LAMPS!=='undefined')for(let i=0;i<LAMPS.length;i++)bloom(LAMPS[i].x,LAMPS[i].y-16*(LAMPS[i].s||.85),165,'yellow',.78);
+    if(typeof TORCH!=='undefined')for(let i=0;i<TORCH.length;i++)bloom(TORCH[i][0],TORCH[i][1],115,'orange',.62);
+    for(const st of ABUND_STELES)bloom(st.x,st.y,ABUND_R*.8,'green',.48);
+    for(const st of LUANSHAN_STELES)bloom(st.x,st.y,ABUND_R*.8,'cyan',.48);
+    for(const st of BERSERK_STELES)bloom(st.x,st.y,ABUND_R*.8,'red',.48);
+    bc.globalAlpha=1;
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=MAX_BLOOM_ALPHA*nf;
+    ctx.drawImage(_bloomCv,0,0,VW,VH);
+    ctx.restore();
+  }
 }
 function drawWorldWeatherParticles(){
   if(!P||(typeof TESTROOM!=='undefined'&&TESTROOM.on))return;
@@ -4021,16 +4716,11 @@ function drawWorldWeatherParticles(){
 function drawWeatherOverlay(){
   if(!P||(typeof TESTROOM!=='undefined'&&TESTROOM.on))return;
   const wid=ENV.weatherId;
-  if(wid==='rain')ctx.fillStyle='rgba(30,60,105,.09)';
-  else if(wid==='thunderstorm')ctx.fillStyle='rgba(18,28,58,.20)';
-  else if(wid==='blizzard')ctx.fillStyle='rgba(175,225,255,.13)';
-  else if(wid==='heat')ctx.fillStyle='rgba(255,110,30,.06)';
-  else if(wid==='ash_storm')ctx.fillStyle='rgba(190,55,18,.14)';
-  else if(wid==='soul_mist')ctx.fillStyle='rgba(45,120,115,.11)';
-  else if(wid==='blood_wind')ctx.fillStyle='rgba(130,18,52,.16)';
-  else if(wid==='sandstorm')ctx.fillStyle='rgba(195,148,72,.16)';
-  else ctx.fillStyle='';
-  if(ctx.fillStyle&&wid!=='clear'&&wid!=='snow'&&wid!=='stone_clear')ctx.fillRect(0,0,VW,VH);
+  let ovCol=null;
+  if(wid==='blizzard')ovCol='rgba(175,225,255,.13)';
+  else if(wid==='heat')ovCol='rgba(255,110,30,.06)';
+  else if(wid==='sandstorm')ovCol='rgba(195,148,72,.16)';
+  if(ovCol){ctx.fillStyle=ovCol;ctx.fillRect(0,0,VW,VH)}
   if(ENV.lightningFlash>0){
     ctx.fillStyle=`rgba(220,240,255,${(ENV.lightningFlash*.42).toFixed(3)})`;
     ctx.fillRect(0,0,VW,VH);
@@ -4244,35 +4934,49 @@ function drawHUD(){if(P.skHud&&P.skHud.t>0){const h=P.skHud,d=SKILLS.find(x=>x.i
   // menu button
   menuBag(menuBtn.x,menuBtn.y,menuBtn.r);
   {const hd=Math.hypot(P.x-CIRC.x,P.y-CIRC.y);if(hd>=175)txt(hd<SAFE?'安全區':(['草原','雪原','煉獄','冥界','石域'][regionAt(P.x,P.y)])+' Lv.'+lvAt(P.x,P.y),VW-14,56,12,hd<175?'#8dffb2':'#ffb0a0','right','#000',3)};
-  // minimap
-  {const mw=84,mx=VW-14-mw,my=72,R=1400,k=mw/(2*R),n=21,cs=mw/n;
+  // minimap (cached offscreen; re-rendered only when player moves >20px or structures change)
+  {const mw=84,mx=VW-14-mw,my=72,R=1400,k=mw/(2*R);
    rr(mx-4,my-4,mw+8,mw+8,8,'rgba(20,16,30,.8)','#5a4d74');rr(mx-2,my-2,mw+4,mw+4,6,'rgba(0,0,0,0)','#3b3252');
-   {const CW=56,N=Math.ceil(2*R/CW)+2,g0x=Math.floor((P.x-R)/CW),g0y=Math.floor((P.y-R)/CW),cc=Math.ceil(CW*k*100)/100+.8;
-    if(window.__mmS!==SEED){window.__mmC=new Map();window.__mmS=SEED}
-    const MC=window.__mmC;if(MC.size>8000)MC.clear();
-    ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mw);ctx.clip();ctx.fillStyle='#1c2a1c';ctx.fillRect(mx,my,mw,mw);
-    // 格子固定在世界座標上，只有位置會隨玩家平滑位移，因此不再因取樣點跳動而變形
-    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const gx=g0x+i,gy=g0y+j,key=gx*100003+gy;let col=MC.get(key);
-     if(!col){const wx=(gx+.5)*CW,wy=(gy+.5)*CW,tx=Math.floor(wx/TS),ty=Math.floor(wy/TS),c=ter(tx,ty),rg=regionT(tx,ty),kk=clamp(Math.hypot(wx-CIRC.x,wy-CIRC.y)/4200,0,1),
-       q=tcol(c===4?(rg===1?6:rg===2?7:rg===3?8:rg===4?13:0):c,kk,0);
-      col=c===4?`rgb(${q[0]*.6|0},${q[1]*.7|0},${q[2]*.6|0})`:`rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;MC.set(key,col)}
-     ctx.fillStyle=col;ctx.fillRect(mx+mw/2+(gx*CW-P.x)*k,my+mw/2+(gy*CW-P.y)*k,cc,cc)}
-    // 玩家放置／編輯的地板與地形
-    if(!TESTROOM.on&&WEDIT.size){const tw=Math.max(1.6,TS*k);for(const[wkey,wc]of WEDIT){const tx=Math.round(wkey/65537),ty=wkey-tx*65537,wx=tx*TS,wy=ty*TS;if(Math.abs(wx+16-P.x)>R+TS||Math.abs(wy+16-P.y)>R+TS)continue;const rg=regionT(tx,ty),kk=clamp(Math.hypot(wx+16-CIRC.x,wy+16-CIRC.y)/4200,0,1),q=tcol(wc===4?(rg===1?6:rg===2?7:rg===3?8:rg===4?13:0):wc,kk,0);ctx.fillStyle=wc===4?`rgb(${q[0]*.6|0},${q[1]*.7|0},${q[2]*.6|0})`:`rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;ctx.fillRect(mx+mw/2+(wx-P.x)*k,my+mw/2+(wy-P.y)*k,tw,tw)}}
-    // 村莊：道路、廣場、農田、房屋（有人住為金色、空屋為灰藍）
-    const vx=dx=>mx+mw/2+(CIRC.x+dx-P.x)*k,vy=dy=>my+mw/2+(CIRC.y+dy-P.y)*k;
-    if(Math.abs(CIRC.x-P.x)<R+720&&Math.abs(CIRC.y-P.y)<R+590){
-     ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#d2b184';
-     for(const r of VLG.ROADS){ctx.lineWidth=Math.max(1.3,r.w*k);ctx.beginPath();r.pts.forEach((p,i)=>i?ctx.lineTo(vx(p[0]),vy(p[1])):ctx.moveTo(vx(p[0]),vy(p[1])));ctx.stroke()}
-     ctx.fillStyle='#dcc89c';ctx.beginPath();ctx.arc(vx(0),vy(0),158*k,0,TAU);ctx.fill();
-     ctx.fillStyle='#8a6a3a';for(const f of VLG.FIELDS)ctx.fillRect(vx(f.x0),vy(f.y0),(f.x1-f.x0)*k,(f.y1-f.y0)*k);
-     for(const h of VLG.H){const w=Math.max(2.6,134*h.s*k),hh_=Math.max(2.2,100*h.s*k);ctx.fillStyle=h.owner>=0?'#ffd45a':'#9aa6c4';ctx.fillRect(vx(h.x)-w/2,vy(h.y)-hh_,w,hh_);ctx.strokeStyle='rgba(20,14,10,.8)';ctx.lineWidth=.6;ctx.strokeRect(vx(h.x)-w/2,vy(h.y)-hh_,w,hh_)}
-     ctx.fillStyle='#e8e0d0';ctx.fillRect(vx(VLG.WIND.x)-1.4,vy(VLG.WIND.y)-2.6,2.8,2.8);
-     ctx.fillStyle='#8fe8ff';ctx.fillRect(vx(0)-1,vy(0)-1,2,2)}
-    // 玩家放置的牆體與方塊／水晶／石碑
-    {const ww=Math.max(2,TS*k);for(const w of WALLS){if(Math.abs(w.x-P.x)>R+TS||Math.abs(w.y-P.y)>R+TS)continue;const sx=mx+mw/2+(w.x-16-P.x)*k,sy=my+mw/2+(w.y-16-P.y)*k;ctx.fillStyle=w.k==='wall_stone'?'#b8c4d4':'#c78a52';ctx.fillRect(sx,sy,ww,ww);ctx.strokeStyle='rgba(20,14,10,.65)';ctx.lineWidth=.5;ctx.strokeRect(sx,sy,ww,ww)}}
-    {const mark=(arr,col)=>{for(const o of arr){if(Math.abs(o.x-P.x)>R+TS||Math.abs(o.y-P.y)>R+TS)continue;ctx.fillStyle=col;ctx.fillRect(mx+mw/2+(o.x-P.x)*k-1,my+mw/2+(o.y-P.y)*k-1,2.2,2.2)}};mark(CHESTS,'#e0a858');mark(FURN,'#ff7f4a');mark(ETABLES,'#c08cff');mark(SHELVES,'#d4b483');mark(ST,'#66e3ff');mark(ABUND_STELES,'#7dff9b');mark(LUANSHAN_STELES,'#ffd86b');mark(BERSERK_STELES,'#ff5e6c');mark(MANA_STELES,'#8be8ff');mark(ENERGY_STELES,'#b388ff');mark(STORAGE_CRYSTALS,'#5be3ff');mark(PLANT_CRYSTALS,'#6dff7a');mark(CHOP_CRYSTALS,'#ffb04a');mark(ATTACK_CRYSTALS,'#ff5e6c');mark(TRANSFER_CRYSTALS,'#83d99a');mark(LAMPS,'#ffd45a')}
-    if(hasIronCompass()){const gx0=Math.floor((P.x-R-200)/(TS*22)),gx1=Math.floor((P.x+R+200)/(TS*22)),gy0=Math.floor((P.y-R-200)/(TS*22)),gy1=Math.floor((P.y+R+200)/(TS*22));for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++){const po=outpostAt(gx,gy);if(!po)continue;const ox=mx+mw/2+(po.x-P.x)*k,oy=my+mw/2+(po.y-P.y)*k;if(ox<mx-5||ox>mx+mw+5||oy<my-5||oy>my+mw+5)continue;ctx.fillStyle='#1b0e16';ctx.fillRect(ox-3.5,oy-3.5,7,7);ctx.fillStyle='#ff7b3a';ctx.fillRect(ox-2.5,oy-1.5,5,4);ctx.fillStyle='#ffe066';ctx.fillRect(ox-2.5,oy-3,1.5,1.5);ctx.fillRect(ox-.5,oy-3,1.5,1.5);ctx.fillRect(ox+1.5,oy-3,1,1.5)}}
+   {if(window.__mmS!==SEED){window.__mmC=new Map();window.__mmS=SEED;window.__mmCv=null}
+    if(!window.__mmCv){window.__mmCv=document.createElement('canvas');window.__mmCv.width=mw*2;window.__mmCv.height=mw*2;window.__mmX=-1e9}
+    const mmSig=`${WEDIT.size}:${WALLS.length}:${CHESTS.length}:${FURN.length}:${ST.length}:${LAMPS.length}:${hasIronCompass()}`;
+    if(!window.__mmT||(T-window.__mmT>.25&&Math.hypot(P.x-(window.__mmX||0),P.y-(window.__mmY||0))>56)||window.__mmSig!==mmSig){window.__mmT=T;
+      if(MC_POOL&&window.__mmBmp){
+        window.__mmX=P.x;window.__mmY=P.y;window.__mmSig=mmSig;
+        const walls=[];for(const w of WALLS)if(Math.abs(w.x-P.x)<=R+TS&&Math.abs(w.y-P.y)<=R+TS)walls.push([w.x,w.y,w.k==='wall_stone'?1:0]);
+        const marks=[],pushM=(arr,col)=>{for(const o of arr)if(Math.abs(o.x-P.x)<=R+TS&&Math.abs(o.y-P.y)<=R+TS)marks.push([o.x,o.y,col])};
+        pushM(CHESTS,'#e0a858');pushM(FURN,'#ff7f4a');pushM(ETABLES,'#c08cff');pushM(SHELVES,'#d4b483');pushM(ST,'#66e3ff');pushM(ABUND_STELES,'#7dff9b');pushM(LUANSHAN_STELES,'#ffd86b');pushM(BERSERK_STELES,'#ff5e6c');pushM(MANA_STELES,'#8be8ff');pushM(ENERGY_STELES,'#b388ff');pushM(STORAGE_CRYSTALS,'#5be3ff');pushM(PLANT_CRYSTALS,'#6dff7a');pushM(CHOP_CRYSTALS,'#ffb04a');pushM(ATTACK_CRYSTALS,'#ff5e6c');pushM(TRANSFER_CRYSTALS,'#83d99a');pushM(LAMPS,'#ffd45a');
+        MC_POOL.requestMinimap({mw,R,px:P.x,py:P.y,compass:hasIronCompass(),roads:VLG.ROADS,fields:VLG.FIELDS,houses:VLG.H.map(h=>({x:h.x,y:h.y,s:h.s,owned:h.owner>=0})),wind:VLG.WIND,walls,marks});
+      }else{
+      window.__mmX=P.x;window.__mmY=P.y;window.__mmSig=mmSig;
+      const mg=window.__mmCv.getContext('2d'),CW=56,N=Math.ceil(2*R/CW)+2,g0x=Math.floor((P.x-R)/CW),g0y=Math.floor((P.y-R)/CW),cc=Math.ceil(CW*k*100)/100+.8,MC=window.__mmC;
+      if(MC.size>8000)MC.clear();
+      mg.save();mg.setTransform(2,0,0,2,0,0);mg.fillStyle='#1c2a1c';mg.fillRect(0,0,mw,mw);
+      for(let j=0;j<N;j++)for(let i=0;i<N;i++){const gx=g0x+i,gy=g0y+j,key=gx*100003+gy;let col=MC.get(key);
+       if(!col){const wx=(gx+.5)*CW,wy=(gy+.5)*CW,tx=Math.floor(wx/TS),ty=Math.floor(wy/TS),c=ter(tx,ty),rg=regionT(tx,ty),kk=clamp(Math.hypot(wx-CIRC.x,wy-CIRC.y)/4200,0,1),
+         q=tcol(c===4?(rg===1?6:rg===2?7:rg===3?8:rg===4?13:0):c,kk,0);
+        col=c===4?`rgb(${q[0]*.6|0},${q[1]*.7|0},${q[2]*.6|0})`:`rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;MC.set(key,col)}
+       mg.fillStyle=col;mg.fillRect(mw/2+(gx*CW-P.x)*k,mw/2+(gy*CW-P.y)*k,cc,cc)}
+      if(!TESTROOM.on&&WEDIT.size){const tw=Math.max(1.6,TS*k);for(const[wkey,wc]of WEDIT){const tx=Math.round(wkey/65537),ty=wkey-tx*65537,wx=tx*TS,wy=ty*TS;if(Math.abs(wx+16-P.x)>R+TS||Math.abs(wy+16-P.y)>R+TS)continue;const rg=regionT(tx,ty),kk=clamp(Math.hypot(wx+16-CIRC.x,wy+16-CIRC.y)/4200,0,1),q=tcol(wc===4?(rg===1?6:rg===2?7:rg===3?8:rg===4?13:0):wc,kk,0);mg.fillStyle=wc===4?`rgb(${q[0]*.6|0},${q[1]*.7|0},${q[2]*.6|0})`:`rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;mg.fillRect(mw/2+(wx-P.x)*k,mw/2+(wy-P.y)*k,tw,tw)}}
+      const vx=dx=>mw/2+(CIRC.x+dx-P.x)*k,vy=dy=>mw/2+(CIRC.y+dy-P.y)*k;
+      if(Math.abs(CIRC.x-P.x)<R+720&&Math.abs(CIRC.y-P.y)<R+590){
+       mg.lineCap='round';mg.lineJoin='round';mg.strokeStyle='#d2b184';
+       for(const r of VLG.ROADS){mg.lineWidth=Math.max(1.3,r.w*k);mg.beginPath();r.pts.forEach((p,i)=>i?mg.lineTo(vx(p[0]),vy(p[1])):mg.moveTo(vx(p[0]),vy(p[1])));mg.stroke()}
+       mg.fillStyle='#dcc89c';mg.beginPath();mg.arc(vx(0),vy(0),158*k,0,TAU);mg.fill();
+       mg.fillStyle='#8a6a3a';for(const f of VLG.FIELDS)mg.fillRect(vx(f.x0),vy(f.y0),(f.x1-f.x0)*k,(f.y1-f.y0)*k);
+       for(const h of VLG.H){const w=Math.max(2.6,134*h.s*k),hh_=Math.max(2.2,100*h.s*k);mg.fillStyle=h.owner>=0?'#ffd45a':'#9aa6c4';mg.fillRect(vx(h.x)-w/2,vy(h.y)-hh_,w,hh_);mg.strokeStyle='rgba(20,14,10,.8)';mg.lineWidth=.6;mg.strokeRect(vx(h.x)-w/2,vy(h.y)-hh_,w,hh_)}
+       mg.fillStyle='#e8e0d0';mg.fillRect(vx(VLG.WIND.x)-1.4,vy(VLG.WIND.y)-2.6,2.8,2.8);
+       mg.fillStyle='#8fe8ff';mg.fillRect(vx(0)-1,vy(0)-1,2,2)}
+      {const ww=Math.max(2,TS*k);for(const w of WALLS){if(Math.abs(w.x-P.x)>R+TS||Math.abs(w.y-P.y)>R+TS)continue;const sx=mw/2+(w.x-16-P.x)*k,sy=mw/2+(w.y-16-P.y)*k;mg.fillStyle=w.k==='wall_stone'?'#b8c4d4':'#c78a52';mg.fillRect(sx,sy,ww,ww);mg.strokeStyle='rgba(20,14,10,.65)';mg.lineWidth=.5;mg.strokeRect(sx,sy,ww,ww)}}
+      {const mark=(arr,col)=>{for(const o of arr){if(Math.abs(o.x-P.x)>R+TS||Math.abs(o.y-P.y)>R+TS)continue;mg.fillStyle=col;mg.fillRect(mw/2+(o.x-P.x)*k-1,mw/2+(o.y-P.y)*k-1,2.2,2.2)}};mark(CHESTS,'#e0a858');mark(FURN,'#ff7f4a');mark(ETABLES,'#c08cff');mark(SHELVES,'#d4b483');mark(ST,'#66e3ff');mark(ABUND_STELES,'#7dff9b');mark(LUANSHAN_STELES,'#ffd86b');mark(BERSERK_STELES,'#ff5e6c');mark(MANA_STELES,'#8be8ff');mark(ENERGY_STELES,'#b388ff');mark(STORAGE_CRYSTALS,'#5be3ff');mark(PLANT_CRYSTALS,'#6dff7a');mark(CHOP_CRYSTALS,'#ffb04a');mark(ATTACK_CRYSTALS,'#ff5e6c');mark(TRANSFER_CRYSTALS,'#83d99a');mark(LAMPS,'#ffd45a')}
+      if(hasIronCompass()){const gx0=Math.floor((P.x-R-200)/(TS*22)),gx1=Math.floor((P.x+R+200)/(TS*22)),gy0=Math.floor((P.y-R-200)/(TS*22)),gy1=Math.floor((P.y+R+200)/(TS*22));for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++){const po=outpostAt(gx,gy);if(!po)continue;const ox=mw/2+(po.x-P.x)*k,oy=mw/2+(po.y-P.y)*k;if(ox<-5||ox>mw+5||oy<-5||oy>mw+5)continue;mg.fillStyle='#1b0e16';mg.fillRect(ox-3.5,oy-3.5,7,7);mg.fillStyle='#ff7b3a';mg.fillRect(ox-2.5,oy-1.5,5,4);mg.fillStyle='#ffe066';mg.fillRect(ox-2.5,oy-3,1.5,1.5);mg.fillRect(ox-.5,oy-3,1.5,1.5);mg.fillRect(ox+1.5,oy-3,1,1.5)}}
+      mg.restore();
+      if(MC_POOL){const walls=[];for(const w of WALLS)if(Math.abs(w.x-P.x)<=R+TS&&Math.abs(w.y-P.y)<=R+TS)walls.push([w.x,w.y,w.k==='wall_stone'?1:0]);const marks=[],pushM=(arr,col)=>{for(const o of arr)if(Math.abs(o.x-P.x)<=R+TS&&Math.abs(o.y-P.y)<=R+TS)marks.push([o.x,o.y,col])};pushM(CHESTS,'#e0a858');pushM(FURN,'#ff7f4a');pushM(ETABLES,'#c08cff');pushM(SHELVES,'#d4b483');pushM(ST,'#66e3ff');pushM(ABUND_STELES,'#7dff9b');pushM(LUANSHAN_STELES,'#ffd86b');pushM(BERSERK_STELES,'#ff5e6c');pushM(MANA_STELES,'#8be8ff');pushM(ENERGY_STELES,'#b388ff');pushM(STORAGE_CRYSTALS,'#5be3ff');pushM(PLANT_CRYSTALS,'#6dff7a');pushM(CHOP_CRYSTALS,'#ffb04a');pushM(ATTACK_CRYSTALS,'#ff5e6c');pushM(TRANSFER_CRYSTALS,'#83d99a');pushM(LAMPS,'#ffd45a');MC_POOL.requestMinimap({mw,R,px:P.x,py:P.y,compass:hasIronCompass(),roads:VLG.ROADS,fields:VLG.FIELDS,houses:VLG.H.map(h=>({x:h.x,y:h.y,s:h.s,owned:h.owner>=0})),wind:VLG.WIND,walls,marks})}
+    }}
+    const mmImg=window.__mmBmp||window.__mmCv,mmBx=window.__mmBmp?window.__mmBmpX:window.__mmX,mmBy=window.__mmBmp?window.__mmBmpY:window.__mmY;
+    const mdx=((mmBx||0)-P.x)*k,mdy=((mmBy||0)-P.y)*k;
+    ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mw);ctx.clip();
+    if(mmImg)ctx.drawImage(mmImg,mx+mdx,my+mdy,mw,mw);
     ctx.restore()}
    for(const e of E){const ex=mx+mw/2+(e.x-P.x)*k,ey=my+mw/2+(e.y-P.y)*k;if(ex<mx||ex>mx+mw||ey<my||ey>my+mw)continue;
      if(e.boss&&e.slId&&!e.dead){ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(ex,ey,3.4,0,TAU);ctx.fill();ctx.fillStyle='#ff3a2a';ctx.beginPath();ctx.arc(ex,ey,2,0,TAU);ctx.fill()}else{ctx.fillStyle='#ff3a2a';ctx.fillRect(ex-.8,ey-.8,1.8,1.8)}}
@@ -4306,7 +5010,7 @@ function drawHUD(){if(P.skHud&&P.skHud.t>0){const h=P.skHud,d=SKILLS.find(x=>x.i
     ctx.fillStyle=kg;ctx.beginPath();ctx.arc(kx,ky,JK,0,TAU);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='rgba(20,20,24,.7)';ctx.stroke();
     ctx.globalAlpha=1}}
   // xp bar
-  const xf=P.lv>=PLAYER_MAX_LV?1:clamp(P.xp/P.xpNext,0,1);ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,VH-4,VW,4);ctx.fillStyle='#f2c230';ctx.fillRect(0,VH-4,VW*xf,4);
+  const xf=clamp(P.xp/P.xpNext,0,1);ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,VH-4,VW,4);ctx.fillStyle='#f2c230';ctx.fillRect(0,VH-4,VW*xf,4);
   txt((xf*100).toFixed(2)+'%',VW/2,VH-8,9,'#e8e2c8','center','#000',3);
   if(P.rt>0){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(VW/2-80,VH-96,160,10);ctx.fillStyle='#7fd0ff';ctx.fillRect(VW/2-80,VH-96,160*(1-P.rt/3),10);txt('傳送門開啟中… '+P.rt.toFixed(1)+' 秒（移動或受傷會中斷）',VW/2,VH-108,12,'#fff','center','#000',3)}
   // toasts
@@ -4360,7 +5064,7 @@ function adminImportJson(){
   inp.click();
 }
 function adminTeleportTo(x,y){if(TESTROOM.on){toast('測試房間內無法傳送到世界座標，請先離開');return}P.x=clamp(x,16,MW-16);P.y=clamp(y,16,MH-16);P.vx=P.vy=0;cam.x=P.x-WV/2;cam.y=P.y-WH*.58;save();toast('已傳送到 '+Math.round(P.x)+', '+Math.round(P.y))}
-function adminWorldPointer(p){const wx=cam.x+p.x/Z,wy=cam.y+p.y/Z,tx=Math.floor(wx/TS),ty=Math.floor(wy/TS),key=tx*65537+ty;const near=E.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-wx,a.y-wy)-Math.hypot(b.x-wx,b.y-wy))[0];if(adminTool==='paint'){WEDIT.set(key,adminTile);TREE_CUT.delete(tx+','+ty);TC.delete(key);save()}else if(adminTool==='erase'){WEDIT.delete(key);TREE_CUT.delete(tx+','+ty);ORE_CUT.delete(tx+','+ty);TC.delete(key);save()}else if(adminTool==='spawn'){const e=spawnE(adminSpawnType,clamp(wx,32,MW-32),clamp(wy,32,MH-32),true);if(e){adminSelectedId=e._mid;toast('已放置 '+(e.nm||e.type))}}else if(adminTool==='delete'){if(near&&Math.hypot(near.x-wx,near.y-wy)<Math.max(42,near.r+18)){E=E.filter(e=>e!==near);toast('已刪除 '+(near.nm||near.type))}}else if(adminTool==='select'){if(near&&Math.hypot(near.x-wx,near.y-wy)<Math.max(55,near.r+24)){adminSelectedId=near._mid;adminTool='none';EQ.creativeSub=2;openBag();EQ.tab='creative'}}else if(adminTool==='teleport'){adminTeleportTo(wx,wy)}}
+function adminWorldPointer(p){const wx=cam.x+p.x/Z,wy=cam.y+p.y/Z,tx=Math.floor(wx/TS),ty=Math.floor(wy/TS),key=tx*65537+ty;const near=E.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-wx,a.y-wy)-Math.hypot(b.x-wx,b.y-wy))[0];if(adminTool==='paint'){WEDIT.set(key,adminTile);TREE_CUT.delete(tx+','+ty);invalidateWorldTile(tx,ty);save()}else if(adminTool==='erase'){WEDIT.delete(key);TREE_CUT.delete(tx+','+ty);ORE_CUT.delete(tx+','+ty);invalidateWorldTile(tx,ty);save()}else if(adminTool==='spawn'){const e=spawnE(adminSpawnType,clamp(wx,32,MW-32),clamp(wy,32,MH-32),true);if(e){adminSelectedId=e._mid;toast('已放置 '+(e.nm||e.type))}}else if(adminTool==='delete'){if(near&&Math.hypot(near.x-wx,near.y-wy)<Math.max(42,near.r+18)){E=E.filter(e=>e!==near);toast('已刪除 '+(near.nm||near.type))}}else if(adminTool==='select'){if(near&&Math.hypot(near.x-wx,near.y-wy)<Math.max(55,near.r+24)){adminSelectedId=near._mid;adminTool='none';EQ.creativeSub=2;openBag();EQ.tab='creative'}}else if(adminTool==='teleport'){adminTeleportTo(wx,wy)}}
 function drawAdminToolOverlay(){if(!P||!(P.isAdmin||P.creative)||adminTool==='none'||state!=='play')return;const names={paint:'地形筆刷',erase:'還原地形',spawn:'放置敵人',delete:'刪除敵人',select:'選取敵人',teleport:'點擊傳送'};rb(12,12,230,34,7,'rgba(24,18,36,.92)','#d3a84f');txt('管理工具：'+(names[adminTool]||adminTool)+'　ESC 退出',127,29,12,'#ffe7a2','center','#000',2);if(mouse.t>-90){ctx.save();ctx.strokeStyle='#ffe27a';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);if(adminTool==='paint'||adminTool==='erase'){const x=Math.floor((cam.x+mouse.x/Z)/TS)*TS,y=Math.floor((cam.y+mouse.y/Z)/TS)*TS;ctx.strokeRect((x-cam.x)*Z,(y-cam.y)*Z,TS*Z,TS*Z)}else{ctx.beginPath();ctx.arc(mouse.x,mouse.y,13,0,TAU);ctx.stroke()}ctx.restore()}}
 
 /* ================= 創造模式：測試房間（實體展示廳・翻新版）=================
@@ -4448,7 +5152,7 @@ function testRoomBuild(){
   // 7. 林業產能循環線
   const forHdrLy=buildY+70,forY=forHdrLy+190;
   T0.secs.push({t:'🌲 林業產能循環線（水晶種樹 → 砍樹 → 收集 → 法力供能循環）',ly:forHdrLy});
-  ABUND_STELES=[];LUANSHAN_STELES=[];BERSERK_STELES=[];LAMPS=[];SPAWNED_ORES={};STORAGE_CRYSTALS=[];PLANT_CRYSTALS=[];CHOP_CRYSTALS=[];ATTACK_CRYSTALS=[];TRANSFER_CRYSTALS=[];MANA_STELES=[];ENERGY_STELES=[];CHESTS=[];LIBRARIES=[];SAPLINGS=[];TREE_CUT=new Set();TREE_HP={};GI=[];WAND_SEL=null;T0.trees=new Set();
+  ABUND_STELES=[];LUANSHAN_STELES=[];BERSERK_STELES=[];LAMPS=[];SPAWNED_ORES={};STORAGE_CRYSTALS=[];PLANT_CRYSTALS=[];CHOP_CRYSTALS=[];ATTACK_CRYSTALS=[];TRANSFER_CRYSTALS=[];MANA_STELES=[];ENERGY_STELES=[];CHESTS=[];LIBRARIES=[];SAPLINGS=[];CROPS=[];TREE_CUT=new Set();TREE_HP={};GI=[];WAND_SEL=null;T0.trees=new Set();
   buildForestryProductionLine(R.x+R.w/2,R.y+forY,true);
 
   T0.zones={mobs:140,elites:eliteHdrLy+100,trees:treeY+20,ores:oreY+20,plants:plantY+20,town:townHdrLy+150,forestry:forY};
@@ -4459,7 +5163,7 @@ function testRoomEnter(){
   if(TESTROOM.on){testRoomBuild();toast('測試房間已重新整理');return}
   closeSmith();
   fade={t:0,act:()=>{
-    TESTROOM.stash=E.filter(q=>q.boss);TESTROOM.ret={x:P.x,y:P.y};TESTROOM.worldStash={lamps:LAMPS,ab:ABUND_STELES,ls:LUANSHAN_STELES,bs:BERSERK_STELES,so:SPAWNED_ORES,scry:STORAGE_CRYSTALS,pcry:PLANT_CRYSTALS,ccry:CHOP_CRYSTALS,acry:ATTACK_CRYSTALS,tcry:TRANSFER_CRYSTALS,ms:MANA_STELES,es:ENERGY_STELES,ch:CHESTS,sp:SAPLINGS,tc:TREE_CUT,th:TREE_HP,gi:GI,ws:WAND_SEL};TESTROOM.on=true;
+    TESTROOM.stash=E.filter(q=>q.boss);TESTROOM.ret={x:P.x,y:P.y};TESTROOM.worldStash={lamps:LAMPS,ab:ABUND_STELES,ls:LUANSHAN_STELES,bs:BERSERK_STELES,so:SPAWNED_ORES,scry:STORAGE_CRYSTALS,pcry:PLANT_CRYSTALS,ccry:CHOP_CRYSTALS,acry:ATTACK_CRYSTALS,tcry:TRANSFER_CRYSTALS,ms:MANA_STELES,es:ENERGY_STELES,ch:CHESTS,sp:SAPLINGS,crops:CROPS,tc:TREE_CUT,th:TREE_HP,gi:GI,ws:WAND_SEL};TESTROOM.on=true;
     E=[];A=[];EA=[];
     testRoomBuild();
     const R=testRoomRect();P.x=R.x+R.w/2;P.y=R.y+(TESTROOM.zones.mobs||160);P.vx=P.vy=0;P.rvx=P.rvy=0;P.inv=1.2;cam.x=P.x-WV/2;cam.y=P.y-WH*.58;
@@ -4472,7 +5176,7 @@ function testRoomExit(){
   fade={t:0,act:()=>{
     const ret=TESTROOM.ret||{x:CIRC.x,y:CIRC.y+90};
     TESTROOM.on=false;TESTROOM.items=[];TESTROOM.slots=[];TESTROOM.secs=[];TESTROOM.zones={};TESTROOM.trees=new Set();
-    if(TESTROOM.worldStash){const ws=TESTROOM.worldStash;LAMPS=ws.lamps||[];ABUND_STELES=ws.ab;LUANSHAN_STELES=ws.ls||[];BERSERK_STELES=ws.bs||[];SPAWNED_ORES=ws.so||{};STORAGE_CRYSTALS=ws.scry;PLANT_CRYSTALS=ws.pcry;CHOP_CRYSTALS=ws.ccry;ATTACK_CRYSTALS=ws.acry||[];TRANSFER_CRYSTALS=ws.tcry||[];MANA_STELES=ws.ms;ENERGY_STELES=ws.es;CHESTS=ws.ch;SAPLINGS=ws.sp;TREE_CUT=ws.tc;TREE_HP=ws.th;GI=ws.gi;WAND_SEL=ws.ws;TESTROOM.worldStash=null}
+    if(TESTROOM.worldStash){const ws=TESTROOM.worldStash;LAMPS=ws.lamps||[];ABUND_STELES=ws.ab;LUANSHAN_STELES=ws.ls||[];BERSERK_STELES=ws.bs||[];SPAWNED_ORES=ws.so||{};STORAGE_CRYSTALS=ws.scry;PLANT_CRYSTALS=ws.pcry;CHOP_CRYSTALS=ws.ccry;ATTACK_CRYSTALS=ws.acry||[];TRANSFER_CRYSTALS=ws.tcry||[];MANA_STELES=ws.ms;ENERGY_STELES=ws.es;CHESTS=ws.ch;SAPLINGS=ws.sp;CROPS=ws.crops||[];TREE_CUT=ws.tc;TREE_HP=ws.th;GI=ws.gi;WAND_SEL=ws.ws;TESTROOM.worldStash=null}
     E=TESTROOM.stash||[];TESTROOM.stash=[];A=[];EA=[];
     P.x=ret.x;P.y=ret.y;P.vx=P.vy=0;P.rvx=P.rvy=0;P.inv=1.2;cam.x=P.x-WV/2;cam.y=P.y-WH*.58;
     TESTROOM.ret=null;sfx('level');toast('已返回世界');save();
@@ -4599,7 +5303,7 @@ function eqMsg(m){EQ.msg=m;EQ.mt=performance.now()+2000}
 const VANITY_SLOTS=['ear','helm','neck','chest','glove','boots','ring1','ring2'];
 const slotItem=k=>k==='wm'?P.wm:P.eq[k],visSlotItem=k=>(P&&P.vanityOn&&P.vanityOn[k])?((P.vanity&&P.vanity[k])||null):(P&&P.eq?P.eq[k]:null),isVanityOnItem=it=>!!(it&&P&&P.vanity&&Object.values(P.vanity).includes(it)),isOn=it=>P.wm===it||Object.values(P.eq).includes(it)||isVanityOnItem(it)||P.hb.includes(it)||!!(it&&it.pot&&P.hb.includes(it.pot)&&it===P.bag.find(x=>x&&x.pot===it.pot));
 /* ---------- hotbar (Minecraft style): P.hb = 6 slots, each null | 'hp' | 'mp' | weapon item. Select a slot; attack key uses it. P.wm = weapon currently held ---------- */
-const HBN=6,isW=x=>itemDisplayIsWeapon(x),potCnt=k=>k==='hp'?P.hpPot:k==='mp'?P.mpPot:k==='phone'?P.bag.filter(x=>itemDisplayHasId(x,'phone')).length:k==='storechest'||k==='storecart'||k==='storefurnace'||k==='storeenchant'||!!SHELF_DEFS[k]||k==='abundance_stele'||k==='luanshan_stele'||k==='storage_crystal'||k==='plant_crystal'||k==='chop_crystal'||k==='attack_crystal'||k==='transfer_crystal'||k==='mana_stele'||k==='energy_stele'||k==='selector_wand'||k==='gravity_wand'||k==='erase_wand'||k==='clone_wand'||k==='blink_wand'||k==='wall_stone'||k==='wall_wood'||k==='shovel'||!!TOOL_DEFS[k]||k==='sapling'||String(k).startsWith('floor_')?P.bag.filter(x=>x&&itemDisplayHasId(x,k)).reduce((a,x)=>a+Math.max(1,x.n|0),0):(P.stele||0),hbItem=v=>typeof v==='string'?((P&&P.bag&&P.bag.find(x=>x&&itemDisplayHasId(x,v)))||{pot:v,n:potCnt(v)}):v,HB_NAME={hp:'血藥水（按攻擊鍵喝）',mp:'魔藥水（按攻擊鍵喝）',stele:'傳送石碑（按攻擊鍵放置）',phone:'討伐電話（按攻擊鍵呼叫）',storechest:'箱子（按攻擊鍵放置）',storecart:'箱子小車（按攻擊鍵放出）',storefurnace:'熔爐（按攻擊鍵放置）',storage_crystal:'存物水晶（按攻擊鍵放置）',plant_crystal:'植木水晶（按攻擊鍵放置）',chop_crystal:'採集水晶（按攻擊鍵放置）',attack_crystal:'攻擊水晶（按攻擊鍵放置）',transfer_crystal:'傳遞水晶（按攻擊鍵放置）',luanshan_stele:'鸞山石碑（按攻擊鍵放置）',mana_stele:'法力石碑（按攻擊鍵放置）',energy_stele:'儲能石碑（按攻擊鍵放置）',selector_wand:'選定法杖（點擊水晶／石碑／箱子綁定）',gravity_wand:'重力法杖（按住直接拖起並移動指著的生物）',erase_wand:'抹除法杖（點擊直接清除指著的生物／彈幕）',clone_wand:'複製法杖（點擊複製指著的生物）',blink_wand:'傳送法杖（點擊瞬間傳送至游標位置）',sapling:'樹苗（按攻擊鍵種植）',shovel:'鏟子（按攻擊鍵鏟起地板）',floor_grass:'草坪地板（按攻擊鍵鋪設）',floor_sand:'沙地地板（按攻擊鍵鋪設）',floor_snow:'雪地地板（按攻擊鍵鋪設）',floor_inferno:'煉獄地板（按攻擊鍵鋪設）',floor_nether:'冥界地板（按攻擊鍵鋪設）',floor_wood:'木板地板（按攻擊鍵鋪設）',floor_stone:'石磚地板（按攻擊鍵鋪設）'};
+const HBN=6,isW=x=>itemDisplayIsWeapon(x),potCnt=k=>k==='hp'?P.hpPot:k==='mp'?P.mpPot:k==='phone'?P.bag.filter(x=>itemDisplayHasId(x,'phone')).length:k==='storechest'||k==='storecart'||k==='storefurnace'||k==='storeenchant'||!!SHELF_DEFS[k]||k==='abundance_stele'||k==='luanshan_stele'||k==='storage_crystal'||k==='plant_crystal'||k==='chop_crystal'||k==='attack_crystal'||k==='transfer_crystal'||k==='mana_stele'||k==='energy_stele'||k==='selector_wand'||k==='gravity_wand'||k==='erase_wand'||k==='clone_wand'||k==='blink_wand'||k==='wall_stone'||k==='wall_wood'||k==='shovel'||k==='hoe'||k==='wild_herb_soup'||!!CROP_BY_SEED[k]||!!TOOL_DEFS[k]||k==='sapling'||String(k).startsWith('floor_')?P.bag.filter(x=>x&&itemDisplayHasId(x,k)).reduce((a,x)=>a+Math.max(1,x.n|0),0):(P.stele||0),hbItem=v=>typeof v==='string'?((P&&P.bag&&P.bag.find(x=>x&&itemDisplayHasId(x,v)))||{pot:v,n:potCnt(v)}):v,HB_NAME={hp:'血藥水（按攻擊鍵喝）',mp:'魔藥水（按攻擊鍵喝）',stele:'傳送石碑（按攻擊鍵放置）',phone:'討伐電話（按攻擊鍵呼叫）',storechest:'箱子（按攻擊鍵放置）',storecart:'箱子小車（按攻擊鍵放出）',storefurnace:'熔爐（按攻擊鍵放置）',storage_crystal:'存物水晶（按攻擊鍵放置）',plant_crystal:'植木水晶（按攻擊鍵放置）',chop_crystal:'採集水晶（按攻擊鍵放置）',attack_crystal:'攻擊水晶（按攻擊鍵放置）',transfer_crystal:'傳遞水晶（按攻擊鍵放置）',luanshan_stele:'鸞山石碑（按攻擊鍵放置）',mana_stele:'法力石碑（按攻擊鍵放置）',energy_stele:'儲能石碑（按攻擊鍵放置）',selector_wand:'選定法杖（點擊水晶／石碑／箱子綁定）',gravity_wand:'重力法杖（按住直接拖起並移動指著的生物）',erase_wand:'抹除法杖（點擊直接清除指著的生物／彈幕）',clone_wand:'複製法杖（點擊複製指著的生物）',blink_wand:'傳送法杖（點擊瞬間傳送至游標位置）',sapling:'樹苗（按攻擊鍵種植）',shovel:'鏟子（按攻擊鍵鏟起地板）',hoe:'鋤頭（按攻擊鍵開墾泥土為耕地）',wild_herb_soup:'野菜湯（按攻擊鍵飲用回血 30）',seed_plantain:'車前草種籽（按攻擊鍵種植於耕地）',floor_grass:'草坪地板（按攻擊鍵鋪設）',floor_sand:'沙地地板（按攻擊鍵鋪設）',floor_snow:'雪地地板（按攻擊鍵鋪設）',floor_inferno:'煉獄地板（按攻擊鍵鋪設）',floor_nether:'冥界地板（按攻擊鍵鋪設）',floor_wood:'木板地板（按攻擊鍵鋪設）',floor_stone:'石磚地板（按攻擊鍵鋪設）'};
 const hbSlotRect=i=>{const z=40,g=3,w=HBN*z+(HBN-1)*g;return{x:VW/2-w/2+i*(z+g),y:VH-z-10,w:z,h:z}};
 function hbDefault(st){P.hb=[P.wm||null,'hp','mp',st?'stele':null,null,null];P.hbSel=0;P.hbLast=0}
 function hbFix(){if(!Array.isArray(P.hb))P.hb=[];P.hb=P.hb.slice(0,HBN);while(P.hb.length<HBN)P.hb.push(null);
@@ -4615,9 +5319,9 @@ function hbActivate(i){i=clamp(i|0,0,HBN-1);const v=P.hb[i];if(hbIsPotion(v)){us
 function hbCycle(dir){const start=P.hbSel;for(let n=1;n<=HBN;n++){const i=(start+dir*n+HBN*2)%HBN;if(!hbIsPotion(P.hb[i])){hbSelect(i);return}}}
 function hbBack(){const i=isW(P.hb[P.hbLast])?P.hbLast:P.hb.findIndex(isW);if(i>=0)hbSelect(i)}
 function hbCommit(nh){P.hb=nh;hbSync();sfx('pot');return true}
-function hbDrop(h,it,k){if(it&&it._shopPreview)return triggerPayShopJoke();const display=itemDisplayData(it);if(display.category==='collectible')return eqMsg('紀念品不能放入快捷欄');if(!itemDisplayIsHotbarEligible(it))return eqMsg('快捷欄只能放武器、藥水和電話');const val=(display.category==='equipment'||TOOL_DEFS[display.id])?it:display.id,nh=P.hb.slice(),from=h.src==='hb'?h.slot:nh.indexOf(val);if(isW(val)&&from<0&&nh.filter((v,j)=>j!==k&&isW(v)).length>=2)return eqMsg('快捷欄最多只能放兩把弓箭');if(from>=0&&from!==k)nh[from]=nh[k];nh[k]=val;hbCommit(nh)}
+function hbDrop(h,it,k){if(it&&it._shopPreview)return triggerPayShopJoke();const display=itemDisplayData(it);if(display.category==='collectible')return eqMsg('紀念品不能放入快捷欄');if(display.category==='pet')return eqMsg('隨從不能放入快捷欄');if(!itemDisplayIsHotbarEligible(it))return eqMsg('快捷欄只能放武器、藥水和電話');const val=(display.category==='equipment'||TOOL_DEFS[display.id])?it:display.id,nh=P.hb.slice(),from=h.src==='hb'?h.slot:nh.indexOf(val);if(isW(val)&&from<0&&nh.filter((v,j)=>j!==k&&isW(v)).length>=2)return eqMsg('快捷欄最多只能放兩把弓箭');if(from>=0&&from!==k)nh[from]=nh[k];nh[k]=val;hbCommit(nh)}
 function hbRemove(i){const nh=P.hb.slice();nh[i]=null;hbCommit(nh)}
-function usePot(kind){if(kind==='phone'){useSlayerPhone();return}const hp=kind==='hp',cnt=hp?P.hpPot:P.mpPot;if(cnt<=0){toast((hp?'血':'魔')+'藥水用完了');return}
+function usePot(kind){if(kind==='phone'){useSlayerPhone();return}if(kind==='wild_herb_soup'){if(chestCount('wild_herb_soup')<=0){toast('沒有野菜湯了');hbBack();return}if(P.hp>=P.maxhp){toast('生命值已滿');return}if(P.cd.pot>0)return;useChestItem('wild_herb_soup');P.cd.pot=1;const h=Math.round(30*(1+0.1*((P.st&&P.st.buddhaLight)||0)));P.hp=Math.min(P.maxhp,P.hp+h);const bowl={id:uid(),s:'tool',q:0,lv:1,af:[],pot:'wood_bowl',nm:'木碗',n:1};if(!addBagItem(bowl))dropItem(false,P.x,P.y,0,()=>bowl,undefined,true);num(P.x,P.y-26,'+'+h,{col:'#7aff84',sz:20});sfx('pot');FX.push({k:'ring',x:P.x,y:P.y,t:0,max:.4,r:40,c:'green'});save();return}const hp=kind==='hp',cnt=hp?P.hpPot:P.mpPot;if(cnt<=0){toast((hp?'血':'魔')+'藥水用完了');return}
   if(hp?P.hp>=P.maxhp:P.mp>=P.maxmp){toast(hp?'生命值已滿':'魔力已滿');return}
   if(P.cd.pot>0)return;
   useSkill(hp?'hpot':'mpot')}
@@ -4654,10 +5358,10 @@ function scrVis(a,pos,sz){if(a.horiz){const sx=pos-a.s;return sx+sz>a.x&&sx<a.x+
 function scrHit(a,x,y,w,h,extra){if(a.horiz){const sx=x-a.s,x0=Math.max(sx,a.x),x1=Math.min(sx+w,a.x+a.w);if(x1<=x0)return;EQ.hits.push(Object.assign({x:x0,y,w:x1-x0,h},extra));return}const sy=y-a.s,y0=Math.max(sy,a.y),y1=Math.min(sy+h,a.y+a.h);if(y1<=y0)return;EQ.hits.push(Object.assign({x,y:y0,w,h:y1-y0},extra))}
 function scrEnd(a){ctx.restore();if(a.max>0){ctx.save();ctx.fillStyle='rgba(207,200,232,.36)';if(a.horiz){const tw=Math.max(28,a.w*a.w/(a.w+a.max)),tx=a.x+(a.w-tw)*(a.s/a.max);ctx.beginPath();ctx.roundRect(tx,a.y+a.h-5,tw,3.5,2);ctx.fill()}else{const th=Math.max(24,a.h*a.h/(a.h+a.max)),ty=a.y+(a.h-th)*(a.s/a.max);ctx.beginPath();ctx.roundRect(a.x+a.w-5,ty,3,th,2);ctx.fill()}ctx.restore()}}
 function scrReset(id){const a=SCR[id];if(a){a.s=a.tg=0}}
-function eqDown(p,id,type){let h=null;for(const x of EQ.hits)if(inR(p,x)){h=x;break}EQ.dn=h?{id,h,p,drag:false,touch:type!=='mouse'}:null;EQ.dp=p;EQ.sd=null;EQ.popSd=null;const popOpen=(state==='equip'&&EQ.sel)||(state==='shop'&&SH.pop)||(state==='chest'&&CHU.pop);if(popOpen){EQ.popSd={id,y0:p.y,s0:EQ.popScroll||0,on:false}}else{const a=scrAt(p.x,p.y);if(a&&a.max>0)EQ.sd={id,x0:p.x,y0:p.y,s0:a.s,a,on:false,touch:type!=='mouse'}}}
+function eqDown(p,id,type){let h=null;for(const x of EQ.hits)if(inR(p,x)){h=x;break}EQ.dn=h?{id,h,p,drag:false,touch:type!=='mouse'}:null;EQ.dp=p;EQ.sd=null;EQ.popSd=null;const popOpen=(state==='equip'&&EQ.sel)||(state==='shop'&&SH.pop)||(state==='chest'&&CHU.pop)||(state==='jeweler'&&JEW.pop);if(popOpen){EQ.popSd={id,y0:p.y,s0:EQ.popScroll||0,on:false}}else{const a=scrAt(p.x,p.y);if(a&&a.max>0)EQ.sd={id,x0:p.x,y0:p.y,s0:a.s,a,on:false,touch:type!=='mouse'}}}
 function eqMove(p){const ps=EQ.popSd;if(ps){if(!ps.on&&Math.abs(p.y-ps.y0)>6){ps.on=true;if(EQ.dn){EQ.dn.scrolling=true;EQ.dn.drag=false}}if(ps.on){const max=Number.isFinite(EQ.popScrollMax)?EQ.popScrollMax:Infinity;EQ.popScroll=clamp(ps.s0-(p.y-ps.y0),0,max);EQ.dp=p;return}}const sd=EQ.sd;if(sd){const d0=EQ.dn;if(!sd.on&&(sd.touch||!d0)&&!(d0&&d0.drag)&&(sd.a.horiz?(Math.abs(p.x-sd.x0)>6):(Math.abs(p.y-sd.y0)>6&&(sd.touch||Math.abs(p.y-sd.y0)>Math.abs(p.x-sd.x0)*1.1)))){sd.on=true;if(d0){d0.drag=false;d0.scrolling=true}}if(sd.on){sd.a.tg=sd.a.s=clamp(sd.s0-(sd.a.horiz?(p.x-sd.x0):(p.y-sd.y0)),0,sd.a.max);EQ.dp=p;return}}const d=EQ.dn;if(!d)return;EQ.dp=p;if(!d.drag&&d.h.it&&Math.hypot(p.x-d.p.x,p.y-d.p.y)>8)d.drag=true}
 function eqUp(p,cancel){const d=EQ.dn;EQ.dn=null;if(!d||cancel||d.scrolling)return;if(!d.drag){d.h.f();return}
-  const it=d.h.it;if(d.h.src==='bag'&&isCollectible(it)&&inR(p,EQ.collectionR)){storeCollection(it);return}if(d.h.src==='collection'&&isCollectible(it)&&inR(p,EQ.bagR)){takeCollection(it);return}if(itemDisplayHasId(it,'tierboost')){eqMsg('Tier Boost 必須在鐵匠處使用，不能放入快捷欄');return}let hk=-1;if(EQ.hbR)for(let i=0;i<EQ.hbR.length;i++)if(inR(p,EQ.hbR[i])){hk=i;break}
+  const it=d.h.it;if(d.h.src==='bag'&&isCollectible(it)&&inR(p,EQ.collectionR)){storeCollection(it);return}if(d.h.src==='collection'&&isCollectible(it)&&inR(p,EQ.bagR)){takeCollection(it);return}if(d.h.src==='bag'&&isPetItem(it)&&inR(p,EQ.petStorageR)){storePetToStorage(it);return}if(d.h.src==='petStorage'&&isPetItem(it)&&inR(p,EQ.bagR)){takePetFromStorage(it);return}if(itemDisplayHasId(it,'tierboost')){eqMsg('Tier Boost 必須在鐵匠處使用，不能放入快捷欄');return}let hk=-1;if(EQ.hbR)for(let i=0;i<EQ.hbR.length;i++)if(inR(p,EQ.hbR[i])){hk=i;break}
   if(hk>=0){hbDrop(d.h,it,hk);return}
   if(d.h.src==='hb'){if(inR(p,EQ.bagR)){hbRemove(d.h.slot);eqMsg('已移出快捷欄')}return}
   if(!itemDisplayIsEquipment(it))return;const itemSlot=itemDisplaySlot(it);
@@ -4870,7 +5574,7 @@ else if(i===2){ctx.beginPath();ctx.moveTo(cx-10,cy-9);ctx.lineTo(cx+10,cy-9);ctx
 else if(i===3){ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy+1,9,0,TAU);ctx.stroke()}
 else if(i===4){ctx.beginPath();ctx.moveTo(cx-3,cy-11);ctx.lineTo(cx+3,cy-11);ctx.lineTo(cx+3,cy-3);ctx.lineTo(cx+9,cy+7);ctx.quadraticCurveTo(cx+11,cy+11,cx+7,cy+11);ctx.lineTo(cx-7,cy+11);ctx.quadraticCurveTo(cx-11,cy+11,cx-9,cy+7);ctx.lineTo(cx-3,cy-3);ctx.closePath();ctx.fill()}ctx.restore()}
 
-const SMITH_MAT_POTS=new Set(['tierboost','regretstone','regretstone_plus','apoth_gem','rebirth_jade','ascend_jade','hollow_jade','disenchant_jade','constant_jade','transfer_jade','ultimate_jade','ench_book']);
+const SMITH_MAT_POTS=new Set(['tierboost','regretstone','regretstone_plus','apoth_gem','rebirth_jade','ascend_jade','hollow_jade','disenchant_jade','constant_jade','transfer_jade','ultimate_jade','ench_book','stele','abundance_stele','luanshan_stele','berserk_stele','mana_stele','energy_stele']);
 function applyDisenchantJade(it){
   if(!isEnchantableTarget(it))return eqMsg('請先選擇裝備或工具');
   if(!hasAnyEnchant(it))return eqMsg('此裝備沒有可消除的附魔');
@@ -4896,7 +5600,9 @@ function applyEnchantBook(it,book){
 }
 function smithApplyMat(it,mat){
   if(!it||!mat)return;
+  if(isGolemPet(it))return socketSteleIntoPet(it,mat);
   if(mat.pot==='ench_book')return applyEnchantBook(it,mat);
+  if(isOrnateTokenMat(mat))return socketTokenIntoEquip(it,mat);
   if(mat.pot==='apoth_gem')return socketGemIntoWeapon(it,mat);
   if(mat.pot==='rebirth_jade')return applyRebirthJade(it);
   if(mat.pot==='ascend_jade')return applyAscendJade(it);
@@ -4912,7 +5618,7 @@ function smithApplyMat(it,mat){
 function drawSmith(){
   EQ.hits=[];ctx.fillStyle='rgba(8,6,16,.74)';ctx.fillRect(0,0,VW,VH);
   if(SM.sel&&!P.bag.includes(SM.sel))SM.sel=null;
-  if(SM.mat&&!P.bag.includes(SM.mat))SM.mat=null;
+  if(SM.mat){if(SM.mat._fromCounter){if((P.stele||0)<=0)SM.mat=null;else SM.mat.n=P.stele}else if(!P.bag.includes(SM.mat))SM.mat=null}
   const it=SM.sel,mat=SM.mat,lw=Math.max(300,Math.min(344,VW*.38)),lx=16,py=14,ph=VH-28,rx=lx+lw+14,rw=VW-rx-16,ix=lx+16,iw=lw-32;
   const _S=sideStep('smith',lx,lw,rx,rw,it);const _h0=EQ.hits.length;ctx.save();ctx.translate(_S.l,0);
   uiFrame(lx,py,lw,ph);txt('鍛造台',lx+lw/2,py+26,16,'#d9d1ea','center');
@@ -4924,7 +5630,28 @@ function drawSmith(){
   rb(sx2,sy0,56,56,8,'#1a1426',mat?(QC[mat.q]||'#7fdcff'):'#57466f');
   if(mat){tile(sx2,sy0,56,mat,true);EQ.hits.push({x:sx2,y:sy0,w:56,h:56,f:()=>{SM.mat=null;sfx('pot')}})}else txt('留空升級',sx2+28,sy0+28,9.5,'#756c8d','center','#000',2);
   if(!it){txt('從右側點選裝備放入左格',lx+lw/2,py+150,13,'#9a90b8','center','#000',3);txt('右格放寶石／寶玉／魔石／Tier Boost 即可直接敲上去',lx+lw/2,py+174,10,'#7a7098','center','#000',3)}
-  else if(it.pot==='ench_book'){
+  else if(isGolemPet(it)){
+    ensurePetSteles(it);
+    txt(`${itemDisplayName(it)}  隨從石碑插槽`,lx+lw/2,py+110,11.5,QC[it.q]||'#c07aff','center','#000',3);
+    rb(ix,py+126,iw,166,8,'rgba(14,10,24,.78)','#5e4a86');
+    const stDesc={stele:'回程傳送免消耗捲軸',abundance_stele:'隨身半徑豐饒法陣（-2 MP/秒）',luanshan_stele:'隨身半徑巒山法陣（-2 MP/秒）',berserk_stele:'隨身半徑狂戰法陣（-2 MP/秒）',energy_stele:'額外最大魔力 +2,500',mana_stele:'燒燃料每秒產魔 +4'};
+    for(let si=0;si<2;si++){
+      const yy=py+138+si*58,st=it.steles[si];
+      rb(ix+10,yy,iw-20,50,7,'#211a30',st?'#9fe8ff':'#57466f');
+      if(st){
+        drawItemArt(st.pot,ix+18,yy+9,32);
+        txt(st.nm||st.pot,ix+58,yy+16,11.5,'#ffe27a','left','#000',2);
+        txt(stDesc[st.pot]||'隨身石碑效果',ix+58,yy+34,9.5,'#9fe8ff','left','#000',2);
+      }else{
+        txt('◇',ix+34,yy+25,14,'#756c8d','center','#000',2);
+        txt(`石碑插槽 ${si+1}（可重複）`,ix+58,yy+25,10.5,'#8d84a6','left','#000',2);
+      }
+    }
+    txt('右側選取任意石碑敲入（最多 2 座）',ix+iw/2,py+274,9,'#b8aecb','center','#000',2);
+    const uy=py+302;
+    sbtn(ix,uy,iw,30,it.steles.length?`摘除全部鑲嵌物 (${100*it.steles.length}G)`:'無鑲嵌物',null,null,it.steles.length>0&&(P.gold|0)>=100*it.steles.length,()=>unsocketAllStelesFromPet(it));
+    if(mat){const okSt=STELE_SOCKET_POTS.has(mat.pot);txt(okSt?('預備敲入：'+itemDisplayName(mat)):('只能敲入石碑：'+itemDisplayName(mat)),lx+lw/2,py+354,9.5,okSt?'#7dff9a':'#ff8a7a','center','#000',2);}
+  }else if(it.pot==='ench_book'){
     txt('附魔書（可放入另一本附魔書合併升階）',lx+lw/2,py+110,11,'#d8a8ff','center','#000',3);
     rb(ix,py+126,iw,210,8,'rgba(14,10,24,.78)','#6b4c9a');
     const es=ENCH_LIST.filter(e=>(it.ench&&it.ench[e.id]||0)>0);
@@ -4932,13 +5659,15 @@ function drawSmith(){
     else es.forEach((e,i)=>{const yy=py+138+i*28;rb(ix+10,yy,iw-20,24,6,'#2a1d44','#7b5bc2');txt('✦ '+e.name,ix+20,yy+12,11,'#e6d4ff','left','#000',2);txt(ENCH_ROM[it.ench[e.id]]||String(it.ench[e.id]),ix+iw-20,yy+12,11,'#9fe8ff','right','#000',2)});
     if(mat){const mInfo=mat.pot==='ench_book'?'（'+Object.entries(mat.ench||{}).filter(([,v])=>v>0).map(([k,v])=>(ENCH_LIST.find(x=>x.id===k)?.name||k)+' '+(ENCH_ROM[v]||v)).join('、')+'）':'';txt('預備合併：'+itemDisplayName(mat)+mInfo,lx+lw/2,py+360,9.5,'#7dff9a','center','#000',2);}
   }else{
-    ensureWeaponSockets(it);
+    ensureWeaponSockets(it);ensureOrnateTokens(it);
+    const _ornMx=ornateMaxSlots(it),_ornTk=Array.isArray(it.tokens)?it.tokens:[];
+    const _affH=_ornMx>0?122:158;
     txt(`${itemDisplayData(it).name}  Lv.${it.lv}${it.rf?' · '+it.rf.name:''}`,lx+lw/2,py+110,11.5,QC[it.q]||'#fff','center','#000',3);
     // 基礎屬性與詞條清單（點選詞條可作為恆定寶玉鎖定目標；後悔魔石會隨機重骰未鎖定詞條）
-    rb(ix,py+122,iw,158,8,'rgba(14,10,24,.78)',false);
+    rb(ix,py+122,iw,_affH,8,'rgba(14,10,24,.78)',false);
     const arr=getItemAffixes(it),rbSet=new Set(it.rebirthIndices||[]),lkSet=getLockedAffixSet(it),rowStep=32,hasBase=!!it.base,showUp=!mat&&canUp(it),nextIt=showUp?Object.assign({},it,{lv:(it.lv|0)+1}):null,totalRows=(hasBase?1:0)+arr.length;
-    if(!totalRows)txt('尚無詞條',ix+iw/2,py+196,11,'#9a90b8','center','#000',3);
-    else{const ssa=scrArea('smAffix',ix+2,py+126,iw-4,150,totalRows*rowStep+4);
+    if(!totalRows)txt('尚無詞條',ix+iw/2,py+122+_affH/2,11,'#9a90b8','center','#000',3);
+    else{const ssa=scrArea('smAffix',ix+2,py+126,iw-4,_affH-8,totalRows*rowStep+4);
       if(ssa._id!==it.id){ssa._id=it.id;ssa.s=ssa.tg=0}
       scrBegin(ssa);
       let rIdx=0;
@@ -4958,16 +5687,24 @@ function drawSmith(){
       arr.forEach((a,i)=>{const yy=py+128+(rIdx+i)*rowStep;if(!scrVis(ssa,yy,rowStep))return;const def=AFK[a[0]],on=SM.affixIndex===i&&mat&&mat.pot==='constant_jade',isRb=rbSet.has(i),isLk=lkSet.has(i),justRolled=SM.lastRegretIdx===i&&SM.lastRegretT&&performance.now()-SM.lastRegretT<1200;rb(ix+8,yy,iw-16,rowStep-4,6,on?'#4f4424':isLk?'#1b2f3d':isRb?'#3a1d28':'#241d32',on?'#ffe27a':isLk?'#6ee7ff':justRolled?'#9fffb0':isRb?'#ff6b6b':'#51466a');if(justRolled){const jp=1-(performance.now()-SM.lastRegretT)/1200;ctx.save();ctx.globalAlpha=jp*.35;ctx.fillStyle='#7dff9a';ctx.beginPath();ctx.roundRect(ix+8,yy,iw-16,rowStep-4,6);ctx.fill();ctx.restore()}const special=!!def?.[6],curV=special?a[1]:fv(a[0],iv(it,a[1],a[0])),nxtV=(!special&&nextIt)?fv(a[0],iv(nextIt,a[1],a[0])):curV,unit=def?.[5]||'',val=special?lvShow(a[0],clamp(Math.round(a[1]),1,10)):('+'+curV+unit),lxOff=isLk?34:16;if(isLk)txt('🔒',ix+16,yy+(rowStep-4)/2,10.5,'#7de8ff','left','#000',2);if(special){drawRpgGoldText(def?.[1]||a[0],ix+lxOff,yy+(rowStep-4)/2,10.5,'left');if(val)drawRpgGoldText(val,ix+iw-16,yy+(rowStep-4)/2,10.5,'right')}else{txt((def?.[1]||a[0]),ix+lxOff,yy+(rowStep-4)/2,10.5,isLk?'#a8ecff':isRb?'#ff8b8b':'#e8e2ff','left','#000',3);if(nxtV>curV){const nxTxt=' → +'+nxtV+unit;ctx.font=`700 10.5px ${FONT}`;const nw=ctx.measureText(nxTxt).width;txt(nxTxt,ix+iw-16,yy+(rowStep-4)/2,10.5,'#7dff9a','right','#000',3);txt(val,ix+iw-16-nw,yy+(rowStep-4)/2,10.5,isRb?'#ffb0b0':'#fff','right','#000',3)}else txt(val,ix+iw-16,yy+(rowStep-4)/2,10.5,isLk?'#d8f6ff':isRb?'#ffb0b0':'#fff','right','#000',3)}EQ.hits.push({x:ix+8,y:yy,w:iw-16,h:rowStep-4,f:()=>{SM.affixIndex=i;sfx('pot')}})});
       scrEnd(ssa);}
     // 寶石插槽列（依序敲入，不可單拔，僅支援全部摘除）
-    const sl_=itemDisplaySlot(it),gemY=py+286;
-    rb(ix,gemY,iw,52,7,'rgba(14,10,24,.78)','#46385e');
+    const sl_=itemDisplaySlot(it),gemY=_ornMx>0?py+248:py+286,gemH=_ornMx>0?48:52;
+    rb(ix,gemY,iw,gemH,7,'rgba(14,10,24,.78)','#46385e');
     txt(`插槽 ${it.gems.length}/${it.sockets}`,ix+10,gemY+15,10,'#ffe27a','left','#000',2);
-    for(let si=0;si<it.sockets;si++){const gx=ix+82+si*32,gy=gemY+6,g=it.gems[si];rb(gx,gy,28,28,5,'#211a30',g?(QC[g.q]||'#ffe27a'):'#57466f');if(g)drawItemArt({pot:'apoth_gem',gemType:g.gemType,q:g.q},gx+2,gy+2,24);else txt('◇',gx+14,gy+14,11,'#756c8d','center','#000',2)}
-    txt(it.gems.length?apothGemStatsText(it.gems[it.gems.length-1],sl_):'右側選寶石敲入（依序填入，僅能全部摘除）',ix+10,gemY+42,8.5,'#9fe8ff','left','#000',2);
-    // 2 顆輔助鍵：重鑄 / 一次全拔寶石（開孔改由右格敲入空心寶玉完成）
-    const bw2=(iw-6)/2,uy=py+344,rc=canUp(it)?reforgeCost(it):0;
-    sbtn(ix,uy,bw2,28,`重鑄 ${fmtN(rc)}G`,null,null,canUp(it)&&P.gold>=rc,()=>reforgeItem(it));
-    sbtn(ix+bw2+6,uy,bw2,28,it.gems.length?`摘除全部寶石 (${100*it.gems.length}G)`:'無鑲嵌寶石',null,null,it.gems.length>0&&(P.gold|0)>=100*it.gems.length,()=>unsocketAllGemsFromEquip(it));
-    if(mat){const mInfo=mat.pot==='apoth_gem'?'（'+apothGemStatsText(mat,sl_)+'）':mat.pot==='ench_book'?'（'+Object.entries(mat.ench||{}).filter(([,v])=>v>0).map(([k,v])=>(ENCH_LIST.find(x=>x.id===k)?.name||k)+' '+(ENCH_ROM[v]||v)).join('、')+'）':mat.pot==='constant_jade'?'（點選左側詞條鎖定）':mat.pot==='regretstone'?'（隨機重骰未鎖定詞條）':mat.pot==='regretstone_plus'?'（隨機重骰・可確認套用）':mat.pot==='transfer_jade'?(mat.storedAffix?('（將印上：'+fmtAffixLabel(it,mat.storedAffix)+'）'):'（將隨機取下 1 條未鎖定詞條）'):mat.pot==='ultimate_jade'?`（最大詞條上限 +1，目前 ${equipAffixCap(it)} 條）`:'';txt('預備敲入：'+itemDisplayName(mat)+mInfo,lx+lw/2,py+384,9.5,'#7dff9a','center','#000',2);}
+    for(let si=0;si<it.sockets;si++){const gx=ix+82+si*32,gy=gemY+4,g=it.gems[si];rb(gx,gy,28,28,5,'#211a30',g?(QC[g.q]||'#ffe27a'):'#57466f');if(g)drawItemArt({pot:'apoth_gem',gemType:g.gemType,q:g.q},gx+2,gy+2,24);else txt('◇',gx+14,gy+14,11,'#756c8d','center','#000',2)}
+    txt(it.gems.length?apothGemStatsText(it.gems[it.gems.length-1],sl_):'右側選寶石敲入（依序填入，僅能全部摘除）',ix+10,gemY+gemH-9,8.5,'#9fe8ff','left','#000',2);
+    if(_ornMx>0){
+      const tokY=py+300,oCol=ornateOutlineColor(it);
+      rb(ix,tokY,iw,46,7,'rgba(14,10,24,.78)',oCol||'#5a4674');
+      txt(`華麗信物 ${_ornTk.length}/${_ornMx}`,ix+10,tokY+14,10,'#ffd89a','left','#000',2);
+      for(let si=0;si<_ornMx;si++){const gx=ix+92+si*30,gy=tokY+4,tk=_ornTk[si];rb(gx,gy,26,26,5,'#211a30',tk?(tk.col||'#ffd45a'):'#57466f');if(tk)matIcon(tk.matId,gx+13,gy+13,18);else txt('✦',gx+13,gy+13,10,'#756c8d','center','#000',2)}
+      rb(ix+iw-28,tokY+6,18,18,4,oCol||'#000000','#fff');
+      txt(_ornTk.length?tokenSocketStatsText(_ornTk[_ornTk.length-1]):'右側選取怪物信物敲入（改變描邊顏色）',ix+10,tokY+37,8.5,'#ffd89a','left','#000',2);
+    }
+    // 2 顆輔助鍵：重鑄 / 一次全拔鑲嵌物（寶石＋華麗信物一併取下）
+    const bw2=(iw-6)/2,uy=_ornMx>0?py+350:py+344,uh=_ornMx>0?26:28,rc=canUp(it)?reforgeCost(it):0,_totSock=it.gems.length+_ornTk.length;
+    sbtn(ix,uy,bw2,uh,`重鑄 ${fmtN(rc)}G`,null,null,canUp(it)&&P.gold>=rc,()=>reforgeItem(it));
+    sbtn(ix+bw2+6,uy,bw2,uh,_totSock?`摘除全部鑲嵌物 (${100*_totSock}G)`:'無鑲嵌物',null,null,_totSock>0&&(P.gold|0)>=100*_totSock,()=>unsocketAllGemsFromEquip(it));
+    if(mat){const mInfo=isOrnateTokenMat(mat)?'（'+tokenSocketStatsText(mat)+'）':mat.pot==='apoth_gem'?'（'+apothGemStatsText(mat,sl_)+'）':mat.pot==='ench_book'?'（'+Object.entries(mat.ench||{}).filter(([,v])=>v>0).map(([k,v])=>(ENCH_LIST.find(x=>x.id===k)?.name||k)+' '+(ENCH_ROM[v]||v)).join('、')+'）':mat.pot==='constant_jade'?'（點選左側詞條鎖定）':mat.pot==='regretstone'?'（隨機重骰未鎖定詞條）':mat.pot==='regretstone_plus'?'（隨機重骰・可確認套用）':mat.pot==='transfer_jade'?(mat.storedAffix?('（將印上：'+fmtAffixLabel(it,mat.storedAffix)+'）'):'（將隨機取下 1 條未鎖定詞條）'):mat.pot==='ultimate_jade'?`（最大詞條上限 +1，目前 ${equipAffixCap(it)} 條）`:'';txt('預備敲入：'+itemDisplayName(mat)+mInfo,lx+lw/2,_ornMx>0?py+386:py+384,9.5,'#7dff9a','center','#000',2);}
   }
   const fy=py+ph-70,pw=Math.min(150,iw*.47);
   uiPill(ix,fy,pw,30,fmtG(P.gold),false);uiPill(ix,fy+36,pw,30,fmtN(P.gems),true);
@@ -4978,14 +5715,14 @@ function drawSmith(){
   uiClose(rx+rw-6,py+4,closeSmith);
   SMCATS.forEach((n,i)=>{const x=rx+18+i*96,on=SM.cat===i,cx=x+42,c=on?'#f4efff':'#8d84a6';txt(n,cx,py+56,13,c,'center');if(on){ctx.fillStyle='#ffe27a';ctx.fillRect(x+10,py+72,64,2)}EQ.hits.push({x,y:py+42,w:84,h:34,f:()=>{SM.cat=i;scrReset('smithBag')}})});
   ctx.fillStyle='rgba(106,90,144,.6)';ctx.fillRect(rx+12,py+76,rw-24,1);
-  const L=P.bag.filter(q=>{const isEq_=isEnchantableTarget(q),isMat_=!!(q&&SMITH_MAT_POTS.has(q.pot));if(SM.cat===1)return isEq_;if(SM.cat===2)return isMat_;return isEq_||isMat_}),Le=L.filter(isOn),Lr=L.filter(q=>!isOn(q)),LL=Le.concat(Lr),
+  const L=P.bag.filter(q=>{const isEq_=isEnchantableTarget(q)||isGolemPet(q),isMat_=!!(q&&(SMITH_MAT_POTS.has(q.pot)||isOrnateTokenMat(q)));if(SM.cat===1)return isEq_;if(SM.cat===2)return isMat_;return isEq_||isMat_});if(SM.cat!==1&&(P.stele||0)>0)L.push((SM.mat&&SM.mat._fromCounter)?SM.mat:{id:'_stele_counter',s:'tool',q:0,lv:1,af:[],pot:'stele',nm:'傳送石碑',n:P.stele,_fromCounter:true});const Le=L.filter(isOn),Lr=L.filter(q=>!isOn(q)),LL=Le.concat(Lr),
    cols=Math.max(1,Math.floor((rw-20)/62)),top=py+88,vh=Math.max(62,py+ph-52-top),sa=scrArea('smithBag',rx+4,top,rw-8,vh,Math.ceil(LL.length/cols)*62-6);
   const gx=rx+(rw-(cols*62-6))/2;
   scrBegin(sa);
-  LL.forEach((q,i)=>{const x=gx+(i%cols)*62,y=top+Math.floor(i/cols)*62;if(!scrVis(sa,y,56))return;const sel=q===it;tile(x,y,56,q,sel);if(q.q>=2)uiStar(x+46,y+46,7);if(canUp(q)&&P.gold>=upCost(q)&&P.gems>=upGem(q)){ctx.beginPath();ctx.arc(x+49,y+7,4.5,0,TAU);ctx.fillStyle='#e8403a';ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#fff';ctx.stroke()}if(isOn(q)){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';for(const[c,w]of[['#000',6],['#ffe27a',3.4]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x+12,y+28);ctx.lineTo(x+23,y+39);ctx.lineTo(x+44,y+15);ctx.stroke()}ctx.restore()}if(q===SM.mat){ctx.save();ctx.strokeStyle='#7fdcff';ctx.lineWidth=2.2;const c=56*.16;ctx.beginPath();ctx.moveTo(x+c,y);ctx.lineTo(x+56,y);ctx.lineTo(x+56,y+56-c);ctx.lineTo(x+56-c,y+56);ctx.lineTo(x,y+56);ctx.lineTo(x,y+c);ctx.closePath();ctx.stroke();ctx.restore()}scrHit(sa,x,y,56,56,{f:()=>{if(q.pot==='ench_book'){if(!SM.sel&&SM.mat&&SM.mat!==q&&SM.mat.pot==='ench_book')SM.sel=SM.mat;SM.mat=q}else if(SMITH_MAT_POTS.has(q.pot))SM.mat=q;else SM.sel=q;sfx('pot')}})});
+  LL.forEach((q,i)=>{const x=gx+(i%cols)*62,y=top+Math.floor(i/cols)*62;if(!scrVis(sa,y,56))return;const sel=q===it;tile(x,y,56,q,sel);if(q.q>=2)uiStar(x+46,y+46,7);if(canUp(q)&&P.gold>=upCost(q)&&P.gems>=upGem(q)){ctx.beginPath();ctx.arc(x+49,y+7,4.5,0,TAU);ctx.fillStyle='#e8403a';ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#fff';ctx.stroke()}if(isOn(q)){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';for(const[c,w]of[['#000',6],['#ffe27a',3.4]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x+12,y+28);ctx.lineTo(x+23,y+39);ctx.lineTo(x+44,y+15);ctx.stroke()}ctx.restore()}if(q===SM.mat){ctx.save();ctx.strokeStyle='#7fdcff';ctx.lineWidth=2.2;const c=56*.16;ctx.beginPath();ctx.moveTo(x+c,y);ctx.lineTo(x+56,y);ctx.lineTo(x+56,y+56-c);ctx.lineTo(x+56-c,y+56);ctx.lineTo(x,y+56);ctx.lineTo(x,y+c);ctx.closePath();ctx.stroke();ctx.restore()}scrHit(sa,x,y,56,56,{f:()=>{if(q.pot==='ench_book'){if(!SM.sel&&SM.mat&&SM.mat!==q&&SM.mat.pot==='ench_book')SM.sel=SM.mat;SM.mat=q}else if(SMITH_MAT_POTS.has(q.pot)||isOrnateTokenMat(q))SM.mat=q;else SM.sel=q;sfx('pot')}})});
   for(let i=LL.length;i<Math.ceil(LL.length/cols)*cols;i++){const x=gx+(i%cols)*62,y=top+Math.floor(i/cols)*62;if(scrVis(sa,y,56))rb(x,y,56,56,5,'#18131f','#2e2640')}
   scrEnd(sa);
-  if(!LL.length)txt('沒有可顯示的裝備',rx+rw/2,py+130,13,'#7a7098','center','#000',3);
+  if(!LL.length)txt('沒有可顯示的物品',rx+rw/2,py+130,13,'#7a7098','center','#000',3);
   const by=py+ph-46;ebtn(rx+16,by,118,34,SORTS[EQ.sort],()=>{EQ.sort=(EQ.sort+1)%3;sortBag()});txt(`${LL.length} 件`,rx+rw-20,by+17,15,'#fff','right','#000',3);
   txt('✓ = 裝備中',rx+150,by+17,12,'#ffe27a','left','#000',3);
   if(performance.now()<EQ.mt){const my=py+ph-110;rb(rx+rw/2-150,my,300,26,8,'rgba(0,0,0,.8)',false);txt(EQ.msg,rx+rw/2,my+13,13,'#ffe9a0','center','#000',4)}ctx.restore();shiftHits(_h1,_S.r);sideTab(_S,'裝備清單',closeSmith);
@@ -5223,8 +5960,31 @@ function openNpc(forceKind=null,forceEnt=null){const k=forceKind||nearKind(),def
 function openShop(force=false){if(state!=='play'||(!force&&!nearShop()))return;save();state='shop';EQ.dn=null;EQ.hits=[];atkPtr=null;J.id=null;for(const k in Keys)Keys[k]=false;SH.multi=false;SH.chk.clear();SH.pop=null;SH.pg=0;sfx('pot')}
 function closeShop(){state='play';EQ.dn=null;SH.pop=null;SH.chk.clear();save()}
 function invested(it){let g=0,m=0;for(let l=1;l<it.lv;l++){g+=50*l*l;m+=Math.ceil(l/2)}return[g,m]}
-const MAT_PRICE={stone:1,wood:1,coal:2,charcoal:3,copper:4,ironore:6,goldore:12,diamond:40,fang:3,hide:3,ice:4,iron:3,ironplate:12,kingfang:60,oathcrest:60,wolfpelt:60,infernoash:60,soulbone:60,paper:1,tpscroll:8,venomsac:80,stormcore:80,frostcore:80,magmacore:80,voidcore:80,ironingot:10,copperingot:7,goldingot:22,goldfrag:8};
-function sellVal(it){if(it.mat||itemDisplayCategory(it)==='material'){const id=it.mat||itemDisplayId(it);return{g:Math.max(1,Math.round((MAT_PRICE[id]||2)*Math.max(1,it.n|0))),m:0}}const[g,m]=invested(it),seed=String(it.id||itemDisplayId(it)||'item').split('').reduce((a,c)=>a+c.charCodeAt(0),0);return{g:Math.round(SELLB[it.q]*(itemDisplayIsWeapon(it)?1.5:1)+g*.5),m:Math.max(2+seed%4,SELLG[it.q]+Math.floor(m*.5))}}
+const MAT_PRICE={stone:1,wood:1,coal:2,charcoal:3,copper:4,ironore:6,goldore:12,diamond:40,fang:3,hide:3,ice:4,iron:3,ironplate:12,kingfang:60,oathcrest:60,wolfpelt:60,infernoash:60,soulbone:60,paper:1,tpscroll:8,venomsac:80,stormcore:80,frostcore:80,magmacore:80,voidcore:80,ironingot:10,copperingot:7,goldingot:22,goldfrag:8,fiber:2,petal:2,plantain:4,sapling:8,seed_plantain:3,wood_bowl:1,wild_herb_soup:25};
+const SHOP_GOODS=[
+  {id:'sapling',pot:'sapling',nm:'樹苗 ×5',batch:5,price:80,limit:500},
+  {id:'wood',mat:'wood',nm:'木材 ×10',batch:10,price:40,limit:500},
+  {id:'fiber',mat:'fiber',nm:'草纖維 ×10',batch:10,price:40,limit:500},
+  {id:'petal',mat:'petal',nm:'花瓣 ×10',batch:10,price:50,limit:500},
+  {id:'stone',mat:'stone',nm:'石礦 ×10',batch:10,price:40,limit:500}
+];
+function getShopDaily(){
+  const today=bankDayKey();
+  if(!P.shopDaily||P.shopDaily.day!==today)P.shopDaily={day:today,counts:{}};
+  if(!P.shopDaily.counts)P.shopDaily.counts={};
+  return P.shopDaily;
+}
+function sellVal(it){
+  const n=Math.max(1,it.n|0);
+  if(it.mat||itemDisplayCategory(it)==='material'){const id=it.mat||itemDisplayId(it);return{g:Math.max(1,Math.round((MAT_PRICE[id]||2)*n)),m:0}}
+  if(!itemDisplayIsEquipment(it)&&!isCollectible(it)&&itemDisplayCategory(it)!=='pet'){
+    const pid=it.pot||itemDisplayId(it);
+    const unitG=MAT_PRICE[pid]||Math.max(1,Math.round((SELLB[clamp(it.q|0,0,6)]||20)*0.25));
+    return{g:Math.max(1,unitG*n),m:0};
+  }
+  const[g,m]=invested(it),seed=String(it.id||itemDisplayId(it)||'item').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  return{g:Math.round(SELLB[it.q]*(itemDisplayIsWeapon(it)?1.5:1)+g*.5),m:Math.max(2+seed%4,SELLG[it.q]+Math.floor(m*.5))};
+}
 function sellItems(L){L=L.filter(q=>P.bag.includes(q)&&!isOn(q)&&!q.locked);if(!L.length)return eqMsg('請先選擇要出售的物品');const unseen=L.filter(q=>isCollectible(q)&&!(P.collectionSeen||[]).includes(itemDisplayId(q)));if(unseen.length&&!window.confirm('你選擇出售尚未存入紀念品展櫃的紀念品：'+unseen.map(itemDisplayName).join('、')+'。\n確定要永久出售嗎？'))return;let g=0,m=0;for(const q of L){const v=sellVal(q);g+=v.g;m+=v.m;removeBagItem(q,{recalc:false})}
   P.gold+=g;P.gems+=m;SH.chk.clear();SH.pop=null;sfx('coin');save();eqMsg(`出售 ${L.length} 件，獲得 ${fmtN(g)} 金幣`+(m?` ◆${m}`:''))}
 function drawShop(){
@@ -5232,12 +5992,28 @@ function drawShop(){
   for(const q of[...SH.chk])if(!P.bag.includes(q))SH.chk.delete(q);if(SH.pop&&!P.bag.includes(SH.pop))SH.pop=null;
   const lw=Math.max(240,Math.min(300,VW*.3)),lx=16,py=14,ph=VH-28,rx=lx+lw+14,rw=VW-rx-16,PNL=UI.panel;
   const _S=sideStep('shop',lx,lw,rx,rw,null);const _h0=EQ.hits.length;ctx.save();ctx.translate(_S.l,0);
-  /* left: shop (buy potions) */
+  /* left: shop (buy potions & daily goods) */
   uiFrame(lx,py,lw,ph);txt('商店',lx+lw/2,py+26,16,'#d9d1ea','center');
   txt('藥水',lx+34,py+58,14,'#fff','center','#000',3);ctx.fillStyle='#ffe27a';ctx.fillRect(lx+10,py+72,48,2);ctx.fillStyle='rgba(106,90,144,.6)';ctx.fillRect(lx+12,py+76,lw-24,1);
-  POTS.forEach((p,i)=>{const x=lx+20+i*72,y=py+90,sel=SH.pot===p.pot;tile(x,y,56,{pot:p.pot,n:p.pot==='hp'?P.hpPot:P.mpPot},sel);if(sel)rb(x-3,y-3,62,62,9,null,'#ffe27a');
-    coinI(x+10,y+72);txt(String(p.price),x+22,y+72,11,'#fff','left','#000',3);EQ.hits.push({x,y,w:56,h:70,f:()=>{SH.pot=p.pot}})});
-  txt('點選藥水後按「購買」',lx+lw/2,py+200,11,'#9a90b8','center','#000',3);
+  POTS.forEach((p,i)=>{const x=lx+20+i*72,y=py+86,sel=SH.pot===p.pot;tile(x,y,56,{pot:p.pot,n:p.pot==='hp'?P.hpPot:P.mpPot},sel);if(sel)rb(x-3,y-3,62,62,9,null,'#ffe27a');
+    coinI(x+10,y+70);txt(String(p.price),x+22,y+70,11,'#fff','left','#000',3);EQ.hits.push({x,y,w:56,h:70,f:()=>{SH.pot=p.pot}})});
+  txt('物資（每日各限 500）',lx+84,py+184,12.5,'#bfe8a8','center','#000',3);ctx.fillStyle='rgba(106,90,144,.6)';ctx.fillRect(lx+12,py+196,lw-24,1);
+  {const sd=getShopDaily(),gx=lx+14,gw=lw-28,gy0=py+204,rowH=42,maxBottom=py+ph-82;
+   SHOP_GOODS.forEach((sg,idx)=>{const ry_=gy0+idx*(rowH+5);if(ry_+rowH>maxBottom)return;
+     const used=sd.counts[sg.id]|0,rem=Math.max(0,sg.limit-used),canBuy=rem>=sg.batch&&P.gold>=sg.price;
+     rb(gx,ry_,gw,rowH,7,'rgba(18,14,30,.85)',canBuy?'#5e4f82':'#38304a');
+     tile(gx+5,ry_+5,32,sg.pot?{pot:sg.pot,n:sg.batch}:{mat:sg.mat,n:sg.batch},false);
+     txt(sg.nm,gx+44,ry_+15,12,'#fff','left','#000',2);
+     txt('剩 '+rem+'/'+sg.limit,gx+44,ry_+31,10,rem>0?'#9fe8ff':'#ff7a7a','left','#000',2);
+     sbtn(gx+gw-76,ry_+5,70,32,'買',sg.price,null,canBuy,()=>{
+       if(rem<sg.batch)return eqMsg('今日已達購買上限（'+sg.limit+'）');
+       if(P.gold<sg.price)return eqMsg('金幣不足');
+       const item=sg.pot?{id:uid(),s:'tool',q:0,lv:1,af:[],pot:sg.pot,nm:(POT_META[sg.pot]&&POT_META[sg.pot].name)||sg.pot,n:sg.batch}:normalizeItemData({mat:sg.mat,n:sg.batch});
+       if(!addBagItem(item))return eqMsg('背包與連通小車已滿');
+       P.gold-=sg.price;sd.counts[sg.id]=used+sg.batch;sfx('coin');save();eqMsg('購買 '+sg.nm);
+     });
+   });
+  }
   {const ix=lx+16,iw=lw-32,fy=py+ph-70,pw=Math.min(130,iw*.46),pp=POTS.find(p=>p.pot===SH.pot);
    rb(ix,fy,pw,28,14,'rgba(14,10,24,.8)',false);coinI(ix+16,fy+14);txt(fmtN(P.gold),ix+pw-12,fy+14,13,'#fff','right','#000',3);
    rb(ix,fy+36,pw,28,14,'rgba(14,10,24,.8)',false);gemI(ix+16,fy+50);txt(fmtN(P.gems),ix+pw-12,fy+50,13,'#fff','right','#000',3);
@@ -5246,9 +6022,10 @@ function drawShop(){
   /* right: inventory (sell) */
   uiFrame(rx,py,rw,ph);txt('背包',rx+rw/2,py+26,16,'#d9d1ea','center');
   uiClose(rx+rw-6,py+4,closeShop);
-  [...SMCATS,'素材'].forEach((n,i)=>{const x=rx+18+i*84,on=SH.cat===i;txt(n,x+34,py+58,14,on?'#fff':'#9a90b8','center','#000',3);if(on){ctx.fillStyle='#ffe27a';ctx.fillRect(x+6,py+72,56,2)}EQ.hits.push({x,y:py+42,w:68,h:34,f:()=>{SH.cat=i;scrReset('shopBag')}})});
+  const SH_CATS=['全部','武器','防具','材料','道具'],shCw=Math.min(82,Math.floor((rw-28)/SH_CATS.length));
+  SH_CATS.forEach((n,i)=>{const x=rx+14+i*shCw,on=SH.cat===i;txt(n,x+shCw/2,py+58,13.5,on?'#fff':'#9a90b8','center','#000',3);if(on){ctx.fillStyle='#ffe27a';ctx.fillRect(x+6,py+72,shCw-12,2)}EQ.hits.push({x,y:py+42,w:shCw,h:34,f:()=>{SH.cat=i;scrReset('shopBag')}})});
   ctx.fillStyle='rgba(106,90,144,.6)';ctx.fillRect(rx+12,py+76,rw-24,1);
-  const by=py+ph-62,L0=P.bag.filter(q=>{const mt=itemDisplayCategory(q)==='material';return SH.cat===4?mt:SH.cat===0?true:!mt&&(SH.cat===1)===(itemDisplaySlot(q)==='w')}),LL=L0.filter(isOn).concat(L0.filter(q=>!isOn(q))),
+  const by=py+ph-62,L0=P.bag.filter(q=>{if(SH.cat===0)return true;const isEq=itemDisplayIsEquipment(q),isW=isEq&&itemDisplaySlot(q)==='w',isMat=itemDisplayCategory(q)==='material';if(SH.cat===1)return isW;if(SH.cat===2)return isEq&&!isW;if(SH.cat===3)return isMat;return !isEq&&!isMat}),LL=L0.filter(isOn).concat(L0.filter(q=>!isOn(q))),
    cols=Math.max(1,Math.floor((rw-20)/62)),top=py+88,vh=Math.max(62,by-8-top),sa=scrArea('shopBag',rx+4,top,rw-8,vh,Math.ceil(LL.length/cols)*62-6),gx=rx+(rw-(cols*62-6))/2;
   scrBegin(sa);
   LL.forEach((q,i)=>{const x=gx+(i%cols)*62,y=top+Math.floor(i/cols)*62;if(!scrVis(sa,y,56))return;const ck=SH.chk.has(q);
@@ -5263,7 +6040,7 @@ function drawShop(){
     {const all=LL.filter(q=>!isOn(q)&&!q.locked),full=all.length>0&&all.every(q=>SH.chk.has(q));ebtn(rx+16,by+14,130,34,full?'取消全選':'全選',()=>{SH.chk.clear();if(!full)for(const q of all)SH.chk.add(q)})};ebtn(rx+154,by+14,60,34,'取消',()=>{SH.multi=false;SH.chk.clear()});
     sbtn(rx+rw-16-130,by,130,62,'出售',tg,tm>0?tm:null,SH.chk.size>0,()=>sellItems([...SH.chk]),true,true)}
   if(performance.now()<EQ.mt){const my=py+ph-120;rb(rx+rw/2-170,my,340,26,8,'rgba(0,0,0,.8)',false);txt(EQ.msg,rx+rw/2,my+13,13,'#ffe9a0','center','#000',4)}
-  ctx.restore();shiftHits(_h1,_S.r);sideTab(_S,'出售裝備',closeShop);
+  ctx.restore();shiftHits(_h1,_S.r);sideTab(_S,'出售物品',closeShop);
   if(SH.pop)drawPop(SH.pop,{shop:true,close:()=>{SH.pop=null}});
 }
 
@@ -5352,10 +6129,64 @@ function groundDropStackKey(it){
  if(it.mat&&MATK[it.mat])return 'mat|'+it.mat;
  return stackKey(it);
 }
-function dropItem(boss,x,y,q,mk,mobLevel){
+function bagFitQtyGlobal(it){
+ if(!it)return 0;if(isAdminBag())return Infinity;
+ const k=stackKey(it),lcs=typeof linkedCarts==='function'?linkedCarts():[];
+ if(!k){if(bagCount()<bagMax())return 1;return lcs.some(c=>(c.items||[]).length<cartCap(c))?1:0}
+ const sm=stackMax();let room=Math.max(0,bagMax()-bagCount())*sm;
+ for(const x of P.bag)if(x&&stackKey(x)===k)room+=Math.max(0,sm-Math.max(1,Math.floor(Number(x.n)||1)));
+ for(const c of lcs){const clim=containerStackMax(c),items=c.items||[];room+=Math.max(0,cartCap(c)-items.length)*clim;for(const x of items)if(x&&stackKey(x)===k)room+=Math.max(0,clim-Math.max(1,Math.floor(Number(x.n)||1)))}
+ return room;
+}
+function tryDirectPickupItem(it){
+ if(!it||typeof P==='undefined'||!P||(MPon&&mpRole==='guest'))return 0;
+ const fit=it.pot==='stele'?Infinity:bagFitQtyGlobal(it);
+ if(fit<=0)return 0;
+ const total=stackKey(it)?Math.max(1,Math.floor(Number(it.n)||1)):1;
+ const take=Math.min(total,fit);
+ if(take<=0)return 0;
+ if(it.mat)addMaterial(it.mat,take);
+ else if(it.pot==='stele')P.stele=(P.stele||0)+take;
+ else addBagItem(take>=total?it:stackClone(it,take));
+ if(typeof num==='function')num(P.x,P.y-24,'直拾 '+iname(it)+(take>1?' ×'+take:''),{col:'#72f2ff',sz:12});
+ sfx('level');saveSoft();
+ return take;
+}
+function spawnCoinOrDirect(c){
+ if((c.k==='gold'||c.k==='gem')&&(!c.ownerId||c.ownerId===mpId||c.ownerId==='local')&&!(MPon&&mpRole==='guest')&&typeof P!=='undefined'&&P&&P.st&&(P.st.directPickup|0)>0&&Math.random()<(P.st.directPickup|0)/100){
+  const add=Math.max(1,c.v|0);
+  if(c.k==='gold'){P.gold=(P.gold||0)+add;if(typeof num==='function')num(P.x,P.y-18,'+'+add+'G',{col:'#ffd45a',sz:12})}
+  else{P.gems=(P.gems||0)+add;if(typeof num==='function')num(P.x,P.y-18,'+'+add+' 寶石',{col:'#8fe8ff',sz:12})}
+  sfx('coin');return;
+ }
+ CO.push(c);
+}
+let _noGreedDrop=false;
+function dropItem(boss,x,y,q,mk,mobLevel,noGreed){
  const it=mk?mk():newItem(Math.random()<.3?'w':GS[rint(0,GS.length-1)],{q:boss?Math.max(2,wr(QW)):q});normalizeItemData(it);
  if(mobLevel!=null)it.lv=Math.max(it.lv||1,Math.min(30,1+Math.floor(Math.max(0,mobLevel-1)*.35)));
  if(x==null){x=P.x;y=P.y}
+ let _greedCopies=0;
+ if(!noGreed&&!_noGreedDrop&&typeof P!=='undefined'&&P&&P.st&&P.st.ultraGreed>0&&Math.random()<0.05){
+  if(stackKey(it))it.n=Math.max(1,Math.floor(Number(it.n)||1))*3;
+  else _greedCopies=2;
+  if(typeof num==='function')num(x,y-20,'貪心 ×3!',{col:'#ffd45a',sz:13});
+ }
+ if(!noGreed&&!_noGreedDrop&&!(MPon&&mpRole==='guest')&&typeof P!=='undefined'&&P&&P.st&&(P.st.directPickup|0)>0&&Math.random()<(P.st.directPickup|0)/100){
+  if(stackKey(it)){
+   const total=Math.max(1,Math.floor(Number(it.n)||1)),taken=tryDirectPickupItem(it);
+   if(taken>=total)return it;
+   if(taken>0)it.n=total-taken;
+  }else{
+   let remCopies=0;
+   for(let _dc=0;_dc<=_greedCopies;_dc++){
+    const _ci=_dc===0?it:Object.assign(clone_(it),{id:uid()});
+    if(tryDirectPickupItem(_ci)<=0)remCopies++;
+   }
+   if(remCopies===0)return it;
+   _greedCopies=remCopies-1;
+  }
+ }
  // Keep world-drop merging separate from player inventory stack bonuses. In multiplayer,
  // each drop retains its own network id/owner, so merging is intentionally server-safe.
  const key=!MPon?groundDropStackKey(it):null;
@@ -5377,19 +6208,22 @@ function dropItem(boss,x,y,q,mk,mobLevel){
   if(GI.length>150)GI.splice(0,GI.length-150);
   sfx('pot');return primary||it;
  }
- const a=rnd(0,TAU),sp=rnd(50,90);
- GI.push({gid:MPon?('it_'+mpId+'_'+Math.random().toString(36).slice(2,9)):undefined,it,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.6,t:0});
- if(GI.length>150)GI.shift();
+ for(let _gc=0;_gc<=_greedCopies;_gc++){
+  const _ci=_gc===0?it:Object.assign(clone_(it),{id:uid()});
+  const a=rnd(0,TAU),sp=rnd(50,90);
+  GI.push({gid:MPon?('it_'+mpId+'_'+Math.random().toString(36).slice(2,9)):undefined,it:_ci,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.6,t:0});
+ }
+ if(GI.length>150)GI.splice(0,GI.length-150);
  sfx('pot');return it
 }
-const POT_META={sapling:{name:'樹苗'},shovel:{name:'鏟子'},axe_wood:{name:'木斧'},axe_stone:{name:'石斧'},axe_copper:{name:'銅斧'},axe_iron:{name:'鐵斧'},axe_gold:{name:'金斧'},axe_diamond:{name:'鑽石斧'},pick_wood:{name:'木鎬'},pick_stone:{name:'石鎬'},pick_copper:{name:'銅鎬'},pick_iron:{name:'鐵鎬'},pick_gold:{name:'金鎬'},pick_diamond:{name:'鑽石鎬'},floor_grass:{name:'草坪地板'},floor_sand:{name:'沙地地板'},floor_snow:{name:'雪地地板'},floor_inferno:{name:'煉獄地板'},floor_nether:{name:'冥界地板'},floor_wood:{name:'木板地板'},floor_stone:{name:'石磚地板'},floor_brick:{name:'紅磚地板'},wall_stone:{name:'石牆'},wall_wood:{name:'木牆'},street_lamp:{name:'路燈'},arrow_wood:{name:'木製箭矢'},arrow_copper:{name:'銅製箭矢'},arrow_gold:{name:'金製箭矢'},arrow_diamond:{name:'鑽石箭矢'},storefurnace:{name:'熔爐'},storeenchant:{name:'附魔台'},herodotus_library:{name:'希羅多德圖書館'},shelf_wood:{name:'木製書櫃'},shelf_frost:{name:'寒霜書櫃'},shelf_inferno:{name:'煉獄書櫃'},shelf_nether:{name:'冥界書櫃'},arrow_normal:{name:'石製箭矢'},arrow_iron:{name:'鐵製箭矢'},arrow_frost:{name:'寒霜箭矢'},arrow_split:{name:'分裂箭矢'},arrow_explosive:{name:'爆炸箭矢'},collectible:{name:'紀念品'},tierboost:{name:'Tier Booster'},tierfragment:{name:'Tier Booster 碎片'},regretstone:{name:'後悔魔石'},regretstone_plus:{name:'非常後悔魔石'},phone:{name:'討伐電話'},storechest:{name:'箱子'},storecart:{name:'箱子小車'},cart_quiver:{name:'箭袋升級'},cart_link:{name:'連通模塊'},cart_naming:{name:'命名模板'},cart_expand_1:{name:'擴容升級 Ⅰ'},cart_expand_2:{name:'擴容升級 Ⅱ'},cart_expand_3:{name:'擴容升級 Ⅲ'},cart_expand_4:{name:'擴容升級 Ⅳ'},cart_expand_5:{name:'擴容升級 Ⅴ'},cart_stack_1:{name:'堆疊升級 Ⅰ'},cart_stack_2:{name:'堆疊升級 Ⅱ'},cart_stack_3:{name:'堆疊升級 Ⅲ'},cart_stack_4:{name:'堆疊升級 Ⅳ'},cart_stack_5:{name:'堆疊升級 Ⅴ'},stele:{name:'傳送石碑'},abundance_stele:{name:'豐饒石碑'},luanshan_stele:{name:'鸞山石碑'},berserk_stele:{name:'狂戰石碑'},storage_crystal:{name:'存物水晶'},plant_crystal:{name:'植木水晶'},chop_crystal:{name:'採集水晶'},attack_crystal:{name:'攻擊水晶'},transfer_crystal:{name:'傳遞水晶'},mana_stele:{name:'法力石碑'},energy_stele:{name:'儲能石碑'},selector_wand:{name:'選定法杖'},gravity_wand:{name:'重力法杖'},erase_wand:{name:'抹除法杖'},clone_wand:{name:'複製法杖'},blink_wand:{name:'傳送法杖'},hp:{name:'血藥水'},mp:{name:'魔藥水'},apoth_gem:{name:'鑲嵌寶石'},rebirth_jade:{name:'新生寶玉'},ascend_jade:{name:'脫胎寶玉'},hollow_jade:{name:'空心寶玉'},disenchant_jade:{name:'厭魔寶玉'},constant_jade:{name:'恆定寶玉'},transfer_jade:{name:'拓移寶玉'},ultimate_jade:{name:'極致寶玉'},book:{name:'書本'},ench_book:{name:'附魔書'}};
+const POT_META={sapling:{name:'樹苗'},shovel:{name:'鏟子'},hoe:{name:'鋤頭'},wood_bowl:{name:'木碗'},wild_herb_soup:{name:'野菜湯'},seed_plantain:{name:'車前草種籽'},axe_wood:{name:'木斧'},axe_stone:{name:'石斧'},axe_copper:{name:'銅斧'},axe_iron:{name:'鐵斧'},axe_gold:{name:'金斧'},axe_diamond:{name:'鑽石斧'},pick_wood:{name:'木鎬'},pick_stone:{name:'石鎬'},pick_copper:{name:'銅鎬'},pick_iron:{name:'鐵鎬'},pick_gold:{name:'金鎬'},pick_diamond:{name:'鑽石鎬'},floor_grass:{name:'草坪地板'},floor_sand:{name:'沙地地板'},floor_snow:{name:'雪地地板'},floor_inferno:{name:'煉獄地板'},floor_nether:{name:'冥界地板'},floor_wood:{name:'木板地板'},floor_stone:{name:'石磚地板'},floor_brick:{name:'紅磚地板'},wall_stone:{name:'石牆'},wall_wood:{name:'木牆'},street_lamp:{name:'路燈'},arrow_wood:{name:'木製箭矢'},arrow_copper:{name:'銅製箭矢'},arrow_gold:{name:'金製箭矢'},arrow_diamond:{name:'鑽石箭矢'},storefurnace:{name:'熔爐'},storeenchant:{name:'附魔台'},herodotus_library:{name:'希羅多德圖書館'},shelf_wood:{name:'木製書櫃'},shelf_frost:{name:'寒霜書櫃'},shelf_inferno:{name:'煉獄書櫃'},shelf_nether:{name:'冥界書櫃'},arrow_normal:{name:'石製箭矢'},arrow_iron:{name:'鐵製箭矢'},arrow_frost:{name:'寒霜箭矢'},arrow_split:{name:'分裂箭矢'},arrow_explosive:{name:'爆炸箭矢'},collectible:{name:'紀念品'},pet:{name:'隨從'},tierboost:{name:'Tier Booster'},tierfragment:{name:'Tier Booster 碎片'},regretstone:{name:'後悔魔石'},regretstone_plus:{name:'非常後悔魔石'},phone:{name:'討伐電話'},storechest:{name:'箱子'},storecart:{name:'箱子小車'},cart_quiver:{name:'箭袋升級'},cart_link:{name:'連通模塊'},cart_naming:{name:'命名模板'},cart_expand_1:{name:'擴容升級 Ⅰ'},cart_expand_2:{name:'擴容升級 Ⅱ'},cart_expand_3:{name:'擴容升級 Ⅲ'},cart_expand_4:{name:'擴容升級 Ⅳ'},cart_expand_5:{name:'擴容升級 Ⅴ'},cart_stack_1:{name:'堆疊升級 Ⅰ'},cart_stack_2:{name:'堆疊升級 Ⅱ'},cart_stack_3:{name:'堆疊升級 Ⅲ'},cart_stack_4:{name:'堆疊升級 Ⅳ'},cart_stack_5:{name:'堆疊升級 Ⅴ'},stele:{name:'傳送石碑'},abundance_stele:{name:'豐饒石碑'},luanshan_stele:{name:'鸞山石碑'},berserk_stele:{name:'狂戰石碑'},storage_crystal:{name:'存物水晶'},plant_crystal:{name:'植木水晶'},chop_crystal:{name:'採集水晶'},attack_crystal:{name:'攻擊水晶'},transfer_crystal:{name:'傳遞水晶'},mana_stele:{name:'法力石碑'},energy_stele:{name:'儲能石碑'},selector_wand:{name:'選定法杖'},gravity_wand:{name:'重力法杖'},erase_wand:{name:'抹除法杖'},clone_wand:{name:'複製法杖'},blink_wand:{name:'傳送法杖'},hp:{name:'血藥水'},mp:{name:'魔藥水'},apoth_gem:{name:'鑲嵌寶石'},rebirth_jade:{name:'新生寶玉'},ascend_jade:{name:'脫胎寶玉'},hollow_jade:{name:'空心寶玉'},disenchant_jade:{name:'厭魔寶玉'},constant_jade:{name:'恆定寶玉'},transfer_jade:{name:'拓移寶玉'},ultimate_jade:{name:'極致寶玉'},book:{name:'書本'},ench_book:{name:'附魔書'}};
 function potName(pot,fallback='物品'){return (ITEM_DEFINITIONS.pots[pot]&&ITEM_DEFINITIONS.pots[pot].name)||fallback}
 function normalizePotName(it){if(it&&it.pot==='apoth_gem'){const def=APOTH_GEMS[it.gemType];if(def){setItemDisplayName(it,def.name);if(!it.gemStats)it.gemStats=def.stats(clamp(it.q|0,0,5))}return it}if(it&&it.pot&&POT_META[it.pot])setItemDisplayName(it,POT_META[it.pot].name);return it}
-const STACKABLE_POTS=new Set(['book','sapling','floor_grass','floor_sand','floor_snow','floor_inferno','floor_nether','floor_wood','floor_stone','floor_brick','abundance_stele','luanshan_stele','berserk_stele','storage_crystal','plant_crystal','chop_crystal','attack_crystal','transfer_crystal','mana_stele','energy_stele','wall_stone','wall_wood','street_lamp','arrow_wood','arrow_copper','arrow_gold','arrow_diamond','storefurnace','storeenchant','herodotus_library','shelf_wood','shelf_frost','shelf_inferno','shelf_nether','arrow_normal','arrow_iron','arrow_frost','arrow_split','arrow_explosive','tierboost','tierfragment','regretstone','regretstone_plus','rebirth_jade','ascend_jade','hollow_jade','rebirth_jade','ascend_jade','hollow_jade','disenchant_jade','constant_jade','transfer_jade','ultimate_jade','phone','storechest','storecart']);
+const STACKABLE_POTS=new Set(['book','sapling','wood_bowl','wild_herb_soup','seed_plantain','floor_grass','floor_sand','floor_snow','floor_inferno','floor_nether','floor_wood','floor_stone','floor_brick','abundance_stele','luanshan_stele','berserk_stele','storage_crystal','plant_crystal','chop_crystal','attack_crystal','transfer_crystal','mana_stele','energy_stele','wall_stone','wall_wood','street_lamp','arrow_wood','arrow_copper','arrow_gold','arrow_diamond','storefurnace','storeenchant','herodotus_library','shelf_wood','shelf_frost','shelf_inferno','shelf_nether','arrow_normal','arrow_iron','arrow_frost','arrow_split','arrow_explosive','tierboost','tierfragment','regretstone','regretstone_plus','rebirth_jade','ascend_jade','hollow_jade','rebirth_jade','ascend_jade','hollow_jade','disenchant_jade','constant_jade','transfer_jade','ultimate_jade','phone','storechest','storecart']);
 const ITEM_STACK_LIMIT=67;
 // World piles have their own fixed cap; collection bonuses affect only the owning player's bag.
 const GROUND_ITEM_STACK_LIMIT=Infinity;
-function stackKey(it){if(!it)return null;const d=itemDisplayData(it);if(d.category==='material')return 'mat|'+d.id;if(it.s!=='tool'||!it.pot||it.pot==='collectible'||!STACKABLE_POTS.has(it.pot))return null;if(it.pot==='transfer_jade'&&it.storedAffix)return null;return [it.pot,it.q|0].join('|')}
+function stackKey(it){if(!it)return null;const d=itemDisplayData(it);if(d.category==='material')return 'mat|'+d.id;if(it.s!=='tool'||!it.pot||it.pot==='collectible'||it.pot==='pet'||!STACKABLE_POTS.has(it.pot))return null;if(it.pot==='transfer_jade'&&it.storedAffix)return null;return [it.pot,it.q|0].join('|')}
 const isAdminBag=()=>!!(typeof P!=='undefined'&&P&&(P.isAdmin||(typeof curC!=='undefined'&&curC&&curC.name==='rzst0447')));
 function stackMax(){if(isAdminBag())return 999999999;let b=0;if(typeof P!=='undefined'&&P&&Array.isArray(P.collection))for(const it of P.collection){const h=it&&collectionEffectHandler(it);if(h&&h.stackBonus)b+=h.stackBonus(it,collectionEffectParams(it))}return ITEM_STACK_LIMIT+Math.max(0,b)}
 function stackLimit(it){return stackKey(it)?stackMax():1}
@@ -5495,23 +6329,23 @@ function consumeBagItem(it,amount=1){if(!P||!Array.isArray(P.bag)||!P.bag.includ
 function moveBagItem(it,target){if(!Array.isArray(target)||!P.bag.includes(it)||target.includes(it))return false;if(!removeBagItem(it,{recalc:false}))return false;target.push(it);return true}
 function moveItemToBag(it,source){if(!it||!Array.isArray(source)||!source.includes(it)||P.bag.includes(it))return false;source.splice(source.indexOf(it),1);addBagItem(it);return true}
 /* ---------- materials (dropped by monsters, spent at the workbench) ---------- */
-const MATS=[{id:'stone',n:'石礦',c:'#aaa79c'},{id:'coal',n:'煤礦',c:'#555b64'},{id:'copper',n:'銅礦',c:'#c77d4c'},{id:'ironore',n:'鐵礦',c:'#b8c4ce'},{id:'fang',n:'哥布林牙',c:'#efe6b4'},{id:'hide',n:'野豬皮',c:'#b9814a'},{id:'ice',n:'冰晶',c:'#8fe8ff'},{id:'iron',n:'鐵碎片',c:'#b4bdc9'},{id:'ironplate',n:'鐵片',c:'#d8e0e8'},{id:'kingfang',n:'哥布林王之牙',c:'#f4d879'},{id:'oathcrest',n:'聖騎士徽記',c:'#ffe68a'},{id:'wolfpelt',n:'霜狼毛皮',c:'#bfefff'},{id:'infernoash',n:'煉獄餘燼',c:'#ff9252'},{id:'soulbone',n:'冥界碎骨',c:'#cbb0ff'},{id:'wood',n:'木材',c:'#b77a42'},{id:'paper',n:'紙張',c:'#efe6c8'},{id:'tpscroll',n:'傳送捲軸',c:'#e2c27e'},{id:'venomsac',n:'劇毒王囊',c:'#9be05a'},{id:'stormcore',n:'雷霆核心',c:'#ffe66a'},{id:'frostcore',n:'永凍核心',c:'#9fe8ff'},{id:'magmacore',n:'熔岩核心',c:'#ff7a3a'},{id:'voidcore',n:'虛空核心',c:'#b57aff'},{id:'goldore',n:'金礦',c:'#f2c230'},{id:'diamond',n:'鑽石',c:'#6ae8f0'},{id:'ironingot',n:'鐵錠',c:'#d0d8e0'},{id:'copperingot',n:'銅錠',c:'#d98c58'},{id:'goldingot',n:'金錠',c:'#ffd23a'},{id:'charcoal',n:'木炭',c:'#3a3a42'},{id:'fiber',n:'草纖維',c:'#7bd45a'},{id:'petal',n:'花瓣',c:'#ff9ac8'},{id:'rope',n:'麻繩',c:'#c8a060'},{id:'goldfrag',n:'黃金碎片',c:'#ffd24a'},{id:'gem_dust',n:'寶石粉末',c:'#9ef0ff'},...Object.values(MONSTER_TRAITS).map(t=>({id:'token_'+t.id,n:t.name+'信物',c:t.col}))],MATK={};MATS.forEach(m=>MATK[m.id]=m);const MATERIAL_DEFINITIONS=Object.freeze(Object.fromEntries(MATS.map(m=>[m.id,Object.freeze({id:m.id,name:m.n,color:m.c,components:Object.freeze({itemKind:'material',materialId:m.id,storage:'player backpack item stack',stackable:true,maxStack:67})})])));const MATERIAL_CATALOG=Object.freeze(Object.fromEntries(MATS.map(m=>[m.id,Object.freeze({...m,components:MATERIAL_DEFINITIONS[m.id].components})])));/* ITEM_CATALOG was an unused duplicate of MATS/POT_META/collectible definitions; the canonical GAME_DATA registry replaces it. */
+const MATS=[{id:'stone',n:'石礦',c:'#aaa79c'},{id:'coal',n:'煤礦',c:'#555b64'},{id:'copper',n:'銅礦',c:'#c77d4c'},{id:'ironore',n:'鐵礦',c:'#b8c4ce'},{id:'fang',n:'哥布林牙',c:'#efe6b4'},{id:'hide',n:'野豬皮',c:'#b9814a'},{id:'ice',n:'冰晶',c:'#8fe8ff'},{id:'iron',n:'鐵碎片',c:'#b4bdc9'},{id:'ironplate',n:'鐵片',c:'#d8e0e8'},{id:'kingfang',n:'哥布林王之牙',c:'#f4d879'},{id:'oathcrest',n:'聖騎士徽記',c:'#ffe68a'},{id:'wolfpelt',n:'霜狼毛皮',c:'#bfefff'},{id:'infernoash',n:'煉獄餘燼',c:'#ff9252'},{id:'soulbone',n:'冥界碎骨',c:'#cbb0ff'},{id:'wood',n:'木材',c:'#b77a42'},{id:'paper',n:'紙張',c:'#efe6c8'},{id:'tpscroll',n:'傳送捲軸',c:'#e2c27e'},{id:'venomsac',n:'劇毒王囊',c:'#9be05a'},{id:'stormcore',n:'雷霆核心',c:'#ffe66a'},{id:'frostcore',n:'永凍核心',c:'#9fe8ff'},{id:'magmacore',n:'熔岩核心',c:'#ff7a3a'},{id:'voidcore',n:'虛空核心',c:'#b57aff'},{id:'goldore',n:'金礦',c:'#f2c230'},{id:'diamond',n:'鑽石',c:'#6ae8f0'},{id:'ironingot',n:'鐵錠',c:'#d0d8e0'},{id:'copperingot',n:'銅錠',c:'#d98c58'},{id:'goldingot',n:'金錠',c:'#ffd23a'},{id:'charcoal',n:'木炭',c:'#3a3a42'},{id:'fiber',n:'草纖維',c:'#7bd45a'},{id:'petal',n:'花瓣',c:'#ff9ac8'},{id:'rope',n:'麻繩',c:'#c8a060'},{id:'goldfrag',n:'黃金碎片',c:'#ffd24a'},{id:'gem_dust',n:'寶石粉末',c:'#9ef0ff'},{id:'plantain',n:'車前草',c:'#58c964'},{id:'golem_split_remnant',n:'魔象的分裂殘次',c:'#9ef08a'},...Object.values(MONSTER_TRAITS).map(t=>({id:'token_'+t.id,n:t.name+'信物',c:t.col}))],MATK={};MATS.forEach(m=>MATK[m.id]=m);const MATERIAL_DEFINITIONS=Object.freeze(Object.fromEntries(MATS.map(m=>[m.id,Object.freeze({id:m.id,name:m.n,color:m.c,components:Object.freeze({itemKind:'material',materialId:m.id,storage:'player backpack item stack',stackable:true,maxStack:67})})])));const MATERIAL_CATALOG=Object.freeze(Object.fromEntries(MATS.map(m=>[m.id,Object.freeze({...m,components:MATERIAL_DEFINITIONS[m.id].components})])));/* ITEM_CATALOG was an unused duplicate of MATS/POT_META/collectible definitions; the canonical GAME_DATA registry replaces it. */
 /* ---------- Hypixel-style resource Collections (separate from collectible showcase) ---------- */
 /* Collection 只記錄可直接取得的原始資源；熔煉品、工作臺產物及其他合成品不建立 Collection。 */
 const RESOURCE_COLLECTION_IDS=Object.freeze([
- 'wood','stone','coal','copper','ironore','goldore','diamond','ice','fiber','petal',
+ 'wood','stone','coal','copper','ironore','goldore','diamond','ice','fiber','petal','plantain',
  'fang','hide','iron',
  'kingfang','oathcrest','wolfpelt','infernoash','soulbone','venomsac','stormcore','frostcore','magmacore','voidcore'
 ]);
 const RESOURCE_COLLECTION_GROUPS=Object.freeze({
   all:{name:'全部',ids:RESOURCE_COLLECTION_IDS},
-  gather:{name:'採集',ids:['wood','stone','coal','copper','ironore','goldore','diamond','ice','fiber','petal']},
+  gather:{name:'採集',ids:['wood','stone','coal','copper','ironore','goldore','diamond','ice','fiber','petal','plantain']},
   hunt:{name:'狩獵',ids:['fang','hide','iron']},
   slayer:{name:'討伐',ids:['kingfang','oathcrest','wolfpelt','infernoash','soulbone','venomsac','stormcore','frostcore','magmacore','voidcore']}
 });
 const RESOURCE_COLLECTION_THRESHOLDS=Object.freeze([10,25,50,100,175,275,425,650,950,1400]);
 const RESOURCE_COLLECTION_SCALE=Object.freeze({
-  wood:1,stone:1,coal:.9,copper:.85,ironore:.8,goldore:.55,diamond:.32,ice:.85,fiber:1,petal:.9,
+  wood:1,stone:1,coal:.9,copper:.85,ironore:.8,goldore:.55,diamond:.32,ice:.85,fiber:1,petal:.9,plantain:.9,
   fang:.7,hide:.7,iron:.75,kingfang:.12,oathcrest:.12,wolfpelt:.12,infernoash:.12,soulbone:.12,venomsac:.12,stormcore:.1,
   frostcore:.1,magmacore:.1,voidcore:.08
 });
@@ -5526,15 +6360,22 @@ const ITEM_DATA_VERSION=18;
 const ITEM_DEFINITIONS=Object.freeze({
   equipment:Object.freeze(Object.fromEntries(['w','ear','helm','neck','chest','glove','boots','ring'].map(slot=>[slot,Object.freeze({slot,display:Object.freeze({category:'equipment',icon:slot}),components:Object.freeze({itemKind:'equipment',slot,rarity:'dynamic',upgradeable:true})})]))),
   materials:MATERIAL_DEFINITIONS,
-  pots:Object.freeze(Object.fromEntries(Object.entries(POT_META).map(([id,v])=>[id,Object.freeze({name:v.name,display:Object.freeze({category:id.startsWith('arrow_')?'ammunition':id==='collectible'?'collectible':id==='hp'||id==='mp'?'potion':id==='stele'?'utility':'item',icon:id}),components:Object.freeze({itemKind:'consumable',consumableId:id,category:id.startsWith('arrow_')?'ammunition':id==='collectible'?'collectible':id==='hp'||id==='mp'?'potion':id==='stele'?'utility':'item',description:({arrow_split:'傷害減半，命中敵人後分裂；追蹤效果也減半。',arrow_frost:'傷害降低 25%，命中後造成寒霜緩速。',arrow_explosive:'範圍爆炸，中心傷害為普通攻擊的 95%。',arrow_wood:'木製箭矢，傷害 ×0.8。只能開採石礦、煤礦。',arrow_normal:'基礎石製箭矢，傷害 ×1.0。可開採至銅礦、鐵礦。',arrow_copper:'銅製箭矢，傷害 ×1.15。開採等級與石製箭矢相同。',arrow_iron:'鐵製箭矢，傷害 ×1.3。可開採金礦。',arrow_gold:'金製箭矢，傷害 ×1.5。可開採鑽石礦。',arrow_diamond:'鑽石箭矢，傷害 ×1.8，目前最強的材質箭矢。',storefurnace:'可放置的熔爐：放入礦物與燃料（木材／煤礦／木炭）即可熔煉。手持並按攻擊鍵放置。',storechest:'放在地上的儲物箱（27 格），同一世界的所有玩家都能開啟。手持並按攻擊鍵放置。',storecart:'放出後會像寵物一樣跟著你的隨身儲物小車（27 格），切換存檔也會跟隨；每位玩家最多 3 台，不會互相重疊。手持並按攻擊鍵放出。',cart_quiver:'小車模塊：裝上後，玩家射箭時也會自動消耗這台小車內的箭矢。每台小車限裝 1 個箭袋升級。',cart_link:'小車模塊（僅限箱子小車）：裝上後，小車儲存的物品會與背包連通並在背包介面以青藍底色區分，堆疊不共用；存物時若小車有未滿同類堆疊或背包已滿會直接存入小車，背包內同類雜物也會自動補進小車。每台小車限裝 1 個。',cart_naming:'小車模塊：裝上後可輸入名稱，名稱會顯示在小車上方。取下模板時名稱也會清除。',cart_expand_1:'小車模塊：裝上後這台小車增加 8 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅱ。',cart_expand_2:'小車模塊：裝上後這台小車增加 24 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅲ。',cart_expand_3:'小車模塊：裝上後這台小車增加 48 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅳ。',cart_expand_4:'小車模塊：裝上後這台小車增加 80 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅴ。',cart_expand_5:'小車模塊：裝上後這台小車增加 120 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。這是最高階的擴容升級。',sapling:'樹苗：擊倒樹木機率掉落，不可合成。放進快捷欄點擊草坪、泥土或雪地種下後，約 5 分鐘會逐漸長成大樹。',shovel:'鏟子：放進快捷欄後點擊地面，即可鏟起草坪、雪地、沙地等地形地板並回收。',axe_wood:'木斧：砍樹傷害 5（攻速 0.42s），亦可拆卸場上建築與樹苗。',axe_stone:'石斧：砍樹傷害 9（攻速 0.35s），亦可拆卸場上建築與樹苗。',axe_copper:'銅斧：砍樹傷害 14（攻速 0.28s），亦可拆卸場上建築與樹苗。',axe_iron:'鐵斧：砍樹傷害 21（攻速 0.22s），亦可拆卸場上建築與樹苗。',axe_gold:'金斧：砍樹傷害 30（攻速 0.17s），亦可拆卸場上建築與樹苗。',axe_diamond:'鑽石斧：砍樹傷害 42（攻速 0.13s），目前最快伐木工具。',pick_wood:'木鎬：可採集石礦／煤礦（傷害 5、0.42s），亦可拆卸場上建築。',pick_stone:'石鎬：可採集至銅礦／鐵礦（傷害 9、0.35s），亦可拆卸場上建築。',pick_copper:'銅鎬：快速採集銅礦／鐵礦（傷害 14、0.28s），亦可拆卸場上建築。',pick_iron:'鐵鎬：可採集至金礦（傷害 21、0.22s），亦可拆卸場上建築。',pick_gold:'金鎬：可採集至鑽石礦（傷害 30、0.17s），亦可拆卸場上建築。',pick_diamond:'鑽石鎬：全礦脈皆可開採（傷害 42、0.13s），目前最強採礦工具。',apoth_gem:'鑲嵌寶石：每顆擁有獨立名稱、外觀切面與固定數值，於鐵匠鋪敲入裝備插槽中即可生效。',rebirth_jade:'新生寶玉：於鐵匠鋪敲入裝備，賦予 1 條全新隨機詞條（每件裝備最多 3 條；新生詞條以紅字標示）。',ascend_jade:'脫胎寶玉：於鐵匠鋪敲入裝備，隨機補齊 1 條該裝備尚未滿額的原生詞條。',hollow_jade:'空心寶玉：於鐵匠鋪敲入裝備，為該裝備額外開出 1 個寶石插槽（每件裝備最多額外 +2 格）。',disenchant_jade:'厭魔寶玉：於鐵匠鋪敲入已附魔裝備，清除該裝備上的所有附魔。',transfer_jade:'拓移寶玉：未帶詞條時於鐵匠鋪敲上裝備，可隨機取下 1 條詞條並儲存在寶玉上（帶有詞條時不可堆疊）；再敲上目標裝備則可印上該詞條，若無空位則無法印上且不損耗寶玉。',ultimate_jade:'極致寶玉：於鐵匠鋪敲入裝備，可增加該裝備的最大詞條數量上限 +1（每件裝備最多 +2 個）。',tierboost:'Tier Booster：於鐵匠鋪敲入裝備或特定紀念品，將其品質提升 1 階（每件限用 1 次）。',tierfragment:'Tier Booster 碎片：集齊 4 個可在工作臺合成 1 個 Tier Booster。',regretstone:'後悔魔石：於鐵匠鋪選定詞條後敲入，隨機刷新該條詞條的種類與數值。',regretstone_plus:'非常後悔魔石：於鐵匠鋪選定詞條後敲入，保留詞條種類並重新骰出較高數值。',storeenchant:'附魔台：可放置於地面，周圍擺放強化書櫃可提升永恆等級以解鎖高階附魔。手持並按攻擊鍵放置。',shelf_wood:'木製書櫃：放置於自製附魔台周圍可 +3 永恆（上限 15）。',shelf_frost:'寒霜書櫃：放置於自製附魔台周圍可 +6 永恆（上限 30）、+5% 奧秘。',shelf_inferno:'煉獄書櫃：放置於自製附魔台周圍可 +10 永恆（上限 45）、+8% 量子。',shelf_nether:'冥界書櫃：放置於自製附魔台周圍可 +15 永恆（上限 60）、+12% 奧秘、+5% 量子。',phone:'討伐電話：放進快捷欄使用，可隨時開啟討伐與懸賞面板。',stele:'傳送石碑：可放置於世界各處作為傳送據點。',abundance_stele:'豐饒石碑：佈滿藤蔓的綠色石碑，展開半徑 5 格法陣（基礎樹苗 ×2、恢復 I）。可用選定法杖接法力源，依每秒消耗最高 8/16/24/32/40 法力提升 1～5 階功率，強化恢復等級與植物生長速度。',storage_crystal:'存物水晶：放置後消耗自身儲備能量（每次 2 點），自動將半徑 3 格內的地上掉落物傳送至綁定容器（最遠 12 格）。',plant_crystal:'植木水晶：放置後消耗自身儲備能量（每次 20 點），每 5 秒從綁定箱子內拿取樹苗，自動種植於半徑 2 格內的可種植地面（最遠連結 12 格）。',chop_crystal:'採集水晶：放置後消耗自身儲備能量（每次 15 點），自動採集半徑 3 格內的資源；放入斧頭或鎬子可專採對應資源並套用附魔。',attack_crystal:'攻擊水晶：放入弓箭並用選定法杖綁定箭矢箱後，復刻玩家射擊方式主動攻擊範圍內怪物與城堡刷怪建築（基礎消耗 10 法力/發；可用選定法杖右鍵調檔位）。',transfer_crystal:'傳遞水晶：可設定指定物品或清單，將符合條件的物品從選定輸入容器（箱子）傳送到選定輸出容器（箱子），每次消耗 2 法力（最遠連結 12 格）。',mana_stele:'法力石碑：消耗木製物品作為燃料產生法力（上限 200、充能 +8/秒）。可用選定法杖綁定箱子作為燃料來源，並輸出能量至儲能石碑或水晶。',energy_stele:'儲能石碑：可接收多個法力石碑的能量並大量儲存（上限 5000），再集中作為水晶的能量輸入源（最遠連結 12 格）。',selector_wand:'選定法杖：水晶科技專用綁定工具。手持點擊水晶或法力石碑後，再點擊目標容器（輸出）或法力石碑（輸入）即可建立連結（最遠 12 格）。',gravity_wand:'開發人員專用：手持並按住滑鼠左鍵可直接抓起游標指著的生物並自由拖曳移動，放開時可帶出拋擲動量。',erase_wand:'開發人員專用：點擊直接抹除游標指著的生物（或清除游標周圍 140px 內的敵方彈幕）。',clone_wand:'開發人員專用：點擊複製游標指著的生物，保留其精英／詞綴設定。',blink_wand:'開發人員專用：點擊瞬間將角色傳送至游標所在的世界座標。',wall_stone:'石牆：堅固的石磚牆體，可阻擋敵我雙方移動與遠程攻擊（用鎬子可快速拆卸）。',wall_wood:'木牆：厚實的木柵牆體，可阻擋敵我雙方移動與遠程攻擊（用斧頭可快速拆卸）。',hp:'血藥水：快捷欄使用後立即回復生命值。',mp:'魔藥水：快捷欄使用後立即回復法力值。',book:'書本：可放入附魔台進行隨機附魔並製成附魔書。',ench_book:'附魔書：於鐵匠鋪敲入裝備，將書中的附魔轉移或同階合併升級；兩本附魔書亦可互相合併。'})[id]||'',stackable:STACKABLE_POTS.has(id),maxStack:STACKABLE_POTS.has(id)?67:1})})]))),
+  pots:Object.freeze(Object.fromEntries(Object.entries(POT_META).map(([id,v])=>[id,Object.freeze({name:v.name,display:Object.freeze({category:id.startsWith('arrow_')?'ammunition':id==='collectible'?'collectible':id==='hp'||id==='mp'?'potion':id==='stele'?'utility':'item',icon:id}),components:Object.freeze({itemKind:'consumable',consumableId:id,category:id.startsWith('arrow_')?'ammunition':id==='collectible'?'collectible':id==='hp'||id==='mp'?'potion':id==='stele'?'utility':'item',description:({arrow_split:'傷害減半，命中敵人後分裂；追蹤效果也減半。',arrow_frost:'傷害降低 25%，命中後造成寒霜緩速。',arrow_explosive:'範圍爆炸，中心傷害為普通攻擊的 95%。',arrow_wood:'木製箭矢，傷害 ×0.8。只能開採石礦、煤礦。',arrow_normal:'基礎石製箭矢，傷害 ×1.0。可開採至銅礦、鐵礦。',arrow_copper:'銅製箭矢，傷害 ×1.15。開採等級與石製箭矢相同。',arrow_iron:'鐵製箭矢，傷害 ×1.3。可開採金礦。',arrow_gold:'金製箭矢，傷害 ×1.5。可開採鑽石礦。',arrow_diamond:'鑽石箭矢，傷害 ×1.8，目前最強的材質箭矢。',storefurnace:'可放置的熔爐：放入礦物與燃料（木材／煤礦／木炭）即可熔煉。手持並按攻擊鍵放置。',storechest:'放在地上的儲物箱（27 格），同一世界的所有玩家都能開啟。手持並按攻擊鍵放置。',storecart:'放出後會像寵物一樣跟著你的隨身儲物小車（27 格），切換存檔也會跟隨；每位玩家最多 3 台，不會互相重疊。手持並按攻擊鍵放出。',cart_quiver:'小車模塊：裝上後，玩家射箭時也會自動消耗這台小車內的箭矢。每台小車限裝 1 個箭袋升級。',cart_link:'小車模塊（僅限箱子小車）：裝上後，小車儲存的物品會與背包連通並在背包介面以青藍底色區分，堆疊不共用；存物時若小車有未滿同類堆疊或背包已滿會直接存入小車，背包內同類雜物也會自動補進小車。每台小車限裝 1 個。',cart_naming:'小車模塊：裝上後可輸入名稱，名稱會顯示在小車上方。取下模板時名稱也會清除。',cart_expand_1:'小車模塊：裝上後這台小車增加 8 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅱ。',cart_expand_2:'小車模塊：裝上後這台小車增加 24 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅲ。',cart_expand_3:'小車模塊：裝上後這台小車增加 48 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅳ。',cart_expand_4:'小車模塊：裝上後這台小車增加 80 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。4 個可在工作臺合成 1 個擴容升級 Ⅴ。',cart_expand_5:'小車模塊：裝上後這台小車增加 120 格容量。每台小車最多裝 2 個擴容升級，裝滿時可用更高階的替換較低階的。取下時，若已用格數超過取下後的容量，必須先清空。這是最高階的擴容升級。',sapling:'樹苗：擊倒樹木機率掉落，不可合成。放進快捷欄點擊草坪、泥土或雪地種下後，約 5 分鐘會逐漸長成大樹。',shovel:'鏟子：放進快捷欄後點擊地面，即可鏟起草坪、雪地、沙地等地形地板並回收。',axe_wood:'木斧：砍樹傷害 5（攻速 0.42s），亦可拆卸場上建築與樹苗。',axe_stone:'石斧：砍樹傷害 9（攻速 0.35s），亦可拆卸場上建築與樹苗。',axe_copper:'銅斧：砍樹傷害 14（攻速 0.28s），亦可拆卸場上建築與樹苗。',axe_iron:'鐵斧：砍樹傷害 21（攻速 0.22s），亦可拆卸場上建築與樹苗。',axe_gold:'金斧：砍樹傷害 30（攻速 0.17s），亦可拆卸場上建築與樹苗。',axe_diamond:'鑽石斧：砍樹傷害 42（攻速 0.13s），目前最快伐木工具。',pick_wood:'木鎬：可採集石礦／煤礦（傷害 5、0.42s），亦可拆卸場上建築。',pick_stone:'石鎬：可採集至銅礦／鐵礦（傷害 9、0.35s），亦可拆卸場上建築。',pick_copper:'銅鎬：快速採集銅礦／鐵礦（傷害 14、0.28s），亦可拆卸場上建築。',pick_iron:'鐵鎬：可採集至金礦（傷害 21、0.22s），亦可拆卸場上建築。',pick_gold:'金鎬：可採集至鑽石礦（傷害 30、0.17s），亦可拆卸場上建築。',pick_diamond:'鑽石鎬：全礦脈皆可開採（傷害 42、0.13s），目前最強採礦工具。',apoth_gem:'鑲嵌寶石：每顆擁有獨立名稱、外觀切面與固定數值，於鐵匠鋪敲入裝備插槽中即可生效。',rebirth_jade:'新生寶玉：於鐵匠鋪敲入裝備，賦予 1 條全新隨機詞條（每件裝備最多 3 條；新生詞條以紅字標示）。',ascend_jade:'脫胎寶玉：於鐵匠鋪敲入裝備，隨機補齊 1 條該裝備尚未滿額的原生詞條。',hollow_jade:'空心寶玉：於鐵匠鋪敲入裝備，為該裝備額外開出 1 個寶石插槽（每件裝備最多額外 +2 格）。',disenchant_jade:'厭魔寶玉：於鐵匠鋪敲入已附魔裝備，清除該裝備上的所有附魔。',transfer_jade:'拓移寶玉：未帶詞條時於鐵匠鋪敲上裝備，可隨機取下 1 條詞條並儲存在寶玉上（帶有詞條時不可堆疊）；再敲上目標裝備則可印上該詞條，若無空位則無法印上且不損耗寶玉。',ultimate_jade:'極致寶玉：於鐵匠鋪敲入裝備，可增加該裝備的最大詞條數量上限 +1（每件裝備最多 +2 個）。',tierboost:'Tier Booster：於鐵匠鋪敲入裝備或特定紀念品，將其品質提升 1 階（每件限用 1 次）。',tierfragment:'Tier Booster 碎片：集齊 4 個可在工作臺合成 1 個 Tier Booster。',regretstone:'後悔魔石：於鐵匠鋪選定詞條後敲入，隨機刷新該條詞條的種類與數值。',regretstone_plus:'非常後悔魔石：於鐵匠鋪選定詞條後敲入，保留詞條種類並重新骰出較高數值。',storeenchant:'附魔台：可放置於地面，周圍擺放強化書櫃可提升永恆等級以解鎖高階附魔。手持並按攻擊鍵放置。',shelf_wood:'木製書櫃：放置於自製附魔台周圍可 +3 永恆（上限 15）。',shelf_frost:'寒霜書櫃：放置於自製附魔台周圍可 +6 永恆（上限 30）、+5% 奧秘。',shelf_inferno:'煉獄書櫃：放置於自製附魔台周圍可 +10 永恆（上限 45）、+8% 量子。',shelf_nether:'冥界書櫃：放置於自製附魔台周圍可 +15 永恆（上限 60）、+12% 奧秘、+5% 量子。',phone:'討伐電話：放進快捷欄使用，可隨時開啟討伐與懸賞面板。',stele:'傳送石碑：可放置於世界各處作為傳送據點。',abundance_stele:'豐饒石碑：佈滿藤蔓的綠色石碑，展開半徑 5 格法陣（基礎樹苗 ×2、恢復 I）。可用選定法杖接法力源，依每秒消耗最高 8/16/24/32/40 法力提升 1～5 階功率，強化恢復等級與植物生長速度。',storage_crystal:'存物水晶：放置後消耗自身儲備能量（每次 2 點），自動將半徑 3 格內的地上掉落物傳送至綁定容器（最遠 12 格）。',plant_crystal:'植木水晶：放置後消耗自身儲備能量（每次 20 點），每 5 秒從綁定箱子內拿取樹苗，自動種植於半徑 2 格內的可種植地面（最遠連結 12 格）。',chop_crystal:'採集水晶：放置後消耗自身儲備能量（每次 15 點），自動採集半徑 3 格內的資源；放入斧頭或鎬子可專採對應資源並套用附魔。',attack_crystal:'攻擊水晶：放入弓箭並用選定法杖綁定箭矢箱後，復刻玩家射擊方式主動攻擊範圍內怪物與城堡刷怪建築（基礎消耗 10 法力/發；可用選定法杖右鍵調檔位）。',transfer_crystal:'傳遞水晶：可設定指定物品或清單，將符合條件的物品從選定輸入容器（箱子）傳送到選定輸出容器（箱子），每次消耗 2 法力（最遠連結 12 格）。',mana_stele:'法力石碑：消耗木製物品作為燃料產生法力（上限 200、充能 +8/秒）。可用選定法杖綁定箱子作為燃料來源，並輸出能量至儲能石碑或水晶。',energy_stele:'儲能石碑：可接收多個法力石碑的能量並大量儲存（上限 5000），再集中作為水晶的能量輸入源（最遠連結 12 格）。',selector_wand:'選定法杖：水晶科技專用綁定工具。手持點擊水晶或法力石碑後，再點擊目標容器（輸出）或法力石碑（輸入）即可建立連結（最遠 12 格）。',gravity_wand:'開發人員專用：手持並按住滑鼠左鍵可直接抓起游標指著的生物並自由拖曳移動，放開時可帶出拋擲動量。',erase_wand:'開發人員專用：點擊直接抹除游標指著的生物（或清除游標周圍 140px 內的敵方彈幕）。',clone_wand:'開發人員專用：點擊複製游標指著的生物，保留其精英／詞綴設定。',blink_wand:'開發人員專用：點擊瞬間將角色傳送至游標所在的世界座標。',wall_stone:'石牆：堅固的石磚牆體，可阻擋敵我雙方移動與遠程攻擊（用鎬子可快速拆卸）。',wall_wood:'木牆：厚實的木柵牆體，可阻擋敵我雙方移動與遠程攻擊（用斧頭可快速拆卸）。',hp:'血藥水：快捷欄使用後立即回復 20 點生命值。',mp:'魔藥水：快捷欄使用後立即回復 20 點魔力值。',hoe:'鋤頭：放進快捷欄後點擊空無一物的泥土地塊，可將泥土開墾為耕地。',wood_bowl:'木碗：烹調湯品的容器，飲用湯品後會保留木碗。',wild_herb_soup:'野菜湯：放進快捷欄飲用可回復 30 點生命值，飲用後保留 1 個木碗。',seed_plantain:'車前草種籽：點擊耕地種植，約 2 個遊戲日成熟（豐饒石碑可加速），亦可作為燃料燃燒。',book:'書本：可放入附魔台進行隨機附魔並製成附魔書。',ench_book:'附魔書：於鐵匠鋪敲入裝備，將書中的附魔轉移或同階合併升級；兩本附魔書亦可互相合併。'})[id]||'',stackable:STACKABLE_POTS.has(id),maxStack:STACKABLE_POTS.has(id)?67:1})})]))),
   collectibles:Object.freeze({
     snow_claw:Object.freeze({name:'雪狼利爪',display:Object.freeze({category:'collectible',icon:'snow_claw'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'snow_speed',maxEffectTier:2,speedPerTier:10,mergeUpgrade:Object.freeze({requiredCount:4,maxInputTier:1}),dropFormula:Object.freeze({baseChance:.20,perLevel:.018,maxChance:.72})})}),
+    boar_hoof:Object.freeze({name:'野豬迅蹄',display:Object.freeze({category:'collectible',icon:'boar_hoof'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'grass_speed',biomeRegion:0,maxEffectTier:2,speedPerTier:10,mergeUpgrade:Object.freeze({requiredCount:4,maxInputTier:1}),dropFormula:Object.freeze({baseChance:.20,perLevel:.018,maxChance:.72})})}),
+    imp_wing:Object.freeze({name:'煉獄疾翼',display:Object.freeze({category:'collectible',icon:'imp_wing'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'inferno_speed',biomeRegion:2,maxEffectTier:2,speedPerTier:10,mergeUpgrade:Object.freeze({requiredCount:4,maxInputTier:1}),dropFormula:Object.freeze({baseChance:.20,perLevel:.018,maxChance:.72})})}),
+    wraith_feather:Object.freeze({name:'幽影迅羽',display:Object.freeze({category:'collectible',icon:'wraith_feather'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'nether_speed',biomeRegion:3,maxEffectTier:2,speedPerTier:10,mergeUpgrade:Object.freeze({requiredCount:4,maxInputTier:1}),dropFormula:Object.freeze({baseChance:.20,perLevel:.018,maxChance:.72})})}),
+    golem_crystal:Object.freeze({name:'石像之晶',display:Object.freeze({category:'collectible',icon:'golem_crystal'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'stone_speed',biomeRegion:4,maxEffectTier:2,speedPerTier:10,mergeUpgrade:Object.freeze({requiredCount:4,maxInputTier:1}),dropFormula:Object.freeze({baseChance:.20,perLevel:.018,maxChance:.72})})}),
     flavor_pork_rind:Object.freeze({name:'風味豬皮',display:Object.freeze({category:'collectible',icon:'pork_rind'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:true,effect:'collection_defense_health',defenseBonus:4,maxHealthBonus:20})}),
     iron_block:Object.freeze({name:'鐵塊',display:Object.freeze({category:'collectible',icon:'iron_block'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'sprint_progress_defense',initialTier:1,rareSprintXp:30,epicSprintXp:100,maxUpgradeTier:3,uncommonDefense:10,uncommonSpeed:-10,rareDefense:15,epicDefense:20,epicSpeed:5})}),
     goblin_amulet:Object.freeze({name:'哥布林王的護身符',display:Object.freeze({category:'collectible',icon:'amulet'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:true,effect:'goblin_damage_reduction',maxEffectTier:4,maxUpgradeTier:4,damageReductionPerTier:.1,affectedEnemyTypes:Object.freeze(['goblin','garcher','gking']),killsBase:10,killsPerTier:50,upgradeMessage:'哥布林王的護身符提升至 '})}),
     stack_blocks:Object.freeze({name:'堆疊積木',display:Object.freeze({category:'collectible',icon:'stack_blocks'}),components:Object.freeze({rarity:'rare',upgradeable:false,tierBooster:true,effect:'collection_stack',stackBonus:5})}),
     grass_bundle:Object.freeze({name:'捆小草',display:Object.freeze({category:'collectible',icon:'grass_bundle'}),components:Object.freeze({rarity:'dynamic',upgradeable:true,tierBooster:false,effect:'collection_stack',stackBonus:3,maxUpgradeTier:5})}),
     wood_carving:Object.freeze({name:'木工精雕',display:Object.freeze({category:'collectible',icon:'wood_carving'}),components:Object.freeze({rarity:'rare',upgradeable:false,tierBooster:true,effect:'collection_carve',stackBonus:5,burstBonus:1})}),
+    storage_crystal_shard:Object.freeze({name:'存物水晶碎片',display:Object.freeze({category:'collectible',icon:'storage_crystal_shard'}),components:Object.freeze({rarity:'rare',upgradeable:false,effect:'collection_direct_pickup',directPickupBonus:5})}),
+    delivery_treasure:Object.freeze({name:'配達之寶',display:Object.freeze({category:'collectible',icon:'delivery_treasure'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:false,effect:'collection_direct_pickup',directPickupBonus:5})}),
+    plantain_crystal:Object.freeze({name:'車前草之晶',display:Object.freeze({category:'collectible',icon:'plantain_crystal'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:false,effect:'collection_plantain_crystal',speedBonus:5,speedCapBonus:1})}),
     rare_square_pebble:Object.freeze({name:'稀有的方形鵝卵石',display:Object.freeze({category:'collectible',icon:'square_pebble'}),components:Object.freeze({rarity:'rare',upgradeable:true,maxUpgradeTier:5,mergeUpgrade:Object.freeze({requiredCount:4,maxInputTier:4}),tierBooster:true,effect:'bonus_stone',bonusChance:.15,dropChance:.01})}),
     ancient_bone:Object.freeze({name:'遠古獸骨',display:Object.freeze({category:'collectible',icon:'ancient_bone'}),components:Object.freeze({rarity:'uncommon',upgradeable:false,tierBooster:true,effect:'collection_bone',defenseBonus:8,maxHealthBonus:25,dropFormula:Object.freeze({baseChance:.025,perLevel:.001,maxChance:.06})})}),
     frost_heart:Object.freeze({name:'霜狼之心',display:Object.freeze({category:'collectible',icon:'frost_heart'}),components:Object.freeze({rarity:'rare',upgradeable:false,tierBooster:true,effect:'collection_frost',speedBonus:4,dropFormula:Object.freeze({baseChance:.018,perLevel:.0008,maxChance:.045})})}),
@@ -5547,7 +6388,7 @@ const ITEM_DEFINITIONS=Object.freeze({
     guardian_scale:Object.freeze({name:'守護者鱗片',display:Object.freeze({category:'collectible',icon:'guardian_scale'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:true,effect:'collection_guardian',defenseBonus:8,maxHealthBonus:20,dropFormula:Object.freeze({baseChance:.008,perLevel:.0004,maxChance:.02})})}),
     void_shard:Object.freeze({name:'虛空碎晶',display:Object.freeze({category:'collectible',icon:'void_shard'}),components:Object.freeze({rarity:'legendary',upgradeable:false,tierBooster:true,effect:'collection_void',pierceBonus:0,attackBonus:2,dropFormula:Object.freeze({baseChance:.004,perLevel:.0002,maxChance:.01})})}),
     golden_leaf:Object.freeze({name:'金葉',display:Object.freeze({category:'collectible',icon:'golden_leaf'}),components:Object.freeze({rarity:'dynamic',upgradeable:false,tierBooster:false,effect:'collection_golden_leaf',goldPerTier:2,luckPerTier:1,speedPerTier:2,maxTier:5})}),
-    mini_stele:Object.freeze({name:'迷你傳送石碑',display:Object.freeze({category:'collectible',icon:'mini_stele'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:false,effect:'collection_mini_stele',feeReduction:.2,returnTime:1})}),
+    mini_stele:Object.freeze({name:'傳送石碑碎塊',display:Object.freeze({category:'collectible',icon:'mini_stele'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:false,effect:'collection_mini_stele',feeReduction:.2,returnTime:1})}),
     loot_orb:Object.freeze({name:'搶奪寶珠',display:Object.freeze({category:'collectible',icon:'loot_orb'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:false,effect:'collection_loot_orb'})}),
     split_statue:Object.freeze({name:'分裂雕像',display:Object.freeze({category:'collectible',icon:'split_statue'}),components:Object.freeze({rarity:'epic',upgradeable:false,tierBooster:false,effect:'collection_split_statue'})}),
     iron_compass:Object.freeze({name:'鐵製航海羅盤',display:Object.freeze({category:'collectible',icon:'iron_compass'}),components:Object.freeze({rarity:'rare',upgradeable:false,tierBooster:false,effect:'collection_iron_compass',ironOreBonus:1})}),
@@ -5557,11 +6398,11 @@ const ITEM_DEFINITIONS=Object.freeze({
 });
 
 const ITEM_COLLECTIBLE_ICONS=Object.freeze({
- snow_claw:'snow_claw',flavor_pork_rind:'pork_rind',iron_block:'iron_block',
+ snow_claw:'snow_claw',boar_hoof:'boar_hoof',imp_wing:'imp_wing',wraith_feather:'wraith_feather',golem_crystal:'golem_crystal',flavor_pork_rind:'pork_rind',iron_block:'iron_block',
  goblin_amulet:'amulet',rare_square_pebble:'square_pebble',stack_blocks:'stack_blocks',wood_carving:'wood_carving',grass_bundle:'grass_bundle',
  ancient_bone:'ancient_bone',frost_heart:'frost_heart',ember_core:'ember_core',nether_eye:'nether_eye',
  goblin_coin:'goblin_coin',wolf_pelt:'wolf_pelt',royal_feather:'royal_feather',copper_compass:'copper_compass',
- guardian_scale:'guardian_scale',void_shard:'void_shard',golden_leaf:'golden_leaf',mini_stele:'mini_stele',loot_orb:'loot_orb',split_statue:'split_statue',iron_compass:'iron_compass',ancient_phoenix_totem:'ancient_phoenix_totem'
+ guardian_scale:'guardian_scale',void_shard:'void_shard',golden_leaf:'golden_leaf',mini_stele:'mini_stele',loot_orb:'loot_orb',split_statue:'split_statue',iron_compass:'iron_compass',ancient_phoenix_totem:'ancient_phoenix_totem',storage_crystal_shard:'storage_crystal_shard',delivery_treasure:'delivery_treasure',plantain_crystal:'plantain_crystal'
 });
 var NAMED_EQUIPMENT_DEFINITIONS=Object.create(null);
 function resolveNamedEquipmentId(slot,name){if(!name)return null;const key=String(slot||'')+'|'+String(name);return Object.prototype.hasOwnProperty.call(NAMED_EQUIPMENT_DEFINITIONS,key)?NAMED_EQUIPMENT_DEFINITIONS[key].id:null}
@@ -5569,6 +6410,7 @@ function itemDefinition(it){
  if(!it)return null;
  const c=it.data&&it.data.components&&typeof it.data.components==='object'?it.data.components:{};
  // Runtime identity is component-only. Legacy fields are consumed only by normalizeItemData().
+ if(c.itemKind==='pet'&&c.petId)return PET_DEFS[c.petId]||null;
  if(c.itemKind==='collectible'&&c.collectionId)return ITEM_DEFINITIONS.collectibles[c.collectionId]||null;
  if(c.itemKind==='material'&&c.materialId)return ITEM_DEFINITIONS.materials[c.materialId]||null;
  if(c.itemKind==='consumable'&&c.consumableId)return ITEM_DEFINITIONS.pots[c.consumableId]||null;
@@ -5580,6 +6422,7 @@ function itemDisplayName(it){
  if(!it)return '物品';
  const d=itemDefinition(it),c=it.data&&it.data.components||{},kind=c.itemKind,slot=c.slot;
  if(kind==='material')return c.displayName||(d&&d.name)||c.materialId||'材料';
+ if(kind==='pet')return c.displayName||(d&&d.name)||it.nm||c.petId||'隨從';
  if(kind==='collectible')return c.displayName||(d&&d.name)||it.nm||c.collectionId||'紀念品';
  if(kind==='consumable'){if((c.consumableId==='apoth_gem'||it.pot==='apoth_gem')&&it.gemType&&APOTH_GEMS[it.gemType])return APOTH_GEMS[it.gemType].name;return c.displayName||(d&&d.name)||c.consumableId||'道具'}
  if(kind==='equipment'){
@@ -5594,10 +6437,10 @@ function itemDisplayDescription(it){if(!it)return '';const d=itemDefinition(it)|
 function itemDisplayCategory(it){
  if(!it)return 'unknown';
  const d=itemDefinition(it)||{},meta=d.display||{},c=it.data&&it.data.components||{};
- return c.category||meta.category||({equipment:'equipment',material:'material',collectible:'collectible',consumable:(d.components&&d.components.category)||'item'}[c.itemKind]||'unknown');
+ return c.category||meta.category||({equipment:'equipment',material:'material',collectible:'collectible',pet:'pet',consumable:(d.components&&d.components.category)||'item'}[c.itemKind]||'unknown');
 }
 function itemDisplaySlot(it){if(!it)return null;const c=it.data&&it.data.components||{},d=itemDefinition(it)||{};return c.slot||d.slot||null}
-function itemDisplayId(it){if(!it)return null;const c=it.data&&it.data.components||{};return c.collectionId||c.materialId||c.consumableId||c.itemId||c.slot||null}
+function itemDisplayId(it){if(!it)return null;const c=it.data&&it.data.components||{};return c.petId||c.collectionId||c.materialId||c.consumableId||c.itemId||c.slot||null}
 /* UI-facing predicates: resolve identity through the item data API. */
 function itemDisplayIsEquipment(it){return itemDisplayCategory(it)==='equipment'&&!!itemDisplaySlot(it)}
 function itemDisplayIsWeapon(it){return itemDisplayIsEquipment(it)&&itemDisplaySlot(it)==='w'}
@@ -5605,7 +6448,7 @@ function itemDisplayHasId(it,id){return itemDisplayId(it)===id}
 function itemDisplayIsHotbarEligible(it){
  if(!it)return false;
  const d=itemDisplayData(it);
- return d.category==='equipment'?d.slot==='w':(d.category!=='material'&&d.category!=='collectible'&&!!d.id&&d.id!=='tierboost'&&d.category!=='unknown');
+ return d.category==='equipment'?d.slot==='w':(d.category!=='material'&&d.category!=='collectible'&&d.category!=='pet'&&!!d.id&&d.id!=='tierboost'&&d.category!=='unknown');
 }
 function itemDisplayData(it){
  if(!it)return Object.freeze({id:null,name:'物品',category:'unknown',slot:null,icon:'unknown',rarity:null,description:'',stackable:false,maxStack:1});
@@ -5628,12 +6471,17 @@ function normalizeItemData(it){if(it&&it.ws&&!it.wsLv)it.wsLv=Math.max(1,Math.mi
  const components=Object.assign({},old);
  // Migration boundary: legacy fields are read here once, then all runtime APIs use components only.
  if(!components.itemKind){
-  if(components.collectionId||it.collectionId)components.itemKind='collectible';
+  if(components.petId||it.petId||it.pot==='pet')components.itemKind='pet';
+  else if(components.collectionId||it.collectionId)components.itemKind='collectible';
   else if(components.materialId||it.mat)components.itemKind='material';
   else if(components.consumableId||(it.pot&&it.pot!=='collectible'))components.itemKind='consumable';
   else if(components.slot||it.s&&['w','ear','helm','neck','chest','glove','boots','ring'].includes(it.s))components.itemKind='equipment';
  }
- if(components.itemKind==='collectible'){
+ if(components.itemKind==='pet'){
+  if(!components.petId&&it.petId)components.petId=it.petId;
+  if(!components.displayName&&typeof it.nm==='string'&&it.nm)components.displayName=it.nm;
+  components.category=components.category||'pet';
+ }else if(components.itemKind==='collectible'){
   if(!components.collectionId&&it.collectionId)components.collectionId=it.collectionId;
   if(!components.displayName&&typeof it.nm==='string'&&it.nm)components.displayName=it.nm;
   components.category=components.category||'collectible';
@@ -5688,6 +6536,10 @@ const COLLECTION_EFFECT_HANDLERS=Object.freeze({
  collection_defense_health:{applyStats:(s,it,c)=>{s.def+=Number(c.defenseBonus)||0;s.hp+=Number(c.maxHealthBonus)||0}},
  sprint_progress_defense:{applyStats:(s,it,c)=>{const q=it.q|0;if(q===1){s.def+=Number(c.uncommonDefense)||0;s.spd+=Number(c.uncommonSpeed)||0}else if(q===2)s.def+=Number(c.rareDefense)||0;else if(q>=3){s.def+=Number(c.epicDefense)||0;s.spd+=Number(c.epicSpeed)||0}},onSprint:(it,c)=>{if(getItemComponent(it,'upgradeable')===false||(it.q|0)>=(Number(c.maxUpgradeTier)||3))return;it.collectionXp=(it.collectionXp||0)+1;const xp=it.collectionXp;if((it.q|0)===1&&xp>=(Number(c.rareSprintXp)||30)){it.q=2;toast('鐵塊紀念品升級至 Rare！');sfx('level')}if((it.q|0)===2&&xp>=(Number(c.epicSprintXp)||100)){it.q=3;toast('鐵塊紀念品升級至 Epic！');sfx('level')}}},
  snow_speed:{snowSpeed:(it,c)=> (Math.min(Number(c.maxEffectTier)||2,it.q|0)+1)*(Number(c.speedPerTier)||10)},
+ grass_speed:{biomeSpeed:(it,c,rg)=>rg===(c.biomeRegion|0)?(Math.min(Number(c.maxEffectTier)||2,it.q|0)+1)*(Number(c.speedPerTier)||10):0},
+ inferno_speed:{biomeSpeed:(it,c,rg)=>rg===(c.biomeRegion|0)?(Math.min(Number(c.maxEffectTier)||2,it.q|0)+1)*(Number(c.speedPerTier)||10):0},
+ nether_speed:{biomeSpeed:(it,c,rg)=>rg===(c.biomeRegion|0)?(Math.min(Number(c.maxEffectTier)||2,it.q|0)+1)*(Number(c.speedPerTier)||10):0},
+ stone_speed:{biomeSpeed:(it,c,rg)=>rg===(c.biomeRegion|0)?(Math.min(Number(c.maxEffectTier)||2,it.q|0)+1)*(Number(c.speedPerTier)||10):0},
  goblin_damage_reduction:{damageReduction:(it,c)=>Math.min(Number(c.maxEffectTier)||4,it.q|0)+1,affectedEnemyTypes:c=>c.affectedEnemyTypes||[],reductionPerTier:c=>Number(c.damageReductionPerTier)||.1,onKingKill:(it,c)=>{if(getItemComponent(it,'upgradeable')===false||(it.q|0)>=(Number(c.maxUpgradeTier)||4))return false;it.collectionKills=(it.collectionKills||0)+1;const need=(Number(c.killsBase)||10)+(it.q|0)*(Number(c.killsPerTier)||50);if(it.collectionKills<need)return false;it.collectionKills-=need;it.q++;return true}},
  bonus_stone:{bonusChance:(c)=>Number(c.bonusChance)||0,dropChance:(c)=>Number(c.dropChance)||0,bagBonus:(it)=>Math.max(1,(it&&it.q|0)-1)},
  collection_bone:{applyStats:(s,it,c)=>{s.def+=Number(c.defenseBonus)||0;s.hp+=Number(c.maxHealthBonus)||0}},
@@ -5705,7 +6557,9 @@ const COLLECTION_EFFECT_HANDLERS=Object.freeze({
  collection_loot_orb:{},
  collection_split_statue:{},
  collection_iron_compass:{ironOreBonus:c=>Number(c.ironOreBonus)||1,showOutposts:()=>true},
- collection_phoenix_totem:{}
+ collection_phoenix_totem:{},
+ collection_direct_pickup:{applyStats:(s,it,c)=>{s.directPickup+=(Number(c.directPickupBonus)||5)}},
+ collection_plantain_crystal:{applyStats:(s,it,c)=>{s.spd+=(Number(c.speedBonus)||5);s.speedCap+=(Number(c.speedCapBonus)||1)}}
 });
 function collectionEffectHandler(it){return COLLECTION_EFFECT_HANDLERS[getItemComponent(it,'effect')]||null}
 function rollCollectibleDrop(id){const def=ITEM_DEFINITIONS.collectibles[id],components=def&&def.components,chance=Math.max(0,Math.min(1,Number(components&&components.dropChance)||0));return Math.random()<chance}
@@ -5970,7 +6824,7 @@ const DROP_RULES=deepFreeze({
   garcher:[gearRow(.03,[['w','哥布林弓箭手短弓'],['glove','哥布林皮護腕']]),matRow('fang',.25),itemRow('gob_bow',.2),arrowRow(),collRow('goblin_coin')],
   gob:[gearRow(.025,[['helm','雪人圓帽'],['neck','雪人圍巾'],['ring','雪煤戒指']]),matRow('ice',.25)],
   boar:[gearRow(.025,[['ear','冰晶耳環'],['ring','寒冰戒指']]),matRow('ice',.3),itemRow('skates',.025),collRow('wolf_pelt'),collRow('ancient_bone')],
-  wboar:[gearRow(.025,[['neck','野豬獠牙項鍊'],['glove','野豬皮手套'],['boots','野豬皮靴']]),matRow('hide',.35)],
+  wboar:[gearRow(.025,[['neck','野豬獠牙項鍊'],['glove','野豬皮手套'],['boots','野豬皮靴']]),matRow('hide',.35),collRow('boar_hoof')],
   knight:[gearRow(.10,[['helm','騎士鐵盔'],['glove','騎士鐵手套'],['ring','騎士印章戒指']]),matRow('iron',.7,[1,2]),collRow('royal_feather'),collRow('copper_compass')],
   aknight:[gearRow(.04,[['w','騎士巡弋弓'],['chest','弓騎兵輕甲']]),itemRow('royal_bow',.08),arrowRow(),collRow('royal_feather')],
   sknight:[gearRow(.07,[['chest','盾騎士板甲'],['helm','盾騎士盔']])],
@@ -5980,13 +6834,13 @@ const DROP_RULES=deepFreeze({
    cknight:[gearRow(.045,[['w','騎士輕弩']]),arrowRow()],
    hcknight:[gearRow(.06,[['w','重裝破城弩']]),arrowRow()],
   brute:[gearRow(.07,[['chest','裂地重甲'],['boots','巨兵鐵靴']]),collRow('guardian_scale'),collRow('ancient_bone')],
-  wraith:[gearRow(.035,[['neck','幽影墜飾'],['ring','幽影指環']])],
+  wraith:[gearRow(.035,[['neck','幽影墜飾'],['ring','幽影指環']]),collRow('wraith_feather')],
   snowwolf:[gearRow(.045,[['boots','霜狼皮靴'],['glove','霜狼護腕']]),collRow('snow_claw'),collRow('frost_heart'),collRow('wolf_pelt')],
-  imp:[gearRow(.04,[['ring','煉獄火種戒指'],['neck','惡魔尖角項鍊']]),collRow('ember_core')],
+  imp:[gearRow(.04,[['ring','煉獄火種戒指'],['neck','惡魔尖角項鍊']]),collRow('imp_wing'),collRow('ember_core')],
   magma:[gearRow(.08,[['chest','熔岩核心胸甲'],['helm','熔岩頭盔']]),collRow('ember_core')],
   revenant:[gearRow(.055,[['helm','亡魂面具'],['neck','冥界鎖鏈']]),collRow('nether_eye')],
   rockling:[gearRow(.03,[['helm','岩殼頭盔'],['boots','石履戰靴']]),matRow('stone',.45,[1,3]),matRow('coal',.25,[1,2])],
-  stonegolem:[gearRow(.07,[['chest','花崗重甲'],['glove','岩拳護手']]),matRow('ironore',.45,[1,2]),matRow('copper',.35,[1,2]),collRow('guardian_scale')],
+  stonegolem:[gearRow(.07,[['chest','花崗重甲'],['glove','岩拳護手']]),matRow('ironore',.45,[1,2]),matRow('copper',.35,[1,2]),collRow('golem_crystal'),collRow('guardian_scale')],
   crystalrock:[gearRow(.04,[['w','晶岩碎弓'],['ring','礦脈指環']]),matRow('copper',.35,[1,2]),matRow('goldore',.18,[1,1]),collRow('ancient_bone')],
   /* Slayer bosses: gear/materials reward comes from SLAYER_REWARD_DATA; here they roll collectibles + regular materials (bossMats). */
   gking:[...bossMats(),collRow('goblin_coin'),collRow('ancient_bone')],
@@ -6024,7 +6878,7 @@ function applyMonsterDrop(e,g,killerId){
  const row=g.row,announce=prefix=>{if(MPon&&mpRole==='host'){const gi=GI[GI.length-1];if(gi){gi.gid=prefix+Math.random().toString(36).slice(2,10);gi.ownerId=killerId;bcast({t:'groundItemAdd',gid:gi.gid,it:gi.it,x:gi.x,y:gi.y,ownerId:gi.ownerId},false)}}};
  switch(g.kind){
   case'hpOrb':CO.push({cid:++mpCoinSeq,k:'hp',x:e.x,y:e.y,vx:rnd(-60,60),vy:rnd(-120,-40),z:0,t:0,v:0});break;
-  case'gem':for(let i=0;i<(g.qty||1);i++)CO.push({cid:++mpCoinSeq,k:'gem',x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-40),z:0,t:0,v:1});break;
+  case'gem':for(let i=0;i<(g.qty||1);i++)spawnCoinOrDirect({cid:++mpCoinSeq,k:'gem',x:e.x,y:e.y,vx:rnd(-90,90),vy:rnd(-140,-40),z:0,t:0,v:1});break;
   case'potion':{const pick=row.choices[rint(0,row.choices.length-1)];if(pick==='hp'){P.hpPot++;toast('獲得 血藥水 ×1')}else{P.mpPot++;toast('獲得 魔藥水 ×1')}break}
   case'gear':gearDrop(e,row);break;
   case'material':dropMaterial(e,g.id,g.qty);if(!MPon||killerId===mpId)recordResourceCollection(g.id,g.qty);else if(mpRole==='host'&&peers.has(killerId))tx(peers.get(killerId),{t:'collectionRecord',id:g.id,n:g.qty},false);break;
@@ -6409,9 +7263,104 @@ function addToList(list,it,stackLimitOverride=null){addStackedItem(list,it,Infin
 function listHasRoom(list,it,cap,stackLimitOverride=null){const lim=stackLimitOverride!=null?stackLimitOverride:ITEM_STACK_LIMIT;const k=stackKey(it);if(!k)return list.length<cap;const n=Math.max(1,Number(it.n)||1);let room=Math.max(0,cap-list.length)*lim;for(const x of list)if(stackKey(x)===k)room+=Math.max(0,lim-Math.max(1,Number(x.n)||1));return room>=n}
 /* 可擺放物品對齊遊戲方格：座標吸附到格子中心，一格只能放一個 */
 const snapC=v=>Math.floor(v/TS)*TS+TS/2;
-const tileTaken=(x,y)=>{const tx=Math.floor(x/TS),ty=Math.floor(y/TS);return ST.concat(ABUND_STELES,LUANSHAN_STELES,BERSERK_STELES,WALLS,LAMPS,STORAGE_CRYSTALS,PLANT_CRYSTALS,CHOP_CRYSTALS,ATTACK_CRYSTALS,TRANSFER_CRYSTALS,MANA_STELES,ENERGY_STELES,CHESTS,FURN,ETABLES,SHELVES,SAPLINGS).some(c=>Math.floor(c.x/TS)===tx&&Math.floor(c.y/TS)===ty)||LIBRARIES.some(lb=>Math.floor(lb.y/TS)===ty&&(Math.floor(lb.x/TS)===tx||Math.floor(lb.x/TS)+1===tx))};
+const tileTaken=(x,y)=>{const tx=Math.floor(x/TS),ty=Math.floor(y/TS);return ST.concat(ABUND_STELES,LUANSHAN_STELES,BERSERK_STELES,WALLS,LAMPS,STORAGE_CRYSTALS,PLANT_CRYSTALS,CHOP_CRYSTALS,ATTACK_CRYSTALS,TRANSFER_CRYSTALS,MANA_STELES,ENERGY_STELES,CHESTS,FURN,ETABLES,SHELVES,SAPLINGS,CROPS).some(c=>Math.floor(c.x/TS)===tx&&Math.floor(c.y/TS)===ty)||LIBRARIES.some(lb=>Math.floor(lb.y/TS)===ty&&(Math.floor(lb.x/TS)===tx||Math.floor(lb.x/TS)+1===tx))};
 function chestSpotFree(x,y,quiet){const bad=m=>{if(!quiet)toast(m);return false};const tx=Math.floor(x/TS),ty=Math.floor(y/TS),c=ter(tx,ty);if(solidAt(x,y))return bad('這裡不能放置（水中）');if(c===3)return bad('橋面上不能放置');if((c===4&&!TREE_CUT.has(tx+','+ty))||c===5||SPAWNED_ORES[tx+','+ty])return bad('這裡有樹木或礦脈阻擋');if(Math.hypot(x-CIRC.x,y-CIRC.y)<48)return bad('離村莊中心太近了');if(tileTaken(x,y))return bad('這一格已經有建築或植物了');if(!quiet&&E.some(q=>!q.dead&&Math.hypot(q.x-x,q.y-y)<q.r+26))return bad('有怪物擋著');return true}
 function chestPlaceFx(x,y){sfx('level');FX.push({k:'ring',x,y,t:0,max:.4,r:46,c:'yellow'});shake_(1.5)}
+const CROP_DEFS=Object.freeze({
+  plantain:Object.freeze({
+    id:'plantain',name:'車前草',seedId:'seed_plantain',seedName:'車前草種籽',cropMatId:'plantain',
+    growDays:2,harvestCropRange:[1,3],harvestSeedRange:[1,2],xp:12,
+    rareCollectible:Object.freeze({id:'plantain_crystal',chance:0.01,name:'車前草之晶'}),
+    col:'#58c964',accentCol:'#a6ff96'
+  })
+});
+const CROP_BY_SEED=Object.freeze(Object.fromEntries(Object.values(CROP_DEFS).map(c=>[c.seedId,c])));
+const MANA_SEED_FUEL=Object.fromEntries(Object.keys(CROP_BY_SEED).map(id=>[id,6]));
+function cropAbundMul(x,y){
+  const abHit=ABUND_STELES.filter(a=>Math.hypot(a.x-x,a.y-y)<=ABUND_R);
+  const petAb=PETR.some(pt=>pt.id==='golem_bearer'&&pt.auraActive&&Array.isArray(pt.steles)&&pt.steles.some(st=>st&&st.pot==='abundance_stele')&&Math.hypot(pt.x-x,pt.y-y)<=ABUND_R*.5);
+  return Math.max(petAb?2:1,abHit.length?Math.max(...abHit.map(a=>2+(a.powerLv|0))):1);
+}
+function updateCrops(dt){
+  if(!CROPS.length)return;
+  for(const cr of CROPS){
+    if(cr.t>=cr.max)continue;
+    cr.t=Math.min(cr.max,cr.t+dt*cropAbundMul(cr.x,cr.y));
+  }
+}
+function harvestCrop(cr,ownerId='local',isAutomated=false){
+  const idx=CROPS.indexOf(cr);if(idx<0)return false;
+  const def=CROP_DEFS[cr.cropId]||CROP_DEFS.plantain;
+  const mature=cr.t>=cr.max;
+  const isCrystal=ownerId==='crystal'||!!isAutomated;
+  CROPS.splice(idx,1);
+  if(mature){
+    const cQty=rint(def.harvestCropRange[0],def.harvestCropRange[1]);
+    const sQty=rint(def.harvestSeedRange[0],def.harvestSeedRange[1]);
+    dropItem(false,cr.x,cr.y,0,()=>normalizeItemData({mat:def.cropMatId,n:cQty}));
+    recordResourceCollection(def.cropMatId,cQty);
+    dropItem(false,cr.x,cr.y,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:def.seedId,nm:def.seedName,n:sQty}));
+    if(def.rareCollectible&&Math.random()<def.rareCollectible.chance){
+      dropItem(false,cr.x,cr.y,0,()=>createCollectible(def.rareCollectible.id));
+      if(!isCrystal)toast('稀有掉落：'+def.rareCollectible.name+'！');
+    }
+    if(!isCrystal&&def.xp>0){
+      if(MPon&&mpRole==='host'&&ownerId&&ownerId!==mpId&&peers.has(ownerId)){
+        tx(peers.get(ownerId),{t:'farmingXp',xp:def.xp},false);
+      }else if(!MPon||ownerId===mpId||ownerId==='local'){
+        skGain('farming',def.xp);
+      }
+    }
+    if(!isCrystal)toast(`收穫 ${def.name} ×${cQty}、${def.seedName} ×${sQty}`);
+  }else{
+    dropItem(false,cr.x,cr.y,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:def.seedId,nm:def.seedName,n:1}),undefined,true);
+    if(!isCrystal)toast(`已挖除未成熟 ${def.name}（退回 ${def.seedName} ×1）`);
+  }
+  sfx('flora');sparks(cr.x,cr.y-6,0,-1,8,def.accentCol||'#a6ff96',110);FX.push({k:'ring',x:cr.x,y:cr.y-4,t:0,max:.28,r:26,c:'green'});save();
+  return true;
+}
+function useHoe(){
+  if(chestCount('hoe')<=0){toast('沒有鋤頭了');hbBack();return}
+  const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再耕地');return}
+  const x=pt.x,y=pt.y,tx=Math.floor(x/TS),ty=Math.floor(y/TS),c=ter(tx,ty);
+  if(c===14)return toast('這裡已經是耕地了');
+  if(c!==9)return toast('只能在空無一物的泥土地塊上使用鋤頭耕地');
+  if(Math.hypot(x-CIRC.x,y-CIRC.y)<48)return toast('離村莊中心太近了');
+  if(tileTaken(x,y))return toast('這裡上方已有物體，無法耕地');
+  WEDIT.set(tx*65537+ty,14);invalidateWorldTile(tx,ty);
+  sfx('ore');shake_(.4);sparks(x,y,0,-1,5,'#8b643b',100);FX.push({k:'ring',x,y,t:0,max:.24,r:22,c:'yellow'});save();
+}
+function plantCrop(seedId){
+  const def=CROP_BY_SEED[seedId];if(!def)return;
+  if(chestCount(seedId)<=0){toast('沒有'+def.seedName+'了');hbBack();return}
+  const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再種植');return}
+  const x=pt.x,y=pt.y,tx=Math.floor(x/TS),ty=Math.floor(y/TS),c=ter(tx,ty);
+  if(c!==14)return toast('需要先用鋤頭將泥土開墾為耕地才能種植');
+  if(CROPS.some(cr=>cr.tx===tx&&cr.ty===ty))return toast('這裡已經種了農作物');
+  if(tileTaken(x,y))return toast('這裡已有物體');
+  CROPS.push({id:uid(),cropId:def.id,tx,ty,x:tx*TS+16,y:ty*TS+28,t:0,max:def.growDays*DAY_LEN});
+  useChestItem(seedId);sfx('flora');sparks(x,y,0,-1,6,def.accentCol||'#8eff9e',100);FX.push({k:'ring',x,y,t:0,max:.26,r:24,c:'green'});toast('已種下 '+def.name+'（需 '+def.growDays+' 個遊戲日成熟，豐饒石碑可加速）');save();
+}
+function drawCrop(cr){
+  const def=CROP_DEFS[cr.cropId]||CROP_DEFS.plantain;
+  const prog=clamp(cr.t/Math.max(1,cr.max),0,1);
+  const sc=0.28+0.72*prog;
+  ctx.save();ctx.translate(cr.x,cr.y);ctx.scale(sc,sc);
+  ctx.strokeStyle='#152b18';ctx.lineWidth=2;
+  for(const[ang,len,w]of[[-0.9,14,6],[-0.35,17,7],[0.35,17,7],[0.9,14,6],[0,19,7.5]]){
+    ctx.save();ctx.rotate(ang);
+    ctx.beginPath();ctx.ellipse(0,-len*0.55,w*0.5,len*0.55,0,0,TAU);
+    ctx.fillStyle=def.col||'#58c964';ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,-len*0.85);ctx.strokeStyle=def.accentCol||'#a6ff96';ctx.lineWidth=1.4;ctx.stroke();
+    ctx.restore();
+  }
+  if(prog>=1){
+    const pulse=0.75+0.25*Math.sin(T*4);
+    ctx.fillStyle=`rgba(255,235,120,${(0.85*pulse).toFixed(2)})`;
+    ctx.beginPath();ctx.arc(0,-22,3.2,0,TAU);ctx.fill();
+  }
+  ctx.restore();
+}
 const PLACE_MAX_DIST=5*TS;
 const PLANTABLE_TERS=new Set([0,6,7,8,9]);
 function plantSapling(){
@@ -6438,13 +7387,16 @@ function digFloor(){
   if(c===3)return toast('橋面無法鏟起');
   const cutTree=(c===4&&TREE_CUT.has(tx+','+ty));
   if(c===4&&!cutTree)return toast('請先砍除樹木');
+  const crOnTile=CROPS.find(cr=>cr.tx===tx&&cr.ty===ty);
+  if(crOnTile){harvestCrop(crOnTile,MPon?mpId:'local',false);return}
+  if(c===14){WEDIT.set(tx*65537+ty,9);invalidateWorldTile(tx,ty);sfx('ore');sparks(x,y,0,-1,5,'#8b643b',100);FX.push({k:'ring',x,y,t:0,max:.24,r:22,c:'yellow'});save();return}
   if(c===9)return toast('這裡已經沒有地板了');
   if(Math.hypot(x-CIRC.x,y-CIRC.y)<48)return toast('離村莊中心太近了');
   if(tileTaken(x,y))return toast('請先移開上方的建築');
   const effC=cutTree?({1:6,2:7,3:8,4:13}[regionT(tx,ty)]??0):c;
   const floorId=FLOOR_TER_TO_ITEM[effC]||'floor_grass';
-  WEDIT.set(tx*65537+ty,9);TC.clear();
-  dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:floorId,nm:(POT_META[floorId]&&POT_META[floorId].name)||'地板',n:1}));
+  WEDIT.set(tx*65537+ty,9);invalidateWorldTile(tx,ty);
+  dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:floorId,nm:(POT_META[floorId]&&POT_META[floorId].name)||'地板',n:1}),undefined,true);
   sfx('ore');shake_(.6);sparks(x,y,0,-1,6,'#8b643b',120);FX.push({k:'ring',x,y,t:0,max:.28,r:24,c:'yellow'});save();
 }
 function placeFloor(floorId){
@@ -6456,7 +7408,7 @@ function placeFloor(floorId){
   if(c===3)return toast('橋面無法鋪設地板');
   if(c===4&&!TREE_CUT.has(tx+','+ty))return toast('請先砍除樹木');
   if(c===tc)return toast('這裡已經是相同地板了');
-  WEDIT.set(tx*65537+ty,tc);TC.clear();useChestItem(floorId);
+  WEDIT.set(tx*65537+ty,tc);invalidateWorldTile(tx,ty);useChestItem(floorId);
   sfx('hit');sparks(x,y,0,-1,4,'#d8d0c0',90);FX.push({k:'ring',x,y,t:0,max:.24,r:22,c:'green'});save();
 }
 const TOOL_DEFS=Object.freeze({
@@ -6478,7 +7430,7 @@ function stepBreakProgress(key,dur,cx,cy,col,dtStep,onBreak){
   if(!BREAK_PROG||BREAK_PROG.key!==key)BREAK_PROG={key,t:0,dur,x:cx,y:cy,prog:0};
   BREAK_PROG.dur=dur;BREAK_PROG.x=cx;BREAK_PROG.y=cy;BREAK_PROG.t+=dtStep;BREAK_PROG.prog=clamp(BREAK_PROG.t/dur,0,1);
   if((BREAK_PROG.fxT=(BREAK_PROG.fxT||0)-dtStep)<=0){BREAK_PROG.fxT=.18;sfx('hit');sparks(cx,cy,0,-1,3,col,80)}
-  if(BREAK_PROG.t>=dur){BREAK_PROG=null;onBreak()}
+  if(BREAK_PROG.t>=dur){BREAK_PROG=null;_noGreedDrop=true;try{onBreak()}finally{_noGreedDrop=false}}
 }
 function dismantleAt(x,y,toolKind='shovel',speedMul=1,dtStep=.25){
   const tx=Math.floor(x/TS),ty=Math.floor(y/TS),sameTile=o=>Math.floor(o.x/TS)===tx&&Math.floor(o.y/TS)===ty;
@@ -6494,7 +7446,7 @@ function dismantleAt(x,y,toolKind='shovel',speedMul=1,dtStep=.25){
   const ai=ABUND_STELES.findIndex(sameTile);if(ai>=0){stepBreakProgress('ab:'+ABUND_STELES[ai].id,sDur,x,y,'#8eff9e',dtStep,()=>{ABUND_STELES.splice(ai,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:3,lv:1,af:[],pot:'abundance_stele',nm:'豐饒石碑',n:1}));sfx('pot');toast('已拆卸收回 豐饒石碑');save()});return true}
   const lsi=LUANSHAN_STELES.findIndex(sameTile);if(lsi>=0){stepBreakProgress('ls:'+LUANSHAN_STELES[lsi].id,sDur,x,y,'#72d8ff',dtStep,()=>{LUANSHAN_STELES.splice(lsi,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:3,lv:1,af:[],pot:'luanshan_stele',nm:'鸞山石碑',n:1}));sfx('pot');toast('已拆卸收回 鸞山石碑');save()});return true}
   const bsi=BERSERK_STELES.findIndex(sameTile);if(bsi>=0){stepBreakProgress('bs:'+BERSERK_STELES[bsi].id,sDur,x,y,'#ff5e6c',dtStep,()=>{BERSERK_STELES.splice(bsi,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:3,lv:1,af:[],pot:'berserk_stele',nm:'狂戰石碑',n:1}));sfx('pot');toast('已拆卸收回 狂戰石碑');save()});return true}
-  const sci=STORAGE_CRYSTALS.findIndex(sameTile);if(sci>=0){stepBreakProgress('sc:'+STORAGE_CRYSTALS[sci].id,sDur,x,y,'#72f2ff',dtStep,()=>{STORAGE_CRYSTALS.splice(sci,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:2,lv:1,af:[],pot:'storage_crystal',nm:'存物水晶',n:1}));sfx('pot');save();toast('已挖回 存物水晶')});return true}
+  const sci=STORAGE_CRYSTALS.findIndex(sameTile);if(sci>=0){stepBreakProgress('sc:'+STORAGE_CRYSTALS[sci].id,sDur,x,y,'#72f2ff',dtStep,()=>{STORAGE_CRYSTALS.splice(sci,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:2,lv:1,af:[],pot:'storage_crystal',nm:'存物水晶',n:1}),undefined,true);if(Math.random()<0.01){dropItem(false,x,y,0,()=>createCollectible('storage_crystal_shard'));toast('稀有掉落：存物水晶碎片！')}sfx('pot');save();toast('已挖回 存物水晶')});return true}
   const pci=PLANT_CRYSTALS.findIndex(sameTile);if(pci>=0){stepBreakProgress('pc:'+PLANT_CRYSTALS[pci].id,sDur,x,y,'#6dff7a',dtStep,()=>{PLANT_CRYSTALS.splice(pci,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:2,lv:1,af:[],pot:'plant_crystal',nm:'植木水晶',n:1}));sfx('pot');save();toast('已挖回 植木水晶')});return true}
   const cci=CHOP_CRYSTALS.findIndex(sameTile);if(cci>=0){const cc=CHOP_CRYSTALS[cci];stepBreakProgress('cc:'+cc.id,sDur,x,y,'#ffb04a',dtStep,()=>{CHOP_CRYSTALS.splice(cci,1);if(cc.axe)dropItem(false,x+rnd(-12,12),y+rnd(-12,12),0,()=>cc.axe);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:2,lv:1,af:[],pot:'chop_crystal',nm:'採集水晶',n:1}));sfx('pot');save();toast('已挖回 採集水晶')});return true}
   const aci=ATTACK_CRYSTALS.findIndex(sameTile);if(aci>=0){const ac=ATTACK_CRYSTALS[aci];stepBreakProgress('ac:'+ac.id,sDur,x,y,'#ff5e6c',dtStep,()=>{ATTACK_CRYSTALS.splice(aci,1);if(ac.bow)dropItem(false,x+rnd(-12,12),y+rnd(-12,12),0,()=>ac.bow);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:2,lv:1,af:[],pot:'attack_crystal',nm:'攻擊水晶',n:1}));sfx('pot');save();toast('已挖回 攻擊水晶')});return true}
@@ -6502,6 +7454,7 @@ function dismantleAt(x,y,toolKind='shovel',speedMul=1,dtStep=.25){
   const msi=MANA_STELES.findIndex(sameTile);if(msi>=0){stepBreakProgress('ms:'+MANA_STELES[msi].id,sDur,x,y,'#b388ff',dtStep,()=>{MANA_STELES.splice(msi,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:3,lv:1,af:[],pot:'mana_stele',nm:'法力石碑',n:1}));sfx('pot');save();toast('已挖回 法力石碑')});return true}
   const esi=ENERGY_STELES.findIndex(sameTile);if(esi>=0){stepBreakProgress('es:'+ENERGY_STELES[esi].id,sDur,x,y,'#56b8ff',dtStep,()=>{ENERGY_STELES.splice(esi,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:3,lv:1,af:[],pot:'energy_stele',nm:'儲能石碑',n:1}));sfx('pot');save();toast('已挖回 儲能石碑')});return true}
   const pi=SAPLINGS.findIndex(s=>s.tx===tx&&s.ty===ty);if(pi>=0){SAPLINGS.splice(pi,1);dropItem(false,x,y,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'sapling',nm:'樹苗',n:1}));sfx('flora');save();toast('已挖回 樹苗');return true}
+  const cri=CROPS.findIndex(c=>c.tx===tx&&c.ty===ty);if(cri>=0){harvestCrop(CROPS[cri],MPon?mpId:'local',false);return true}
   return false;
 }
 function findTreeAtPoint(wx,wy){const tx=Math.floor(wx/TS),ty=Math.floor(wy/TS);if(ter(tx,ty)===4&&!TREE_CUT.has(tx+','+ty))return[tx,ty];for(let ti=0;ti<TREES.length;ti+=2){const txi=TREES[ti],tyi=TREES[ti+1];if(TREE_CUT.has(txi+','+tyi))continue;const cx=txi*TS+16,cy=tyi*TS+8;if(Math.hypot(wx-cx,wy-cy)<28*treeScale(txi,tyi))return[txi,tyi]}return null}
@@ -6518,24 +7471,28 @@ function useHarvestTool(hsel){
   const mw=(touchMode&&_touchPlaceWorld)?_touchPlaceWorld:mouseWorld(),rx_=mw?mw.x:x,ry_=mw?mw.y:y;
   if(dismantleAt(x,y,td.kind,dmg))return true;
   const fwdX=Math.cos(P.ang),fwdY=Math.sin(P.ang),inFront=(ox,oy)=>(ox-P.x)*fwdX+(oy-P.y)*fwdY>=-4;
+  const _hasPebble=(P.collection||[]).some(it=>it&&getItemComponent(it,'effect')==='bonus_stone');
+  const _hitTree=(tx,ty)=>{if(MPon&&mpRole==='guest'){treeHitFx(tx,ty,tx*TS+16-P.x,ty*TS+16-P.y,false);bcast({t:'treehit',i:mpId,seq:++mpTreeSeq,tx,ty,dmg:Math.max(1,Number(dmg)||1),pebble:_hasPebble},false)}else{applyTreeDamage(tx,ty,dmg,MPon?mpId:'local',_hasPebble,tx*TS+16-P.x,ty*TS+16-P.y)}if(fortLv>0&&Math.random()<(0.05+fortLv*0.2)){const ex=rint(1,fortLv);addMaterial('wood',ex);recordResourceCollection('wood',ex);num(tx*TS+16,ty*TS-32,`幸運 +${ex} 木材`,{col:'#ffe27a',sz:11})}};
+  const _hitOre=(tx,ty)=>{const need=oreReq(tx,ty);if(td.tier<need){const pn=['木鎬','石鎬','銅鎬','鐵鎬','金鎬','鑽石鎬'];oreDeny(tx*TS+16,ty*TS+16,need);toast('需要 '+(pn[need]||'更高階鎬子')+' 以上才能開採');return}if(MPon&&mpRole==='guest'){oreHitFx(tx,ty,tx*TS+16-P.x,ty*TS+16-P.y,false);bcast({t:'orehit',i:mpId,seq:++mpOreSeq,at:td.tier,tx,ty,dmg:Math.max(1,Number(dmg)||1),pebble:_hasPebble},false)}else{applyOreDamage(tx,ty,dmg,MPon?mpId:'local',_hasPebble,tx*TS+16-P.x,ty*TS+16-P.y)}if(fortLv>0&&Math.random()<(0.05+fortLv*0.2)){const m=oreType(tx,ty),ex=rint(1,fortLv);addMaterial(m,ex);recordResourceCollection(m,ex);num(tx*TS+16,ty*TS-24,`幸運 +${ex} ${(MATK[m]?.n)||m}`,{col:'#7de8ff',sz:11})}};
+  const _hitFlora=(fl)=>{const fk=floraKey(fl);if(MPon&&mpRole==='guest'){floraHitFx(fk,fl.n,fl.x,fl.y,fl.x-P.x,fl.y-P.y,false);bcast({t:'florahit',i:mpId,seq:++mpFloraSeq,k:fk,dmg:Math.max(1,Number(dmg)||1)},false)}else{applyFloraDamage(fk,fl.n,fl.x,fl.y,dmg,MPon?mpId:'local',fl.x-P.x,fl.y-P.y)}};
   if(touchMode&&!_touchPlaceWorld){
     const fx=P.x+fwdX*30,fy=P.y+fwdY*30;
-    if(td.kind==='axe'){let best=null,bd=34;for(let ti=0;ti<TREES.length;ti+=2){const txi=TREES[ti],tyi=TREES[ti+1];if(TREE_CUT.has(txi+','+tyi))continue;const cx=txi*TS+16,cy=tyi*TS+16;if(!inFront(cx,cy))continue;const d=Math.hypot(cx-fx,cy-fy);if(d<bd){bd=d;best=[txi,tyi]}}if(best){const[tx,ty]=best;applyTreeDamage(tx,ty,dmg,'local',undefined,tx*TS+16-P.x,ty*TS+16-P.y);if(fortLv>0&&Math.random()<(0.05+fortLv*0.2)){const ex=rint(1,fortLv);dropItem(false,tx*TS+16,ty*TS+16,0,()=>normalizeItemData({mat:'wood',n:ex}));recordResourceCollection('wood',ex);num(tx*TS+16,ty*TS-32,`幸運 +${ex} 木材`,{col:'#ffe27a',sz:11})}return true}}
-    if(td.kind==='pick'){let best=null,bd=34;for(let oi=0;oi<ORES.length;oi+=2){const ox=ORES[oi],oy=ORES[oi+1];if(ORE_CUT.has(ox+','+oy))continue;const cx=ox*TS+16,cy=oy*TS+16;if(!inFront(cx,cy))continue;const d=Math.hypot(cx-fx,cy-fy);if(d<bd){bd=d;best=[ox,oy]}}if(best){const[tx,ty]=best,need=oreReq(tx,ty);if(td.tier<need){const pn=['木鎬','石鎬','銅鎬','鐵鎬','金鎬','鑽石鎬'];oreDeny(tx*TS+16,ty*TS+16,need);toast('需要 '+(pn[need]||'更高階鎬子')+' 以上才能開採');return true}applyOreDamage(tx,ty,dmg,'local',undefined,tx*TS+16-P.x,ty*TS+16-P.y);if(fortLv>0&&Math.random()<(0.05+fortLv*0.2)){const m=oreType(tx,ty),ex=rint(1,fortLv);dropItem(false,tx*TS+16,ty*TS+16,0,()=>normalizeItemData({mat:m,n:ex}));recordResourceCollection(m,ex);num(tx*TS+16,ty*TS-24,`幸運 +${ex} ${(MATK[m]?.n)||m}`,{col:'#7de8ff',sz:11})}return true}}
-    let bf=null,bd=32;for(const d of FLORA_V){const fk=floraKey(d);if(FLORA_CUT.has(fk)||!inFront(d.x,d.y-10))continue;const dd=Math.hypot(d.x-fx,d.y-10-fy);if(dd<bd){bd=dd;bf=d}}if(bf){applyFloraDamage(floraKey(bf),bf.n,bf.x,bf.y,dmg,'local',bf.x-P.x,bf.y-P.y);return true}
+    if(td.kind==='axe'){let best=null,bd=34;for(let ti=0;ti<TREES.length;ti+=2){const txi=TREES[ti],tyi=TREES[ti+1];if(TREE_CUT.has(txi+','+tyi))continue;const cx=txi*TS+16,cy=tyi*TS+16;if(!inFront(cx,cy))continue;const d=Math.hypot(cx-fx,cy-fy);if(d<bd){bd=d;best=[txi,tyi]}}if(best){_hitTree(best[0],best[1]);return true}}
+    if(td.kind==='pick'){let best=null,bd=34;for(let oi=0;oi<ORES.length;oi+=2){const ox=ORES[oi],oy=ORES[oi+1];if(ORE_CUT.has(ox+','+oy))continue;const cx=ox*TS+16,cy=oy*TS+16;if(!inFront(cx,cy))continue;const d=Math.hypot(cx-fx,cy-fy);if(d<bd){bd=d;best=[ox,oy]}}if(best){_hitOre(best[0],best[1]);return true}}
+    let bf=null,bd=32;for(const d of FLORA_V){const fk=floraKey(d);if(FLORA_CUT.has(fk)||!inFront(d.x,d.y-10))continue;const dd=Math.hypot(d.x-fx,d.y-10-fy);if(dd<bd){bd=dd;bf=d}}if(bf){_hitFlora(bf);return true}
     sfx('hit');return true;
   }
   if(pt.tooFar){toast('距離太遠，請靠近一點');return true}
   if(td.kind==='axe'){
     const tr=findTreeAtPoint(rx_,ry_)||findTreeAtPoint(x,y);
-    if(tr){const[tx,ty]=tr;applyTreeDamage(tx,ty,dmg,'local',undefined,tx*TS+16-P.x,ty*TS+16-P.y);if(fortLv>0&&Math.random()<(0.05+fortLv*0.2)){const ex=rint(1,fortLv);addMaterial('wood',ex);recordResourceCollection('wood',ex);num(tx*TS+16,ty*TS-32,`幸運 +${ex} 木材`,{col:'#ffe27a',sz:11})}return true}
+    if(tr){_hitTree(tr[0],tr[1]);return true}
   }
   if(td.kind==='pick'){
     const or=findOreAtPoint(rx_,ry_)||findOreAtPoint(x,y);
-    if(or){const[tx,ty]=or,need=oreReq(tx,ty);if(td.tier<need){const pn=['木鎬','石鎬','銅鎬','鐵鎬','金鎬','鑽石鎬'];oreDeny(tx*TS+16,ty*TS+16,need);toast('需要 '+(pn[need]||'更高階鎬子')+' 以上才能開採');return true}applyOreDamage(tx,ty,dmg,'local',undefined,tx*TS+16-P.x,ty*TS+16-P.y);if(fortLv>0&&Math.random()<(0.05+fortLv*0.2)){const m=oreType(tx,ty),ex=rint(1,fortLv);addMaterial(m,ex);recordResourceCollection(m,ex);num(tx*TS+16,ty*TS-24,`幸運 +${ex} ${(MATK[m]?.n)||m}`,{col:'#7de8ff',sz:11})}return true}
+    if(or){_hitOre(or[0],or[1]);return true}
   }
   const fl=findFloraAtPoint(rx_,ry_)||findFloraAtPoint(x,y);
-  if(fl){applyFloraDamage(floraKey(fl),fl.n,fl.x,fl.y,dmg,'local',fl.x-P.x,fl.y-P.y);return true}
+  if(fl){_hitFlora(fl);return true}
   sfx('hit');return true;
 }
 let _touchPlaceWorld=null,_touchMinePtr=null;
@@ -6543,12 +7500,88 @@ const HOME_CIRCLE_R=150;
 function abundanceAuraOverlaps(x,y){return Math.hypot(x-CIRC.x,y-CIRC.y)<ABUND_R+HOME_CIRCLE_R||ABUND_STELES.some(a=>Math.hypot(a.x-x,a.y-y)<ABUND_R*2)||LUANSHAN_STELES.some(a=>Math.hypot(a.x-x,a.y-y)<ABUND_R*2)||BERSERK_STELES.some(a=>Math.hypot(a.x-x,a.y-y)<ABUND_R*2)}
 function placeAbundanceStele(){if(chestCount('abundance_stele')<=0){toast('沒有豐饒石碑了');hbBack();return}const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再放置');return}const x=pt.x,y=pt.y;if(!chestSpotFree(x,y))return;if(abundanceAuraOverlaps(x,y)){toast('不可放置於此');return}ABUND_STELES.push({id:uid(),x,y,inIds:[],mana:0,maxMana:120,powerLv:0,burnRate:0});useChestItem('abundance_stele');chestPlaceFx(x,y);toast('已放置豐饒石碑（半徑 5 格法陣：樹苗 ×2・生草加速・恢復 I）');save()}
 const ABUND_R=5*TS;
-function drawAbundanceAura(st){const x=st.x,y=st.y,r=ABUND_R,pulse=.8+.2*Math.sin(T*2+x);ctx.save();ctx.globalCompositeOperation='lighter';glow('green',x,y,r*1.7,.22*pulse);ctx.fillStyle=`rgba(60,220,105,${.08*pulse})`;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle=`rgba(100,255,140,${.8*pulse})`;ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(190,255,205,.9)';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(100,255,140,.75)';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(x,y,r*.55,0,TAU);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,r*.8,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.9,0,TAU);ctx.stroke();ctx.lineWidth=2.8;for(let i=0;i<28;i++){const a=T*.25+i*TAU/28;ctx.beginPath();ctx.arc(x,y,r*.85,a,a+.07+(i%3)*.03);ctx.stroke()}ctx.lineWidth=1.8;for(let i=0;i<14;i++){const a=-T*.35+i*TAU/14;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58);ctx.lineTo(x+Math.cos(a+.1)*r*.72,y+Math.sin(a+.1)*r*.72);ctx.stroke()}const ward=r+8*Math.sin(T*2.2);ctx.strokeStyle='rgba(120,255,165,.24)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,ward,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over';ctx.restore()}
+const STELE_AURA_PAL={
+  abundance_stele:{rgb:'60,220,105',ring:'rgba(105,255,148,.86)',inner:'rgba(205,255,220,.92)',accent:'rgba(130,255,175,.62)',dir:1,n:28,m:14,ward:true},
+  luanshan_stele:{rgb:'70,195,255',ring:'rgba(112,220,255,.86)',inner:'rgba(210,246,255,.92)',accent:'rgba(255,226,122,.72)',dir:-1,n:24,m:12,ward:false},
+  berserk_stele:{rgb:'255,68,88',ring:'rgba(255,102,120,.86)',inner:'rgba(255,205,210,.92)',accent:'rgba(255,212,90,.72)',dir:1,n:24,m:12,ward:false}
+};
+let _auraCv=null,_auraCtx=null;
+function drawAuraRings(c,x,y,r,kind,pulse){
+  const p=STELE_AURA_PAL[kind]||STELE_AURA_PAL.abundance_stele;
+  c.save();
+  c.globalCompositeOperation='source-over';
+  c.strokeStyle='rgba(8,12,22,.32)';c.lineWidth=3.6;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();
+  c.strokeStyle=p.ring;c.globalAlpha=.85*pulse;c.lineWidth=2.2;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();
+  c.strokeStyle=p.inner;c.globalAlpha=.75*pulse;c.lineWidth=1.0;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();
+  c.strokeStyle=p.ring;c.globalAlpha=.55*pulse;c.lineWidth=2.0;c.beginPath();c.arc(x,y,r*.55,0,TAU);c.stroke();
+  c.globalAlpha=.36*pulse;c.lineWidth=1.1;c.beginPath();c.arc(x,y,r*.8,0,TAU);c.stroke();
+  c.beginPath();c.arc(x,y,r*.9,0,TAU);c.stroke();
+  c.globalAlpha=.68*pulse;c.lineWidth=2.1;
+  for(let i=0;i<p.n;i++){const a=p.dir*T*.24+i*TAU/p.n;c.beginPath();c.arc(x,y,r*.85,a,a+.07+(i%3)*.025);c.stroke()}
+  c.strokeStyle=p.accent;c.globalAlpha=.62*pulse;c.lineWidth=1.6;
+  for(let i=0;i<p.m;i++){const a=-p.dir*T*.32+i*TAU/p.m;c.beginPath();c.moveTo(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58);c.lineTo(x+Math.cos(a+.09)*r*.71,y+Math.sin(a+.09)*r*.71);c.stroke()}
+  if(p.ward){const ward=r+6*Math.sin(T*2.2);c.strokeStyle='rgba(120,255,165,.26)';c.globalAlpha=1;c.lineWidth=1.6;c.beginPath();c.arc(x,y,ward,0,TAU);c.stroke()}
+  c.restore();
+}
+function drawSingleSteleAura(st,r,kind){
+  const p=STELE_AURA_PAL[kind]||STELE_AURA_PAL.abundance_stele,pulse=.85+.15*Math.sin(T*2+st.x);
+  ctx.save();
+  ctx.globalCompositeOperation='source-over';
+  const g=ctx.createRadialGradient(st.x,st.y,r*.1,st.x,st.y,r*1.12);
+  g.addColorStop(0,`rgba(${p.rgb},${(.14*pulse).toFixed(3)})`);
+  g.addColorStop(.78,`rgba(${p.rgb},${(.08*pulse).toFixed(3)})`);
+  g.addColorStop(1,`rgba(${p.rgb},0)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(st.x,st.y,r*1.12,0,TAU);ctx.fill();
+  drawAuraRings(ctx,st.x,st.y,r,kind,pulse);
+  ctx.restore();
+}
+function drawAbundanceAura(st,r=ABUND_R){drawSingleSteleAura(st,r,'abundance_stele')}
+function drawAllSteleAuras(){
+  const pad=ABUND_R+50,x0=cam.x-pad,x1=cam.x+WV+pad,y0=cam.y-pad,y1=cam.y+WH+pad;
+  const auras=[];
+  for(const ab of ABUND_STELES)if(ab.x>x0&&ab.x<x1&&ab.y>y0&&ab.y<y1)auras.push({x:ab.x,y:ab.y,r:ABUND_R,kind:'abundance_stele'});
+  for(const ls of LUANSHAN_STELES)if(ls.x>x0&&ls.x<x1&&ls.y>y0&&ls.y<y1)auras.push({x:ls.x,y:ls.y,r:ABUND_R,kind:'luanshan_stele'});
+  for(const bs of BERSERK_STELES)if(bs.x>x0&&bs.x<x1&&bs.y>y0&&bs.y<y1)auras.push({x:bs.x,y:bs.y,r:ABUND_R,kind:'berserk_stele'});
+  for(const pt of PETR){
+    if(pt.id==='golem_bearer'&&pt.auraActive&&Array.isArray(pt.steles)){
+      const kinds=[];
+      for(const k of ['abundance_stele','luanshan_stele','berserk_stele'])if(pt.steles.some(s=>s&&s.pot===k))kinds.push(k);
+      const radii=[ABUND_R*.5,ABUND_R*.41,ABUND_R*.33];
+      for(let i=0;i<kinds.length;i++)auras.push({x:pt.x,y:pt.y,r:radii[i]||ABUND_R*.33,kind:kinds[i]});
+    }
+  }
+  if(!auras.length)return;
+  const sc=.5,aw=Math.max(1,Math.ceil(VW*sc)),ah=Math.max(1,Math.ceil(VH*sc));
+  if(!_auraCv){_auraCv=document.createElement('canvas');_auraCtx=_auraCv.getContext('2d')}
+  if(_auraCv.width!==aw||_auraCv.height!==ah){_auraCv.width=aw;_auraCv.height=ah}
+  const ac=_auraCtx;
+  ac.save();
+  ac.setTransform(1,0,0,1,0,0);
+  ac.clearRect(0,0,aw,ah);
+  ac.setTransform(Z*sc,0,0,Z*sc,-cam.x*Z*sc,-cam.y*Z*sc);
+  ac.globalCompositeOperation='source-over';
+  for(const a of auras){
+    const p=STELE_AURA_PAL[a.kind],pulse=.85+.15*Math.sin(T*2+a.x);
+    const g=ac.createRadialGradient(a.x,a.y,a.r*.08,a.x,a.y,a.r*1.12);
+    g.addColorStop(0,`rgba(${p.rgb},${(.52*pulse).toFixed(3)})`);
+    g.addColorStop(.75,`rgba(${p.rgb},${(.34*pulse).toFixed(3)})`);
+    g.addColorStop(.89,`rgba(${p.rgb},${(.48*pulse).toFixed(3)})`);
+    g.addColorStop(1,`rgba(${p.rgb},0)`);
+    ac.fillStyle=g;ac.beginPath();ac.arc(a.x,a.y,a.r*1.12,0,TAU);ac.fill();
+  }
+  ac.restore();
+  ctx.save();
+  ctx.setTransform(DPR*S,0,0,DPR*S,0,0);
+  ctx.globalAlpha=ENV&&ENV.darkness>.1?.34:.26;
+  ctx.drawImage(_auraCv,0,0,VW,VH);
+  ctx.restore();
+  for(const a of auras)drawAuraRings(ctx,a.x,a.y,a.r,a.kind,.85+.15*Math.sin(T*2+a.x));
+}
 function placeLuanshanStele(){if(chestCount('luanshan_stele')<=0){toast('沒有鸞山石碑了');hbBack();return}const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再放置');return}const x=pt.x,y=pt.y;if(!chestSpotFree(x,y))return;if(abundanceAuraOverlaps(x,y)){toast('不可放置於此');return}LUANSHAN_STELES.push({id:uid(),x,y,inIds:[],mana:0,maxMana:120,powerLv:0,burnRate:0,oreCd:0});useChestItem('luanshan_stele');chestPlaceFx(x,y);toast('已放置鸞山石碑（半徑 5 格法陣：加速・防禦・石磚生礦）');save()}
-function drawLuanshanAura(st){const x=st.x,y=st.y,r=ABUND_R,pulse=.8+.2*Math.sin(T*2+x);ctx.save();ctx.globalCompositeOperation='lighter';glow('cyan',x,y,r*1.7,.2*pulse);ctx.fillStyle=`rgba(70,190,255,${.075*pulse})`;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle=`rgba(110,218,255,${.82*pulse})`;ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(205,244,255,.9)';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(120,215,255,.72)';ctx.lineWidth=3.2;ctx.beginPath();ctx.arc(x,y,r*.55,0,TAU);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,r*.8,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.9,0,TAU);ctx.stroke();ctx.lineWidth=2.6;for(let i=0;i<24;i++){const a=-T*.22+i*TAU/24;ctx.beginPath();ctx.arc(x,y,r*.85,a,a+.08+(i%2)*.04);ctx.stroke()}ctx.strokeStyle='rgba(255,226,122,.48)';ctx.lineWidth=1.8;for(let i=0;i<12;i++){const a=T*.3+i*TAU/12;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58);ctx.lineTo(x+Math.cos(a+.08)*r*.7,y+Math.sin(a+.08)*r*.7);ctx.stroke()}ctx.globalCompositeOperation='source-over';ctx.restore()}
+function drawLuanshanAura(st,r=ABUND_R){drawSingleSteleAura(st,r,'luanshan_stele')}
 function drawLuanshanStele(st){const x=st.x,y=st.y,pu=.6+.4*Math.sin(T*3+x);shadow(x,y+9,14);rr(x-13,y+3,26,8,2.5,'#3c4e63');rr(x-10,y,20,5,2,'#506b88');ctx.beginPath();ctx.moveTo(x-8,y+1);ctx.lineTo(x-6,y-24);ctx.lineTo(x,y-29);ctx.lineTo(x+6,y-24);ctx.lineTo(x+8,y+1);ctx.closePath();ctx.fillStyle='#4a7ca6';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle=OUT;ctx.stroke();ctx.strokeStyle='#bfefff';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x,y-14);ctx.lineTo(x+4,y-4);ctx.moveTo(x-3,y-15);ctx.lineTo(x,y-22);ctx.lineTo(x+3,y-15);ctx.stroke();ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(x,y-10,2,0,TAU);ctx.fill();const cy=y-48+Math.sin(T*2.4+x)*3;ctx.beginPath();ctx.moveTo(x,cy-7);ctx.lineTo(x+4.8,cy);ctx.lineTo(x,cy+7);ctx.lineTo(x-4.8,cy);ctx.closePath();ctx.fillStyle='#72d8ff';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=OUT;ctx.stroke();ctx.globalCompositeOperation='lighter';glow('cyan',x,cy,14,.55*pu);ctx.globalCompositeOperation='source-over';if((st.powerLv|0)>0){txt('Lv.'+st.powerLv,x,y-58,9,'#ffe27a','center','#000',3)}if(WAND_SEL&&WAND_SEL.kind==='ls'&&WAND_SEL.id===st.id){ctx.strokeStyle='#72d8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-6,20,0,TAU);ctx.stroke()}}
 function placeBerserkStele(){if(chestCount('berserk_stele')<=0){toast('沒有狂戰石碑了');hbBack();return}const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再放置');return}const x=pt.x,y=pt.y;if(!chestSpotFree(x,y))return;if(abundanceAuraOverlaps(x,y)){toast('不可放置於此');return}BERSERK_STELES.push({id:uid(),x,y,inIds:[],mana:0,maxMana:120,powerLv:0,burnRate:0});useChestItem('berserk_stele');chestPlaceFx(x,y);toast('已放置狂戰石碑（半徑 5 格法陣：力量・嗜血・攻擊水晶增傷）');save()}
-function drawBerserkAura(st){const x=st.x,y=st.y,r=ABUND_R,pulse=.8+.2*Math.sin(T*2+x);ctx.save();ctx.globalCompositeOperation='lighter';glow('red',x,y,r*1.7,.22*pulse);ctx.fillStyle=`rgba(255,68,88,${.08*pulse})`;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle=`rgba(255,95,112,${.82*pulse})`;ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(255,195,200,.9)';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(255,105,120,.72)';ctx.lineWidth=3.2;ctx.beginPath();ctx.arc(x,y,r*.55,0,TAU);ctx.stroke();ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,r*.8,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.9,0,TAU);ctx.stroke();ctx.lineWidth=2.6;for(let i=0;i<24;i++){const a=T*.26+i*TAU/24;ctx.beginPath();ctx.arc(x,y,r*.85,a,a+.08+(i%2)*.04);ctx.stroke()}ctx.strokeStyle='rgba(255,212,90,.48)';ctx.lineWidth=1.8;for(let i=0;i<12;i++){const a=-T*.32+i*TAU/12;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58);ctx.lineTo(x+Math.cos(a+.08)*r*.7,y+Math.sin(a+.08)*r*.7);ctx.stroke()}ctx.globalCompositeOperation='source-over';ctx.restore()}
+function drawBerserkAura(st,r=ABUND_R){drawSingleSteleAura(st,r,'berserk_stele')}
 function drawBerserkStele(st){const x=st.x,y=st.y,pu=.6+.4*Math.sin(T*3+x);shadow(x,y+9,14);ctx.globalCompositeOperation='lighter';glow('red',x,y-8,30+pu*5,.3*pu+.12);ctx.globalCompositeOperation='source-over';rr(x-13,y+3,26,8,2.5,'#4d262e','#1d0c11');rr(x-10,y,20,5,2,'#6b333e','#1d0c11');ctx.beginPath();ctx.moveTo(x-8,y+1);ctx.lineTo(x-6,y-24);ctx.lineTo(x,y-29);ctx.lineTo(x+6,y-24);ctx.lineTo(x+8,y+1);ctx.closePath();ctx.fillStyle='#8c3d4b';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#1d0c11';ctx.stroke();ctx.strokeStyle=`rgba(255,138,150,${.7+.3*pu})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-4,y-19);ctx.lineTo(x+4,y-5);ctx.moveTo(x+4,y-19);ctx.lineTo(x-4,y-5);ctx.stroke();ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(x,y-12,2.1,0,TAU);ctx.fill();const cy=y-48+Math.sin(T*2.4+x)*3;ctx.beginPath();ctx.moveTo(x,cy-7.5);ctx.lineTo(x+5,cy);ctx.lineTo(x,cy+7.5);ctx.lineTo(x-5,cy);ctx.closePath();ctx.fillStyle='#ff5e6c';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle='#1d0c11';ctx.stroke();ctx.globalCompositeOperation='lighter';glow('red',x,cy,16,.7*pu);ctx.globalCompositeOperation='source-over';if((st.powerLv|0)>0){txt('Lv.'+st.powerLv,x,y-60,9,'#ffe27a','center','#000',3)}if(WAND_SEL&&WAND_SEL.kind==='bs'&&WAND_SEL.id===st.id){ctx.strokeStyle='#ff5e6c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-6,20,0,TAU);ctx.stroke()}}
 function drawAbundanceStele(st){const x=st.x,y=st.y,pu=.6+.4*Math.sin(T*3+x);shadow(x,y+9,14);rr(x-13,y+3,26,8,2.5,'#4e6352');rr(x-10,y,20,5,2,'#628267');ctx.beginPath();ctx.moveTo(x-7.5,y+1);ctx.lineTo(x-6,y-23);ctx.lineTo(x,y-28);ctx.lineTo(x+6,y-23);ctx.lineTo(x+7.5,y+1);ctx.closePath();ctx.fillStyle='#5aa86e';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle=OUT;ctx.stroke();ctx.strokeStyle='#2b683a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-5.5,y-2);ctx.quadraticCurveTo(x+6,y-7,x-4.5,y-13);ctx.quadraticCurveTo(x+5,y-17,x-2.5,y-22);ctx.stroke();ctx.fillStyle='#8ef79e';ctx.beginPath();ctx.arc(x-4.5,y-6,1.9,0,TAU);ctx.arc(x+4,y-12,1.9,0,TAU);ctx.arc(x-2.5,y-19,1.8,0,TAU);ctx.fill();const cy=y-48+Math.sin(T*2.4+x)*3;ctx.beginPath();ctx.moveTo(x,cy-7);ctx.lineTo(x+4.5,cy);ctx.lineTo(x,cy+7);ctx.lineTo(x-4.5,cy);ctx.closePath();ctx.fillStyle='#8eff9e';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=OUT;ctx.stroke();ctx.globalCompositeOperation='lighter';glow('green',x,cy,14,.55*pu);ctx.globalCompositeOperation='source-over';if((st.powerLv|0)>0){txt('Lv.'+st.powerLv,x,y-58,9,'#ffe27a','center','#000',3)}if(WAND_SEL&&WAND_SEL.kind==='ab'&&WAND_SEL.id===st.id){ctx.strokeStyle='#8eff9e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-6,20,0,TAU);ctx.stroke()}}
 const CRYSTAL_PICKUP_R=3*TS,PLANT_CRYSTAL_R=2*TS,CHOP_CRYSTAL_R=3*TS,CRYSTAL_LINK_MAX_R=12*TS,CRYSTAL_MANA_COST=2,PLANT_CRYSTAL_INTERVAL=5,PLANT_CRYSTAL_MANA_COST=20,CHOP_CRYSTAL_INTERVAL=1.5,CHOP_CRYSTAL_MANA_COST=15,CHOP_CRYSTAL_DMG=5;
@@ -6695,7 +7728,7 @@ function attackCrystalStats(ac){
   const en=(bow&&bow.ench)||{};
   const enchPower=en.power|0,enchRapid=en.rapid|0,enchPunch=en.punch|0,enchFlame=en.flame|0,enchMulti=en.multishot|0,enchSnipe=en.snipe|0,enchChain=en.chain_lightning|0,enchOverload=en.overload|0;
   let berserkLv=-1;
-  if(ac&&Number.isFinite(ac.x)&&Number.isFinite(ac.y)){for(const bs of BERSERK_STELES)if(Math.hypot(ac.x-bs.x,ac.y-bs.y)<=ABUND_R)berserkLv=Math.max(berserkLv,bs.powerLv|0)}
+  if(ac&&Number.isFinite(ac.x)&&Number.isFinite(ac.y)){for(const bs of BERSERK_STELES)if(Math.hypot(ac.x-bs.x,ac.y-bs.y)<=ABUND_R)berserkLv=Math.max(berserkLv,bs.powerLv|0);for(const pt of PETR)if(pt.id==='golem_bearer'&&pt.auraActive&&Array.isArray(pt.steles)&&pt.steles.some(st=>st&&st.pot==='berserk_stele')&&Math.hypot(ac.x-pt.x,ac.y-pt.y)<=ABUND_R*.5)berserkLv=Math.max(berserkLv,0)}
   const berserkBonus=berserkLv>=0?(BERSERK_CRYSTAL_DMG_BONUS[berserkLv]||0.1):0;
   const atkScale=(1+enchPower*.08)*(1+berserkBonus)*(1+(s.dmg_pct||0)/100);
   const atk=(1+s.atk)*atkScale;
@@ -6774,7 +7807,7 @@ function buildForestryProductionLine(rawX,rawY,inTestRoom=false,quiet=false){
   return true;
 }
 const MANA_WOOD_FUEL={wood:12,sapling:6,floor_wood:8,wall_wood:10,shelf_wood:24,axe_wood:16,pick_wood:16,arrow_wood:3,charcoal:18};
-function manaSteleFuelSec(it){if(!it)return 0;const id=itemDisplayId(it);if(MANA_WOOD_FUEL[id])return MANA_WOOD_FUEL[id];const d=itemDisplayData(it);if(d.category==='equipment'&&/木/.test(d.name||''))return 16;return 0}
+function manaSteleFuelSec(it){if(!it)return 0;const id=itemDisplayId(it);if(MANA_WOOD_FUEL[id])return MANA_WOOD_FUEL[id];if(typeof MANA_SEED_FUEL!=='undefined'&&MANA_SEED_FUEL[id])return MANA_SEED_FUEL[id];const d=itemDisplayData(it);if(d.category==='equipment'&&/木/.test(d.name||''))return 16;return 0}
 function placeManaStele(){if(chestCount('mana_stele')<=0){toast('沒有法力石碑了');hbBack();return}const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再放置');return}const x=pt.x,y=pt.y;if(!chestSpotFree(x,y))return;MANA_STELES.push({id:uid(),x,y,mana:0,maxMana:200,chestId:null,burn:0,burnMax:0});useChestItem('mana_stele');chestPlaceFx(x,y);toast('已放置法力石碑（需用選定法杖綁定箱子並提供木製物品燃料）');save()}
 function placeEnergyStele(){if(chestCount('energy_stele')<=0){toast('沒有儲能石碑了');hbBack();return}const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再放置');return}const x=pt.x,y=pt.y;if(!chestSpotFree(x,y))return;ENERGY_STELES.push({id:uid(),x,y,inIds:[],mana:0,maxMana:5000});useChestItem('energy_stele');chestPlaceFx(x,y);toast('已放置儲能石碑（上限 5000 法力・集中供能）');save()}
 function drawStorageCrystal(c){const x=c.x,y=c.y,bob=Math.sin(T*2.8+x)*2.8,pu=.7+.3*Math.sin(T*3.5+x);shadow(x,y+9,12);rr(x-12,y+2,24,8,2.5,'#4f5b6b','#1c222b');rr(x-9,y-1,18,5,2,'#67768a','#1c222b');ctx.beginPath();ctx.moveTo(x,y-26+bob);ctx.lineTo(x+9,y-11+bob);ctx.lineTo(x+5,y+1+bob);ctx.lineTo(x-5,y+1+bob);ctx.lineTo(x-9,y-11+bob);ctx.closePath();ctx.fillStyle='#5be3ff';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#183444';ctx.stroke();ctx.beginPath();ctx.moveTo(x,y-26+bob);ctx.lineTo(x+3,y-11+bob);ctx.lineTo(x,y+1+bob);ctx.lineTo(x-4,y-11+bob);ctx.closePath();ctx.fillStyle='#c4f7ff';ctx.fill();ctx.globalCompositeOperation='lighter';glow('cyan',x,y-12+bob,18,.45*pu);ctx.globalCompositeOperation='source-over';if(WAND_SEL&&WAND_SEL.kind==='scry'&&WAND_SEL.id===c.id){ctx.strokeStyle='#72f2ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-6,20,0,TAU);ctx.stroke()}}
@@ -6857,7 +7890,7 @@ function plantCrystalSpots(pc){const ctx0=Math.floor(pc.x/TS),cty0=Math.floor(pc
 function updateCrystalTech(dt){if(MPon&&mpRole==='guest')return;for(const ms of MANA_STELES){ms.maxMana=ms.maxMana||200;ms.mana=ms.mana||0;ms.burn=Math.max(0,ms.burn||0);ms.burnMax=ms.burnMax||0;if(ms.burn<=0&&ms.mana<ms.maxMana&&ms.chestId){const ch=CHESTS.find(q=>q.id===ms.chestId);if(ch&&Math.hypot(ms.x-ch.x,ms.y-ch.y)<=CRYSTAL_LINK_MAX_R){const items=ch.items||[],fi=items.findIndex(it=>manaSteleFuelSec(it)>0);if(fi>=0){const it=items[fi],sec=manaSteleFuelSec(it);if((it.n||1)>1)it.n-=1;else items.splice(fi,1);ms.burn=sec;ms.burnMax=sec;sparks(ch.x,ch.y-6,ms.x-ch.x,ms.y-ch.y,4,'#ffb04a',100);FX.push({k:'ring',x:ms.x,y:ms.y-8,t:0,max:.28,r:24,c:'orange'});saveSoft()}}}if(ms.burn>0){const step=Math.min(dt,ms.burn);ms.burn-=step;ms.mana=Math.min(ms.maxMana,ms.mana+8*step);if(ms.burn<=0){ms.burn=0;ms.burnMax=0}}}for(const es of ENERGY_STELES){es.maxMana=5000;rechargeCrystalFromInputs(es,dt,false,40)}
 for(const ab of ABUND_STELES){const abSp=abundSteleSpec(ab);ab.maxMana=ab.maxMana||120;rechargeCrystalFromInputs(ab,dt,true,abSp.rate);const want=abSp.rate*dt,used=Math.min(ab.mana||0,want);ab.mana=Math.max(0,(ab.mana||0)-used);const inst=dt>0?used/dt:0,alpha=1-Math.exp(-dt*4);ab.burnRate=(ab.burnRate||0)*(1-alpha)+inst*alpha;const r_=ab.burnRate;ab.powerLv=Math.min(abSp.lv,r_>=38?5:r_>=30?4:r_>=22?3:r_>=14?2:r_>=6?1:0)}
 for(const bs of BERSERK_STELES){const bsSp=berserkSteleSpec(bs);bs.maxMana=bs.maxMana||120;rechargeCrystalFromInputs(bs,dt,true,bsSp.rate);const want=bsSp.rate*dt,used=Math.min(bs.mana||0,want);bs.mana=Math.max(0,(bs.mana||0)-used);const inst=dt>0?used/dt:0,alpha=1-Math.exp(-dt*4);bs.burnRate=(bs.burnRate||0)*(1-alpha)+inst*alpha;const r_=bs.burnRate;bs.powerLv=Math.min(bsSp.lv,r_>=38?5:r_>=30?4:r_>=22?3:r_>=14?2:r_>=6?1:0)}
-for(const ls of LUANSHAN_STELES){const lsSp=luanshanSteleSpec(ls);ls.maxMana=ls.maxMana||120;rechargeCrystalFromInputs(ls,dt,true,lsSp.rate);const want=lsSp.rate*dt,used=Math.min(ls.mana||0,want);ls.mana=Math.max(0,(ls.mana||0)-used);const inst=dt>0?used/dt:0,alpha=1-Math.exp(-dt*4);ls.burnRate=(ls.burnRate||0)*(1-alpha)+inst*alpha;const r_=ls.burnRate;ls.powerLv=Math.min(lsSp.lv,r_>=38?5:r_>=30?4:r_>=22?3:r_>=14?2:r_>=6?1:0);ls.oreCd=(ls.oreCd!=null?ls.oreCd:2)-dt;if(ls.oreCd<=0){const lv=ls.powerLv|0;ls.oreCd=LUANSHAN_ORE_IV[lv]||7.5;const ltx=Math.floor(ls.x/TS),lty=Math.floor(ls.y/TS),spots=[];let curOres=0;for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const tx=ltx+dx,ty=lty+dy,wx=tx*TS+16,wy=ty*TS+16;if(Math.hypot(wx-ls.x,wy-ls.y)>ABUND_R)continue;const k=tx+','+ty;if(SPAWNED_ORES[k]&&!ORE_CUT.has(k)){curOres++;continue}const _ltc=ter(tx,ty);if(_ltc!==10&&_ltc!==13)continue;if(Math.hypot(wx-CIRC.x,wy-CIRC.y)<48||tileTaken(wx,wy))continue;spots.push({tx,ty,wx,wy,k})}if(curOres<6+lv*2&&spots.length){const pk=spots[Math.floor(Math.random()*spots.length)],pools=[[['stone',.7],['coal',1]],[['stone',.45],['coal',.8],['copper',1]],[['stone',.25],['coal',.55],['copper',.83],['ironore',1]],[['coal',.2],['copper',.48],['ironore',.82],['goldore',1]],[['copper',.16],['ironore',.52],['goldore',.86],['diamond',1]],[['ironore',.24],['goldore',.66],['diamond',1]]][lv],roll=Math.random();let mat='stone';for(const [m_,p_] of pools)if(roll<p_){mat=m_;break}SPAWNED_ORES[pk.k]=mat;ORE_CUT.delete(pk.k);delete ORE_HP[pk.k];sparks(pk.wx,pk.wy,0,-1,5,'#72d8ff',100);FX.push({k:'ring',x:pk.wx,y:pk.wy,t:0,max:.3,r:24,c:'cyan'});saveSoft()}}}for(const c of STORAGE_CRYSTALS){const scSp=storageCrystalSpec(c),scR=scSp.r*TS;rechargeCrystalFromInputs(c,dt,true,Math.max(12,scSp.cost*4));c.cd=(c.cd||0)-dt;if(c.cd>0)continue;c.cd=.45;const outCh=CHESTS.find(q=>q.id===c.outId);if(!outCh||Math.hypot(c.x-outCh.x,c.y-outCh.y)>CRYSTAL_LINK_MAX_R)continue;if(c.mana<scSp.cost)continue;for(let i=0;i<GI.length;i++){const g=GI[i];if(!g||!g.it||g.t<.35)continue;if(Math.hypot(g.x-c.x,g.y-c.y)>scR)continue;const _scLim=containerStackMax(outCh);if(!listHasRoom(outCh.items,g.it,chestCap(outCh),_scLim))continue;c.mana-=scSp.cost;GI.splice(i,1);if(MPon&&g.gid)mpDropRemoved.add(String(g.gid));addToList(outCh.items,g.it,_scLim);sparks(g.x,g.y,0,-1,4,'#72f2ff',90);sparks(c.x,c.y-12,outCh.x-c.x,outCh.y-c.y,5,'#ffd86b',120);FX.push({k:'ring',x:c.x,y:c.y-10,t:0,max:.28,r:24,c:'cyan'});saveSoft();break}}for(const cc of CHOP_CRYSTALS){
+for(const ls of LUANSHAN_STELES){const lsSp=luanshanSteleSpec(ls);ls.maxMana=ls.maxMana||120;rechargeCrystalFromInputs(ls,dt,true,lsSp.rate);const want=lsSp.rate*dt,used=Math.min(ls.mana||0,want);ls.mana=Math.max(0,(ls.mana||0)-used);const inst=dt>0?used/dt:0,alpha=1-Math.exp(-dt*4);ls.burnRate=(ls.burnRate||0)*(1-alpha)+inst*alpha;const r_=ls.burnRate;ls.powerLv=Math.min(lsSp.lv,r_>=38?5:r_>=30?4:r_>=22?3:r_>=14?2:r_>=6?1:0);ls.oreCd=(ls.oreCd!=null?ls.oreCd:2)-dt;if(ls.oreCd<=0){const lv=ls.powerLv|0;ls.oreCd=LUANSHAN_ORE_IV[lv]||7.5;const ltx=Math.floor(ls.x/TS),lty=Math.floor(ls.y/TS),spots=[];let curOres=0;for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const tx=ltx+dx,ty=lty+dy,wx=tx*TS+16,wy=ty*TS+16;if(Math.hypot(wx-ls.x,wy-ls.y)>ABUND_R)continue;const k=tx+','+ty;if(SPAWNED_ORES[k]&&!ORE_CUT.has(k)){curOres++;continue}const _ltc=ter(tx,ty);if(_ltc!==10&&_ltc!==13)continue;if(Math.hypot(wx-CIRC.x,wy-CIRC.y)<48||tileTaken(wx,wy))continue;spots.push({tx,ty,wx,wy,k})}if(curOres<6+lv*2&&spots.length){const pk=spots[Math.floor(Math.random()*spots.length)],pools=[[['stone',.7],['coal',1]],[['stone',.45],['coal',.8],['copper',1]],[['stone',.25],['coal',.55],['copper',.83],['ironore',1]],[['coal',.2],['copper',.48],['ironore',.82],['goldore',1]],[['copper',.16],['ironore',.52],['goldore',.86],['diamond',1]],[['ironore',.24],['goldore',.66],['diamond',1]]][lv],roll=Math.random();let mat='stone';for(const [m_,p_] of pools)if(roll<p_){mat=m_;break}SPAWNED_ORES[pk.k]=mat;ORE_CUT.delete(pk.k);delete ORE_HP[pk.k];invalidateWorldTile(pk.tx,pk.ty);sparks(pk.wx,pk.wy,0,-1,5,'#72d8ff',100);FX.push({k:'ring',x:pk.wx,y:pk.wy,t:0,max:.3,r:24,c:'cyan'});saveSoft()}}}for(const c of STORAGE_CRYSTALS){const scSp=storageCrystalSpec(c),scR=scSp.r*TS;rechargeCrystalFromInputs(c,dt,true,Math.max(12,scSp.cost*4));c.cd=(c.cd||0)-dt;if(c.cd>0)continue;c.cd=.45;const outCh=CHESTS.find(q=>q.id===c.outId);if(!outCh||Math.hypot(c.x-outCh.x,c.y-outCh.y)>CRYSTAL_LINK_MAX_R)continue;if(c.mana<scSp.cost)continue;for(let i=0;i<GI.length;i++){const g=GI[i];if(!g||!g.it||g.t<.35)continue;if(Math.hypot(g.x-c.x,g.y-c.y)>scR)continue;const _scLim=containerStackMax(outCh);if(!listHasRoom(outCh.items,g.it,chestCap(outCh),_scLim))continue;c.mana-=scSp.cost;GI.splice(i,1);if(MPon&&g.gid)mpDropRemoved.add(String(g.gid));addToList(outCh.items,g.it,_scLim);sparks(g.x,g.y,0,-1,4,'#72f2ff',90);sparks(c.x,c.y-12,outCh.x-c.x,outCh.y-c.y,5,'#ffd86b',120);FX.push({k:'ring',x:c.x,y:c.y-10,t:0,max:.28,r:24,c:'cyan'});saveSoft();break}}for(const cc of CHOP_CRYSTALS){
       rechargeCrystalFromInputs(cc,dt,true);cc.cd=(cc.cd||0)-dt;if(cc.cd>0)continue;
       if(cc.mana<CHOP_CRYSTAL_MANA_COST){cc.cd=.5;continue}
       const st=chopCrystalStats(cc),cx0=Math.floor((cc.x-CHOP_CRYSTAL_R)/TS),cx1=Math.floor((cc.x+CHOP_CRYSTAL_R)/TS),cy0=Math.floor((cc.y-CHOP_CRYSTAL_R)/TS),cy1=Math.floor((cc.y+CHOP_CRYSTAL_R)/TS);
@@ -6998,12 +8031,13 @@ function drawLamp(l){
     rr(l.x-7*s,gy-58*s,14*s,16*s,3,'#ffd45a','#201a20');
   }
   const dk=(typeof ENV!=='undefined'?ENV.darkness:0);
-  const pulse=.88+.12*Math.sin(T*7+(l.x+l.y)*.05);
-  const str=(.22+dk*.95)*pulse;
+  const pulse=.90+.10*Math.sin(T*7+(l.x+l.y)*.05);
+  const str=(.26+dk*1.15)*pulse;
   ctx.save();
   ctx.globalCompositeOperation='lighter';
-  glow('yellow',l.x,gy-44*s,72*s,.42*str);
-  glow('white',l.x,gy-44*s,18*s,.75*str);
+  glow('yellow',l.x,l.y-46*s,24*s,.22*str);
+  glow('yellow',l.x,gy-44*s,82*s,.52*str);
+  glow('white',l.x,gy-44*s,22*s,.85*str);
   ctx.restore();
 }
 function placeLamp(){
@@ -7020,9 +8054,9 @@ function placeLamp(){
 function placeWall(kind){if(chestCount(kind)<=0){toast('沒有牆體了');hbBack();return}const pt=placeTargetPos();if(pt.tooFar){toast('距離太遠，請靠近一點再放置');return}const x=pt.x,y=pt.y;if(Math.abs(P.x-x)<26&&Math.abs(P.y-y)<26){toast('不能在腳下放置牆體');return}if(!chestSpotFree(x,y))return;WALLS.push({id:uid(),k:kind,x,y});useChestItem(kind);sfx('hit');sparks(x,y,0,-1,5,'#cfd8e3',100);FX.push({k:'ring',x,y,t:0,max:.24,r:24,c:'yellow'});save()}
 function hasWallAt(x,y,k){return WALLS.some(o=>(!k||o.k===k)&&Math.abs(o.x-x)<4&&Math.abs(o.y-y)<4)}
 function drawWall(w){const st=w.k==='wall_stone',x=w.x,y=w.y,hasN=hasWallAt(x,y-TS,w.k),hasS=hasWallAt(x,y+TS,w.k),hasW=hasWallAt(x-TS,y,w.k),hasE=hasWallAt(x+TS,y,w.k),hasNW=hasWallAt(x-TS,y-TS,w.k),hasNE=hasWallAt(x+TS,y-TS,w.k),hasSW=hasWallAt(x-TS,y+TS,w.k),hasSE=hasWallAt(x+TS,y+TS,w.k),x0=x-16,x1=x+16,y0=y-18,y1=y+14,fx0=x0-(hasW?.5:0),fx1=x1+(hasE?.5:0),fy0=y0-(hasN?.5:0),fy1=y1+(hasS?.5:0),fw=fx1-fx0,fh=fy1-fy0,topCol=st?'#96a0ae':'#b47b48',sideCol=st?'#6d7582':'#8a5a32',trimCol=st?'#525965':'#5c381a',lineCol=st?'rgba(38,42,50,.42)':'rgba(60,34,12,.45)';if(!hasS)shadow(x,y+9,14);if(hasS){ctx.fillStyle=topCol;ctx.fillRect(fx0,fy0,fw,fh)}else{ctx.fillStyle=topCol;ctx.fillRect(fx0,fy0,fw,y-2-fy0+.5);ctx.fillStyle=trimCol;ctx.fillRect(fx0,y-2,fw,2.5);ctx.fillStyle=sideCol;ctx.fillRect(fx0,y+.5,fw,13.5);ctx.strokeStyle=lineCol;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0,y+7);ctx.lineTo(x1,y+7);ctx.moveTo(x,y+.5);ctx.lineTo(x,y+7);ctx.moveTo(x-8,y+7);ctx.lineTo(x-8,y1);ctx.moveTo(x+8,y+7);ctx.lineTo(x+8,y1);ctx.stroke()}ctx.fillStyle='#241a20';if(!hasN){const bx0=(hasW&&hasNW)?x0-2:fx0,bx1=(hasE&&hasNE)?x1+2:fx1;ctx.fillRect(bx0,y0,bx1-bx0,2)}if(!hasS){const bx0=(hasW&&hasSW)?x0-2:fx0,bx1=(hasE&&hasSE)?x1+2:fx1;ctx.fillRect(bx0,y1-2,bx1-bx0,2);if(hasW&&hasSW)ctx.fillRect(x0-2,y-2,2,y1-(y-2));if(hasE&&hasSE)ctx.fillRect(x1,y-2,2,y1-(y-2))}if(!hasW)ctx.fillRect(x0,fy0,2,fh);if(!hasE)ctx.fillRect(x1-2,fy0,2,fh)}
-function isPlaceableHotbarId(id){return id==='stele'||id==='abundance_stele'||id==='luanshan_stele'||id==='berserk_stele'||id==='storage_crystal'||id==='plant_crystal'||id==='chop_crystal'||id==='attack_crystal'||id==='transfer_crystal'||id==='mana_stele'||id==='energy_stele'||id==='wall_stone'||id==='wall_wood'||id==='street_lamp'||id==='storechest'||id==='storefurnace'||id==='storeenchant'||id==='herodotus_library'||!!(typeof SHELF_DEFS!=='undefined'&&SHELF_DEFS[id])||id==='storecart'||id==='shovel'||!!TOOL_DEFS[id]||id==='sapling'||String(id).startsWith('floor_')}
+function isPlaceableHotbarId(id){return id==='stele'||id==='abundance_stele'||id==='luanshan_stele'||id==='berserk_stele'||id==='storage_crystal'||id==='plant_crystal'||id==='chop_crystal'||id==='attack_crystal'||id==='transfer_crystal'||id==='mana_stele'||id==='energy_stele'||id==='wall_stone'||id==='wall_wood'||id==='street_lamp'||id==='storechest'||id==='storefurnace'||id==='storeenchant'||id==='herodotus_library'||!!(typeof SHELF_DEFS!=='undefined'&&SHELF_DEFS[id])||id==='storecart'||id==='shovel'||id==='hoe'||!!CROP_BY_SEED[id]||!!TOOL_DEFS[id]||id==='sapling'||String(id).startsWith('floor_')}
 function triggerHotbarPlace(hsel){if(!hsel)return false;if(TOOL_DEFS[hsel])return useHarvestTool(hsel);if(hsel==='stele'){P.toolAnim=.18;placeStele()}
-  else if(hsel==='abundance_stele'){P.toolAnim=.18;placeAbundanceStele()}else if(hsel==='luanshan_stele'){P.toolAnim=.18;placeLuanshanStele()}else if(hsel==='berserk_stele'){P.toolAnim=.18;placeBerserkStele()}else if(hsel==='storage_crystal'){P.toolAnim=.18;placeStorageCrystal()}else if(hsel==='plant_crystal'){P.toolAnim=.18;placePlantCrystal()}else if(hsel==='chop_crystal'){P.toolAnim=.18;placeChopCrystal()}else if(hsel==='attack_crystal'){P.toolAnim=.18;placeAttackCrystal()}else if(hsel==='transfer_crystal'){P.toolAnim=.18;placeTransferCrystal()}else if(hsel==='mana_stele'){P.toolAnim=.18;placeManaStele()}else if(hsel==='energy_stele'){P.toolAnim=.18;placeEnergyStele()}else if(hsel==='wall_stone'||hsel==='wall_wood'){P.toolAnim=.16;placeWall(hsel)}else if(hsel==='street_lamp'){P.toolAnim=.16;placeLamp()}else if(hsel==='storechest'){P.toolAnim=.18;placeChest()}else if(hsel==='storefurnace'){P.toolAnim=.18;placeFurnace()}else if(hsel==='storeenchant'){P.toolAnim=.18;placeEnchantTable()}else if(hsel==='herodotus_library'){P.toolAnim=.18;placeHerodotusLibrary()}else if(typeof SHELF_DEFS!=='undefined'&&SHELF_DEFS[hsel]){P.toolAnim=.18;placeShelf(hsel)}else if(hsel==='storecart')placeCart();else if(hsel==='shovel'){P.toolAnim=.2;digFloor()}else if(hsel==='sapling'){P.toolAnim=.18;plantSapling()}else if(String(hsel).startsWith('floor_')){P.toolAnim=.16;placeFloor(hsel)}else return false;return true}
+  else if(hsel==='abundance_stele'){P.toolAnim=.18;placeAbundanceStele()}else if(hsel==='luanshan_stele'){P.toolAnim=.18;placeLuanshanStele()}else if(hsel==='berserk_stele'){P.toolAnim=.18;placeBerserkStele()}else if(hsel==='storage_crystal'){P.toolAnim=.18;placeStorageCrystal()}else if(hsel==='plant_crystal'){P.toolAnim=.18;placePlantCrystal()}else if(hsel==='chop_crystal'){P.toolAnim=.18;placeChopCrystal()}else if(hsel==='attack_crystal'){P.toolAnim=.18;placeAttackCrystal()}else if(hsel==='transfer_crystal'){P.toolAnim=.18;placeTransferCrystal()}else if(hsel==='mana_stele'){P.toolAnim=.18;placeManaStele()}else if(hsel==='energy_stele'){P.toolAnim=.18;placeEnergyStele()}else if(hsel==='wall_stone'||hsel==='wall_wood'){P.toolAnim=.16;placeWall(hsel)}else if(hsel==='street_lamp'){P.toolAnim=.16;placeLamp()}else if(hsel==='storechest'){P.toolAnim=.18;placeChest()}else if(hsel==='storefurnace'){P.toolAnim=.18;placeFurnace()}else if(hsel==='storeenchant'){P.toolAnim=.18;placeEnchantTable()}else if(hsel==='herodotus_library'){P.toolAnim=.18;placeHerodotusLibrary()}else if(typeof SHELF_DEFS!=='undefined'&&SHELF_DEFS[hsel]){P.toolAnim=.18;placeShelf(hsel)}else if(hsel==='storecart')placeCart();else if(hsel==='shovel'){P.toolAnim=.2;digFloor()}else if(hsel==='hoe'){P.toolAnim=.2;useHoe()}else if(CROP_BY_SEED[hsel]){P.toolAnim=.18;plantCrop(hsel)}else if(hsel==='sapling'){P.toolAnim=.18;plantSapling()}else if(String(hsel).startsWith('floor_')){P.toolAnim=.16;placeFloor(hsel)}else return false;return true}
 function placeTargetPos(){
   const mw=(touchMode&&_touchPlaceWorld)?_touchPlaceWorld:mouseWorld();
   if(mw){const x=snapC(mw.x),y=snapC(mw.y);return{x,y,tooFar:Math.hypot(x-P.x,y-P.y)>PLACE_MAX_DIST}}
@@ -7035,8 +8069,8 @@ function drawPlacePreview(){
   }
   if(state!=='play'||!P||TESTROOM.on||(touchMode&&!_touchPlaceWorld))return;
   const _rawHs=P.hb&&P.hb[P.hbSel],hsel=(_rawHs&&typeof _rawHs==='object')?_rawHs.pot:_rawHs;
-  const isFloor=String(hsel).startsWith('floor_'),isShovel=hsel==='shovel',isSapling=hsel==='sapling',isTool=!!TOOL_DEFS[hsel];
-  if(hsel!=='stele'&&hsel!=='abundance_stele'&&hsel!=='luanshan_stele'&&hsel!=='berserk_stele'&&hsel!=='storage_crystal'&&hsel!=='plant_crystal'&&hsel!=='chop_crystal'&&hsel!=='attack_crystal'&&hsel!=='transfer_crystal'&&hsel!=='mana_stele'&&hsel!=='energy_stele'&&hsel!=='wall_stone'&&hsel!=='wall_wood'&&hsel!=='street_lamp'&&hsel!=='storechest'&&hsel!=='storefurnace'&&hsel!=='storeenchant'&&hsel!=='herodotus_library'&&!SHELF_DEFS[hsel]&&!isShovel&&!isTool&&!isFloor&&!isSapling)return;
+  const isFloor=String(hsel).startsWith('floor_'),isShovel=hsel==='shovel',isHoe=hsel==='hoe',isSeed=!!CROP_BY_SEED[hsel],isSapling=hsel==='sapling',isTool=!!TOOL_DEFS[hsel];
+  if(hsel!=='stele'&&hsel!=='abundance_stele'&&hsel!=='luanshan_stele'&&hsel!=='berserk_stele'&&hsel!=='storage_crystal'&&hsel!=='plant_crystal'&&hsel!=='chop_crystal'&&hsel!=='attack_crystal'&&hsel!=='transfer_crystal'&&hsel!=='mana_stele'&&hsel!=='energy_stele'&&hsel!=='wall_stone'&&hsel!=='wall_wood'&&hsel!=='street_lamp'&&hsel!=='storechest'&&hsel!=='storefurnace'&&hsel!=='storeenchant'&&hsel!=='herodotus_library'&&!SHELF_DEFS[hsel]&&!isShovel&&!isHoe&&!isSeed&&!isTool&&!isFloor&&!isSapling)return;
   if(hsel==='stele'?(P.stele||0)<=0:chestCount(hsel)<=0)return;
   const pt=placeTargetPos(),x=pt.x,y=pt.y;
   let ok=!pt.tooFar,reason=pt.tooFar?'距離太遠':'';
@@ -7087,6 +8121,8 @@ function drawPlacePreview(){
   else if(hsel==='storeenchant')drawEnchantTableBody(x,y+11,26,15,false);else if(hsel==='herodotus_library')drawHerodotusLibraryBody(x+TS/2,y+11,58,true);
   else if(SHELF_DEFS[hsel])drawShelfBody(x,y+11,26,SHELF_DEFS[hsel]);
   else if(isShovel)drawItemArt('shovel',x-12,y-14,24);
+  else if(isHoe)drawItemArt('hoe',x-12,y-14,24);
+  else if(isSeed)drawItemArt(hsel,x-12,y-14,24);
   else if(isTool)drawItemArt(hsel,x-12,y-14,24);
   else if(isSapling)drawItemArt('sapling',x-14,y-18,28);
   else if(isFloor){const col=tcol(FLOOR_ITEM_TO_TER[hsel]??0,0,8);ctx.fillStyle=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;ctx.fillRect(x-TS/2+2,y-TS/2+2,TS-4,TS-4)}
@@ -7117,6 +8153,7 @@ const DEV_WAND_LIST=[
 let GRAV_HOLD=null;
 function grantDevTools(){
   if(!P||!P.isAdmin)return;
+  if(typeof syncCreativePets==='function')syncCreativePets();
   for(const d of DEV_WAND_LIST){
     if(!P.bag.some(x=>x&&itemDisplayHasId(x,d.id))){
       addBagItem(normalizeItemData({id:uid(),s:'tool',q:d.q,lv:1,af:[],pot:d.id,nm:d.name,n:1}));
@@ -7320,7 +8357,7 @@ function enterDebugWorld(){
     const it=creativeMakeNamedEquipment(row);if(it){setItemDisplayName(it,row.name);addBagItem(it)}
   }
   for(const cid of Object.keys(ITEM_DEFINITIONS.collectibles)){
-    const need=(cid==='rare_square_pebble'||cid==='snow_claw')?4:1;
+    const need=(cid==='rare_square_pebble'||['snow_claw','boar_hoof','imp_wing','wraith_feather','golem_crystal'].includes(cid))?4:1;
     const have=P.bag.filter(x=>x&&itemDisplayId(x)===cid).length+(P.collection||[]).filter(x=>x&&itemDisplayId(x)===cid).length;
     for(let i=have;i<need;i++)addBagItem(createCollectible(cid));
   }
@@ -7544,6 +8581,278 @@ function placeChest(){if(chestCount('storechest')<=0){toast('沒有箱子了');h
   CHESTS.push({id:uid(),x,y,items:[]});useChestItem('storechest');chestPlaceFx(x,y);toast('已放置箱子');save()}
 function placeCart(){const cs=carts();if(chestCount('storecart')<=0){toast('沒有箱子小車了');hbBack();return}if(cs.length>=CART_MAX){toast('每位玩家最多只能放出 '+CART_MAX+' 台箱子小車');return}
   useChestItem('storecart');cs.push({id:uid(),items:[],mods:[]});chestPlaceFx(P.x,P.y);toast('箱子小車已放出，會跟著你（點擊開啟）');save()}
+/* ---------- 隨從（寵物）系統 ---------- */
+const PET_DEFS=Object.freeze({
+  red_dragon:Object.freeze({
+    id:'red_dragon',name:'聖獸紅龍',q:5,lightRadius:175,lightColor:'#ff7a2a',
+    atk:45,hp:250,mp:120,def:18,spd:10,crit:8,critDmg:25,dmgPct:15,statusDmg:25,hr:4,mr:4,fireCd:2.4,fireRange:320,fireDmgMul:0.75,fireBurn:4,
+    display:Object.freeze({category:'pet',icon:'red_dragon'}),
+    components:Object.freeze({itemKind:'pet',petId:'red_dragon',category:'pet',rarity:'mythic',stackable:false,maxStack:1,lightRadius:175,description:'散發熾熱火光的神聖紅龍，裝備出戰後提供隨身照明（驅散黑暗並免疫暴風雪／黑夜寒冷減益），並大幅強化玩家屬性：攻擊 +45、最大生命 +250、最大魔力 +120、防禦 +18、移速 +10、暴擊率 +8%、暴擊傷害 +25%、總傷害 +15%、狀態傷害 +25%、生命與魔力回復 +4/秒，且會自動朝附近敵人噴吐附帶灼燒的龍息火球。'})
+  }),
+  golem_bearer:Object.freeze({
+    id:'golem_bearer',name:'托舉魔象',q:3,
+    hp:300,def:40,atk:35,critDmg:20,dmgPct:10,hr:3,
+    display:Object.freeze({category:'pet',icon:'golem_bearer'}),
+    components:Object.freeze({itemKind:'pet',petId:'golem_bearer',category:'pet',rarity:'epic',stackable:false,maxStack:1,description:'強化玩家屬性（最大生命 +300、防禦 +40、攻擊 +35、暴擊傷害 +20%、總傷害 +10%、生命回復 +3/秒），並可於鐵匠鋪鑲嵌最多 2 座任意石碑（可重複），將石碑懸浮於身旁並觸發隨身效果：法陣類石碑展開半徑減半的隨身法陣（每座每秒消耗 2 魔力，不可調功率）；傳送石碑使回程傳送免消耗傳送捲軸；儲能石碑每座提供 +2,500 最大魔力；法力石碑每座消耗背包或箱子小車內的可燃燒素材並提供每秒 +4 魔力回復。'})
+  })
+});
+const STELE_SOCKET_POTS=new Set(['stele','abundance_stele','luanshan_stele','berserk_stele','mana_stele','energy_stele']);
+const AURA_STELE_POTS=new Set(['abundance_stele','luanshan_stele','berserk_stele']);
+const isGolemPet=it=>!!(it&&isPetItem(it)&&itemDisplayId(it)==='golem_bearer');
+function ensurePetSteles(it){if(!it)return;if(!Array.isArray(it.steles))it.steles=[];it.steles=it.steles.filter(x=>x&&STELE_SOCKET_POTS.has(x.pot)).slice(0,2)}
+function hasActiveGolemStele(pot){if(typeof activePetItems!=='function')return false;return activePetItems().some(it=>isGolemPet(it)&&Array.isArray(it.steles)&&it.steles.some(s=>s&&s.pot===pot))}
+function petManaSteleFuelSec(it){if(!it)return 0;const s=manaSteleFuelSec(it);if(s>0)return s;if(it.mat&&FUEL[it.mat])return FUEL[it.mat];return 0}
+function socketSteleIntoPet(pet,mat){
+  if(!isGolemPet(pet)||!mat||!STELE_SOCKET_POTS.has(mat.pot))return eqMsg('托舉魔象只能鑲嵌石碑');
+  ensurePetSteles(pet);
+  if(pet.steles.length>=2)return eqMsg('托舉魔象最多只能鑲嵌 2 座石碑');
+  if(mat._fromCounter){if((P.stele||0)<=0)return eqMsg('沒有傳送石碑了');P.stele--}
+  else if(!consumeBagItem(mat,1))return eqMsg('石碑數量不足');
+  const nm=(POT_META[mat.pot]&&POT_META[mat.pot].name)||mat.nm||mat.pot;
+  pet.steles.push({pot:mat.pot,nm,q:mat.pot==='stele'?0:(mat.q!=null?mat.q|0:3)});
+  applyEquip();sfx('level');save();SM.ft=performance.now();
+  eqMsg('成功為托舉魔象鑲嵌 '+nm+'（'+pet.steles.length+'/2）');
+  return true;
+}
+function unsocketAllStelesFromPet(pet){
+  if(!isGolemPet(pet))return false;
+  ensurePetSteles(pet);
+  if(!pet.steles.length)return false;
+  const cost=100*pet.steles.length;
+  if((P.gold|0)<cost){eqMsg('摘除全部鑲嵌物需要 '+cost+' 金幣');return false}
+  const needBag=pet.steles.filter(x=>x.pot!=='stele').length;
+  if(bagCount()+needBag>bagMax()){eqMsg(`背包空間不足（需 ${needBag} 格）`);return false}
+  const taken=pet.steles.splice(0,pet.steles.length);
+  P.gold-=cost;
+  for(const st of taken){
+    if(st.pot==='stele')P.stele=(P.stele||0)+1;
+    else addBagItem({id:uid(),s:'tool',q:st.q??3,lv:1,af:[],pot:st.pot,nm:(POT_META[st.pot]&&POT_META[st.pot].name)||st.nm||st.pot,n:1});
+  }
+  applyEquip();sfx('pot');save();
+  eqMsg(`已摘除全部 ${taken.length} 個鑲嵌物`);
+  return true;
+}
+const isPetItem=it=>itemDisplayCategory(it)==='pet'&&!!itemDisplayId(it);
+function makePetItem(id){const d=PET_DEFS[id];if(!d)return null;const o={id:uid(),s:'tool',q:d.q|0,lv:1,af:[],pot:'pet',petId:id,n:1,nm:d.name};if(id==='golem_bearer')o.steles=[];return normalizeItemData(o)}
+const PETR=[];
+function petCap(){return Math.max(1,(P&&Number(P.petCap)||2)+(P&&P.st&&Number(P.st.petCap)||0))}
+function activePetItems(){
+  if(!P||!Array.isArray(P.petStorage)||!Array.isArray(P.activePets))return[];
+  const byId=new Map(P.petStorage.filter(Boolean).map(it=>[it.id,it]));
+  const out=[];
+  for(const aid of P.activePets){const it=byId.get(aid);if(it&&PET_DEFS[itemDisplayId(it)])out.push(it);if(out.length>=petCap())break}
+  return out;
+}
+function isPetEquipped(it){return !!(it&&P&&Array.isArray(P.activePets)&&P.activePets.includes(it.id))}
+function hasActiveLightPet(){return activePetItems().some(it=>{const d=PET_DEFS[itemDisplayId(it)];return d&&d.lightRadius>0})}
+function syncCreativePets(){
+  if(!P||!(P.creative||P.isAdmin))return;
+  if(!Array.isArray(P.petStorage))P.petStorage=[];
+  if(!Array.isArray(P.activePets))P.activePets=[];
+  const hasBag=(P.bag||[]).some(x=>isPetItem(x)&&itemDisplayId(x)==='red_dragon');
+  const hasStore=P.petStorage.some(x=>isPetItem(x)&&itemDisplayId(x)==='red_dragon');
+  if(!hasBag&&!hasStore){
+    const dragon=makePetItem('red_dragon');
+    if(dragon)addBagItem(dragon);
+  }
+}
+function storePetToStorage(it){
+  if(!isPetItem(it)||!P.bag.includes(it))return eqMsg('這不是可放入隨從空間的隨從物品');
+  if(!Array.isArray(P.petStorage))P.petStorage=[];
+  if(P.petStorage.includes(it))return;
+  moveBagItem(it,P.petStorage);
+  EQ.sel=null;applyEquip();save();eqMsg('已放入隨從空間');
+}
+function takePetFromStorage(it){
+  if(!isPetItem(it)||!(P.petStorage||[]).includes(it))return eqMsg('隨從空間找不到這個隨從');
+  if(bagCount()>=bagMax())return eqMsg('背包已滿，無法移回背包');
+  if(Array.isArray(P.activePets)){const i=P.activePets.indexOf(it.id);if(i>=0)P.activePets.splice(i,1)}
+  moveItemToBag(it,P.petStorage);
+  EQ.sel=null;applyEquip();save();eqMsg('已移回背包');
+}
+function toggleEquipPetItem(it){
+  if(!P||!isPetItem(it))return;
+  if(!(P.petStorage||[]).includes(it))return eqMsg('請先將隨從放入隨從空間');
+  if(!Array.isArray(P.activePets))P.activePets=[];
+  const idx=P.activePets.indexOf(it.id);
+  if(idx>=0){P.activePets.splice(idx,1);applyEquip();save();sfx('pot');return eqMsg('已收回 '+itemDisplayName(it))}
+  if(P.activePets.length>=petCap())return eqMsg('出戰隨從已達上限（'+petCap()+' 隻）');
+  P.activePets.push(it.id);applyEquip();save();sfx('level');eqMsg('已裝備出戰 '+itemDisplayName(it));
+}
+function petUpdate(dt){
+  if(!P)return;
+  if(P.creative||P.isAdmin)syncCreativePets();
+  const act=activePetItems();
+  while(PETR.length<act.length){const k=PETR.length;PETR.push({id:itemDisplayId(act[k]),itemId:act[k].id,x:P.x-36*(k+1),y:P.y-18,face:P.face||1,w:0,cd:0.8})}
+  if(PETR.length>act.length)PETR.length=act.length;
+  for(let i=0;i<act.length;i++){
+    const pt=PETR[i],pit=act[i];pt.id=itemDisplayId(pit);pt.itemId=pit.id;pt.steles=Array.isArray(pit.steles)?pit.steles:[];
+    const ang=(P.dx||P.dy)?Math.atan2(P.dy,P.dx):0;
+    const side=(i%2===0?1:-1),tx=P.x-Math.cos(ang)*36+Math.cos(ang+side*1.3)*26,ty=P.y-Math.sin(ang)*36+Math.sin(ang+side*1.3)*22-8;
+    const ex=tx-pt.x,ey=ty-pt.y,d=Math.hypot(ex,ey);
+    if(d>420){pt.x=tx;pt.y=ty}
+    else if(d>8){const st=Math.min(d-6,(170+d*4.5)*dt);pt.x+=ex/d*st;pt.y+=ey/d*st;pt.w+=st}
+    if(Math.abs(ex)>4)pt.face=ex>=0?1:-1;else pt.face=P.face||1;
+    const def=PET_DEFS[pt.id];
+    if(def&&def.fireCd>0&&state==='play'&&!(P.isAdmin&&adminFreezeMobs)){
+      pt.cd=Math.max(0,(pt.cd||0)-dt);
+      if(pt.cd<=0){
+        let best=null,bd=def.fireRange||320;
+        for(const e of E){if(!e||e.dead||e.spawnT>0||e.vanish)continue;const ed=Math.hypot(e.x-pt.x,e.y-pt.y);if(ed<bd){bd=ed;best=e}}
+        if(best){
+          const fa=Math.atan2(best.y-pt.y,best.x-pt.x);
+          pt.face=Math.cos(fa)>=0?1:-1;
+          const sx=pt.x+pt.face*10,sy=pt.y-8;
+          shootArrow(sx,sy,fa,Math.max(18,(P.atk||20)*(def.fireDmgMul||0.75)),1,'f',120,def.fireBurn||4,{range:8,spMul:1.25});
+          FX.push({k:'flare',x:sx,y:sy,t:0,max:.2,r:24,c:'orange'});
+          sparks(sx,sy,Math.cos(fa),Math.sin(fa),4,'orange',140);
+          pt.cd=def.fireCd;
+        }else pt.cd=0.35;
+      }
+    }
+    if(pt.id==='golem_bearer'&&state==='play'){
+      const stList=pt.steles||[];
+      // 1) 法陣類石碑：半徑減半、不可調功率，每座每秒消耗 2 點魔力
+      const auraCount=stList.filter(s=>s&&AURA_STELE_POTS.has(s.pot)).length;
+      if(auraCount>0&&!TESTROOM.on){
+        const needMp=auraCount*2*dt;
+        if((P.mp||0)>=needMp&&P.mp>0){
+          P.mp=Math.max(0,P.mp-needMp);pt.auraActive=true;
+          const pr=ABUND_R*0.5,dP=Math.hypot(P.x-pt.x,P.y-pt.y);
+          if(stList.some(s=>s&&s.pot==='abundance_stele')&&dP<=pr)addEffect('regen',1,2,{src:'魔象豐饒法陣',quiet:1});
+          if(stList.some(s=>s&&s.pot==='luanshan_stele')){
+            if(dP<=pr){addEffect('swift',1,2,{src:'魔象巒山法陣',quiet:1});addEffect('defense',1,2,{src:'魔象巒山法陣',quiet:1})}
+            pt.oreCd=(pt.oreCd!=null?pt.oreCd:2)-dt;
+            if(pt.oreCd<=0){
+              pt.oreCd=LUANSHAN_ORE_IV[0]||7.5;
+              const ltx=Math.floor(pt.x/TS),lty=Math.floor(pt.y/TS),spots=[];let curOres=0;
+              for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
+                const tx=ltx+dx,ty=lty+dy,wx=tx*TS+16,wy=ty*TS+16;
+                if(Math.hypot(wx-pt.x,wy-pt.y)>pr)continue;
+                const k=tx+','+ty;if(SPAWNED_ORES[k]&&!ORE_CUT.has(k)){curOres++;continue}
+                const _ltc=ter(tx,ty);if(_ltc!==10&&_ltc!==13)continue;
+                if(Math.hypot(wx-CIRC.x,wy-CIRC.y)<48||tileTaken(wx,wy))continue;
+                spots.push({tx,ty,wx,wy,k});
+              }
+              if(curOres<4&&spots.length){
+                const pk=spots[Math.floor(Math.random()*spots.length)],mat=Math.random()<0.7?'stone':'coal';
+                SPAWNED_ORES[pk.k]=mat;ORE_CUT.delete(pk.k);delete ORE_HP[pk.k];
+                sparks(pk.wx,pk.wy,0,-1,5,'#72d8ff',100);FX.push({k:'ring',x:pk.wx,y:pk.wy,t:0,max:.3,r:24,c:'cyan'});saveSoft();
+              }
+            }
+          }
+          if(stList.some(s=>s&&s.pot==='berserk_stele')&&dP<=pr){addEffect('strength',1,2,{src:'魔象狂戰法陣',quiet:1});addEffect('bloodlust',1,2,{src:'魔象狂戰法陣',quiet:1})}
+        }else pt.auraActive=false;
+      }else pt.auraActive=false;
+      // 2) 法力石碑：消耗背包或箱子小車內可燃燒素材，每座每秒產魔 4 點
+      if(!Array.isArray(pt.burns))pt.burns=[0,0];
+      for(let si=0;si<stList.length;si++){
+        if(!stList[si]||stList[si].pot!=='mana_stele')continue;
+        if((pt.burns[si]||0)<=0&&(P.mp||0)<(P.maxmp||100)){
+          let burned=false;
+          const tryBurnList=(arr,isBag)=>{
+            if(!Array.isArray(arr))return false;
+            for(let idx=0;idx<arr.length;idx++){
+              const fit=arr[idx];if(!fit||fit.locked)continue;
+              const sec=petManaSteleFuelSec(fit);if(sec<=0)continue;
+              if((fit.n||1)>1)fit.n-=1;else if(isBag)removeBagItem(fit,{recalc:false});else arr.splice(idx,1);
+              pt.burns[si]=sec;
+              sparks(pt.x,pt.y-8,0,-1,4,'#ffb04a',90);
+              saveSoft();
+              return true;
+            }
+            return false;
+          };
+          burned=tryBurnList(P.bag,true);
+          if(!burned&&typeof carts==='function'){for(const c_ of carts()){if(tryBurnList(c_.items,false))break}}
+        }
+        if((pt.burns[si]||0)>0){
+          const step=Math.min(dt,pt.burns[si]);
+          pt.burns[si]-=step;
+          P.mp=Math.min(P.maxmp||100,(P.mp||0)+4*step);
+        }
+      }
+    }
+  }
+}
+function drawPetArt(id,cx,cy,sz,face,animT,isField=false){
+  const def=PET_DEFS[id];if(!def)return;
+  ctx.save();ctx.translate(cx,cy);if(face<0)ctx.scale(-1,1);
+  const gp=window.GearPng;
+  if(gp&&!isField&&gp.itemIcon(def.name,-sz/2,-sz/2,sz)){ctx.restore();return}
+  if(gp&&gp.hasPet&&gp.hasPet(def.name)){
+    const pr=gp.pet(def.name,sz,animT);
+    if(pr&&pr.hideOrig){ctx.restore();return}
+    ctx.save();drawPetDefault(id,sz,animT);ctx.restore();
+    gp.pet(def.name,sz,animT);
+    ctx.restore();return;
+  }
+  if(gp&&((isField&&gp.itemIcon(def.name+'@field',-sz/2,-sz/2,sz))||gp.itemIcon(def.name,-sz/2,-sz/2,sz))){ctx.restore();return}
+  drawPetDefault(id,sz,animT);ctx.restore();return;
+}
+function drawPetDefault(id,sz,animT){
+  const s=sz/36,flap=Math.sin((animT||0)*7)*.28;
+  ctx.save();ctx.scale(s,s);
+  if(id==='red_dragon'){
+    // 粗略示意版聖獸紅龍外觀（後續可用調整台換成 PNG）
+    ctx.save();ctx.translate(-3,-4);ctx.rotate(-.35+flap);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-14,-11);ctx.lineTo(-17,1);ctx.lineTo(-9,4);ctx.closePath();
+    ctx.fillStyle='#a82018';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#3a0c08';ctx.stroke();ctx.restore();
+    // 尾巴
+    ctx.strokeStyle='#c92c20';ctx.lineWidth=3.2;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(-6,6);ctx.quadraticCurveTo(-15,10,-17,2);ctx.stroke();
+    ctx.fillStyle='#ff9a2a';ctx.beginPath();ctx.arc(-17,1,2.6,0,TAU);ctx.fill();
+    // 身體與金色腹甲
+    ell(0,2,9.5,8,'#d93829');
+    ell(2,3,5.5,5.5,'#f4c45a',false);
+    // 龍頭與龍角
+    ell(7,-6,7,5.8,'#e04030');
+    ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.moveTo(4,-10);ctx.lineTo(-1,-16);ctx.lineTo(7,-11);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(9.5,-7,1.6,0,TAU);ctx.fill();
+  }else if(id==='golem_bearer'){
+    const armY=Math.sin((animT||0)*4)*1.5;
+    // 雙腳與石軀
+    rr(-7,5,5.5,7,2,'#4a505c');rr(1.5,5,5.5,7,2,'#4a505c');
+    ell(0,0,10.5,9.5,'#646c7a');
+    ell(-6,-4,4.2,3.8,'#828b9c');ell(6,-4,4.2,3.8,'#828b9c');
+    // 胸口裂紋符文
+    ctx.strokeStyle='#82e84a';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(0,3.5);ctx.lineTo(4,0);ctx.stroke();
+    // 舉起托舉雙臂
+    ell(-11,-5+armY,4,5.2,'#6e7786');ell(11,-5+armY,4,5.2,'#6e7786');
+    // 頭部與發光雙眼
+    ell(0,-9.5,6.5,5.2,'#8e97a8');
+    rr(-4.2,-11,8.4,2.4,1,'#1c2028');
+    ctx.fillStyle='#9ef08a';ctx.fillRect(-2.6,-10.4,1.6,1.4);ctx.fillRect(1.1,-10.4,1.6,1.4);
+  }
+  ctx.restore();
+}
+function drawPet(pt){
+  const def=PET_DEFS[pt.id];if(!def)return;
+  const bob=Math.sin(T*4.2+pt.x*.05)*2.5;
+  shadow(pt.x,pt.y+9,12);
+  if(def.lightRadius>0){
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    glow('orange',pt.x,pt.y-8+bob,28,.34+.08*Math.sin(T*5.5));
+    ctx.restore();
+  }
+  const stList=pt.id==='golem_bearer'&&Array.isArray(pt.steles)?pt.steles.filter(Boolean):[];
+  const ocx=pt.x,ocy=pt.y-8,orx=22,ory=14;
+  const drawOrbitStele=(st,si)=>{
+    const ang=T*1.35+si*(TAU/stList.length);
+    const sx=ocx+Math.cos(ang)*orx,sy=ocy+Math.sin(ang)*ory;
+    ctx.save();ctx.globalCompositeOperation='lighter';glow('cyan',sx,sy,10,.22);ctx.restore();
+    drawItemArt(st.pot,sx-9,sy-9,18);
+  };
+  if(stList.length){
+    ctx.save();ctx.strokeStyle='rgba(159,232,255,.32)';ctx.lineWidth=1.1;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.ellipse(ocx,ocy,orx,ory,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    stList.forEach((st,si)=>{const ang=T*1.35+si*(TAU/stList.length);if(Math.sin(ang)<0)drawOrbitStele(st,si)});
+  }
+  drawPetArt(pt.id,pt.x,pt.y-7+bob,36,pt.face||1,T,true);
+  if(stList.length){
+    stList.forEach((st,si)=>{const ang=T*1.35+si*(TAU/stList.length);if(Math.sin(ang)>=0)drawOrbitStele(st,si)});
+  }
+}
 /* 跟隨：每台小車跟著前一台（第一台跟玩家），保持間距；再做兩兩分離，確保不會重疊 */
 function cartFollowList(list,tx,ty,dx,dy,dt,n){
   let l=Math.hypot(dx,dy);if(l<.01){dx=0;dy=1;l=1}dx/=l;dy/=l;
@@ -7697,6 +9006,164 @@ function drawBankUI(){
   ebtn(rx+rw-154,by,138,34,paid?'存取保險箱':'付 100 金幣開啟',bankRentOrOpenBox,paid||(P.gold|0)>=BANK_BOX_FEE?'#3c684d':'#40364d');
   if(performance.now()<EQ.mt){const my=py+ph-110;rb(rx+rw/2-150,my,300,26,8,'rgba(0,0,0,.85)',false);txt(EQ.msg,rx+rw/2,my+13,13,'#ffe9a0','center','#000',4)}
 }
+const JEWELER_BOX_SLOTS=96,JEWELER_BOX_FEE=500;
+const JEWELER_PURITIES=[
+  {q:-1,n:'全部',c:'#e8e0f8'},
+  {q:0,n:'碎裂',c:QC[0]},
+  {q:1,n:'瑕疵',c:QC[1]},
+  {q:2,n:'無瑕',c:QC[2]},
+  {q:3,n:'無垢',c:QC[3]},
+  {q:4,n:'完美',c:QC[4]},
+  {q:5,n:'遠古',c:QC[5]}
+];
+const JEW={tab:-1,pop:null};
+function openJeweler(direct=false){
+  if(!direct&&Math.hypot(P.x-NPCS[7].x,P.y-NPCS[7].y)>140){toast('請靠近寶石匠 阿梅');return}
+  if(!Array.isArray(P.gemBox))P.gemBox=[];
+  save();state='jeweler';JEW.pop=null;EQ.dn=null;EQ.hits=[];atkPtr=null;J.id=null;for(const k in Keys)Keys[k]=false;sfx('pot');
+}
+function jewelerRentToday(){
+  const today=bankDayKey();
+  if(P.gemBoxPaidDay===today)return true;
+  if((P.gold|0)<JEWELER_BOX_FEE){eqMsg('隨身金幣不足 '+JEWELER_BOX_FEE+'（日租費）');return false}
+  P.gold-=JEWELER_BOX_FEE;P.gemBoxPaidDay=today;sfx('coin');save();toast('已支付今日寶石收藏櫃日租 500 金幣');return true;
+}
+function jewelerSortBox(){
+  if(!Array.isArray(P.gemBox))P.gemBox=[];
+  P.gemBox.sort((a,b)=>((b.q|0)-(a.q|0))||String(a.gemType||'').localeCompare(String(b.gemType||'')));
+  sfx('pot');save();eqMsg('已依純度排列寶石收藏櫃');
+}
+function jewelerDepositGem(gem){
+  if(!jewelerRentToday())return false;
+  if(!gem||gem.pot!=='apoth_gem')return false;
+  if(!Array.isArray(P.gemBox))P.gemBox=[];
+  if(P.gemBox.length>=JEWELER_BOX_SLOTS){eqMsg('寶石收藏櫃已滿（'+JEWELER_BOX_SLOTS+' 格）');return false}
+  const idx=P.bag.indexOf(gem);if(idx<0)return false;
+  P.bag.splice(idx,1);P.gemBox.push(gem);JEW.pop=null;hbFix();sfx('pot');save();
+  eqMsg('已存入 '+itemDisplayName(gem)+'（'+QN[clamp(gem.q|0,0,5)]+'）');return true;
+}
+function jewelerWithdrawGem(gem){
+  if(!jewelerRentToday())return false;
+  if(!Array.isArray(P.gemBox))P.gemBox=[];
+  const idx=P.gemBox.indexOf(gem);if(idx<0)return false;
+  if(!addBagItem(gem)){eqMsg('背包空間不足');return false}
+  P.gemBox.splice(idx,1);JEW.pop=null;sfx('pot');save();
+  eqMsg('已取出 '+itemDisplayName(gem));return true;
+}
+function jewelerDepositAllGems(){
+  if(!jewelerRentToday())return;
+  if(!Array.isArray(P.gemBox))P.gemBox=[];
+  let moved=0;
+  for(let i=P.bag.length-1;i>=0;i--){
+    if(P.gemBox.length>=JEWELER_BOX_SLOTS)break;
+    const it=P.bag[i];
+    if(it&&it.pot==='apoth_gem'){P.bag.splice(i,1);P.gemBox.push(it);moved++}
+  }
+  if(!moved){eqMsg(P.gemBox.length>=JEWELER_BOX_SLOTS?'寶石收藏櫃已滿':'背包內沒有可存入的鑲嵌寶石');return}
+  hbFix();sfx('level');save();eqMsg('已一次存入 '+moved+' 顆鑲嵌寶石');
+}
+function drawJewelerUI(){
+  EQ.hits=[];ctx.fillStyle='rgba(8,6,16,.76)';ctx.fillRect(0,0,VW,VH);
+  const lw=Math.max(310,Math.min(350,VW*.38)),lx=16,py=14,ph=VH-28,rx=lx+lw+14,rw=VW-rx-16,ix=lx+16,iw=lw-32;
+  const today=bankDayKey(),paid=P.gemBoxPaidDay===today;
+  const box=Array.isArray(P.gemBox)?P.gemBox:(P.gemBox=[]);
+  const bagGems=P.bag.filter(x=>x&&x.pot==='apoth_gem');
+  if(JEW.pop){const p=JEW.pop,ok=p.from==='box'?box.includes(p.it):P.bag.includes(p.it);if(!ok)JEW.pop=null}
+  // Left Panel: Jeweler Atelier & Apotheosis Purity Summary + Bag Quick Deposit
+  uiFrame(lx,py,lw,ph);
+  txt('寶石匠 阿梅・寶石收藏櫃',lx+lw/2,py+26,15,'#e5b8ff','center','#000',3);
+  rb(ix,py+42,iw,96,8,'rgba(18,10,30,.82)','#6a468c');
+  ctx.save();ctx.translate(ix+28,py+76);
+  ctx.fillStyle='#c87aff';ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(13,0);ctx.lineTo(0,16);ctx.lineTo(-13,0);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#ffe27a';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#f4d4ff';ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(6,0);ctx.lineTo(0,8);ctx.lineTo(-6,0);ctx.closePath();ctx.fill();
+  ctx.restore();
+  txt('神化寶石收藏櫃（'+box.length+' / '+JEWELER_BOX_SLOTS+' 格）',ix+52,py+60,11,'#f2e6ff','left','#000',3);
+  txt('狀態：'+(paid?'今日已租用（自由存取）':'未租用（日租 500 金幣）'),ix+52,py+80,11,paid?'#8eff9a':'#ffb870','left','#000',3);
+  txt('跨日未續租仍保留寶石・純度自動分類',ix+iw/2,py+114,10,'#b5a2d0','center','#000',2);
+  // Purity counts card (2x3)
+  rb(ix,py+144,iw,84,8,'rgba(18,10,30,.82)','#6a468c');
+  txt('純度分佈統計',ix+iw/2,py+159,11,'#ffe27a','center','#000',3);
+  const pCounts=[0,0,0,0,0,0];for(const g of box)pCounts[clamp(g.q|0,0,5)]++;
+  const cw3=(iw-24)/3;
+  for(let q=0;q<6;q++){
+    const c=q%3,r=Math.floor(q/3),px_=ix+10+c*(cw3+2),py_=py+174+r*24;
+    txt(JEWELER_PURITIES[q+1].n+' '+pCounts[q],px_+cw3/2,py_+8,10.5,QC[q],'center','#000',2);
+  }
+  // Bag gems quick deposit area
+  const bagTop=py+236,bagH=Math.max(76,ph-352);
+  rb(ix,bagTop,iw,bagH,8,'rgba(14,10,24,.78)','#57466f');
+  txt('背包內的鑲嵌寶石（'+bagGems.length+' 顆）',ix+iw/2,bagTop+16,11,'#d9d1ea','center','#000',3);
+  const bCell=40,bGap=5,bCols=Math.max(4,Math.floor((iw-16)/(bCell+bGap))),bGx=ix+(iw-(bCols*bCell+(bCols-1)*bGap))/2;
+  const bRows=Math.max(1,Math.ceil(bagGems.length/bCols)),bTotH=bRows*(bCell+bGap);
+  const ba=scrArea('jewbag',ix+6,bagTop+28,iw-12,bagH-34,bTotH);
+  scrBegin(ba);
+  bagGems.forEach((it,i)=>{
+    const col=i%bCols,row=Math.floor(i/bCols),gx=bGx+col*(bCell+bGap),gy=bagTop+28+row*(bCell+bGap);
+    if(!scrVis(ba,gy,bCell))return;
+    const on=JEW.pop&&JEW.pop.it===it;
+    tile(gx,gy,bCell,it,on);
+    scrHit(ba,gx,gy,bCell,bCell,{it,f:()=>{if(!paid){jewelerRentToday();return}JEW.pop={it,from:'bag'};EQ.popScroll=0;EQ.popScrollV=0;EQ.popScrollMax=0;sfx('pot')}});
+  });
+  if(!bagGems.length)txt('背包目前沒有鑲嵌寶石',ix+iw/2,bagTop+bagH/2+6,10.5,'#8e82a8','center','#000',2);
+  scrEnd(ba);
+  // Bottom left action buttons
+  const ay=py+ph-108,hw=(iw-8)/2;
+  ebtn(ix,ay,hw,30,'一鍵存入寶石',jewelerDepositAllGems,paid&&bagGems.length?'#4b7a3c':'#322a40');
+  ebtn(ix+hw+8,ay,hw,30,'依純度排序',jewelerSortBox,box.length?'#4a3a7a':'#322a40');
+  const fy=py+ph-70,pw=Math.min(138,iw*.45);
+  uiPill(ix,fy+16,pw,34,fmtG(P.gold),false);
+  const bx=ix+pw+10,bw=iw-pw-10;
+  sbtn(bx,fy,bw,64,paid?'已租用收藏櫃':'租用收藏櫃',paid?null:JEWELER_BOX_FEE,null,paid||(P.gold|0)>=JEWELER_BOX_FEE,()=>jewelerRentToday());
+  // Right Panel: 96-slot Apotheosis Gem Cabinet with Purity Tabs
+  uiFrame(rx,py,rw,ph);
+  txt('神化寶石收藏櫃（'+box.length+' / '+JEWELER_BOX_SLOTS+' 格）',rx+rw/2,py+26,16,'#e5b8ff','center','#000',3);
+  uiClose(rx+rw-6,py+4,closeSmith);
+  // Purity filter tabs
+  const ty=py+46,th=26,tGap=4,tW=Math.floor((rw-28-(JEWELER_PURITIES.length-1)*tGap)/JEWELER_PURITIES.length);
+  JEWELER_PURITIES.forEach((pt,idx)=>{
+    const tx_=rx+14+idx*(tW+tGap),active=JEW.tab===pt.q;
+    const cnt=pt.q<0?box.length:pCounts[pt.q];
+    rb(tx_,ty,tW,th,6,active?'#3f285e':'#1a1426',active?pt.c:'#483c60');
+    txt(pt.n+' '+cnt,tx_+tW/2,ty+th/2,10,active?pt.c:'#bfb4d8','center','#000',2);
+    EQ.hits.push({x:tx_,y:ty,w:tW,h:th,f:()=>{JEW.tab=pt.q;scrReset('jewbox');sfx('pot')}});
+  });
+  const list=JEW.tab<0?box:box.filter(g=>(g.q|0)===JEW.tab);
+  const gx0=rx+12,gy0=py+82,gw=rw-24,gh=ph-132;
+  const cols=Math.max(6,Math.min(10,Math.floor((gw-10)/54)));
+  const cell=Math.min(50,Math.floor((gw-10-(cols-1)*5)/cols)),gap=5;
+  const gridX=rx+(rw-(cols*cell+(cols-1)*gap))/2;
+  const totalSlots=JEW.tab<0?JEWELER_BOX_SLOTS:Math.max(cols*2,Math.ceil(list.length/cols)*cols);
+  const rows=Math.ceil(totalSlots/cols),totH=rows*(cell+gap);
+  const ga=scrArea('jewbox',gx0,gy0,gw,gh,totH);
+  scrBegin(ga);
+  for(let i=0;i<totalSlots;i++){
+    const col=i%cols,row=Math.floor(i/cols),x=gridX+col*(cell+gap),y=gy0+row*(cell+gap);
+    if(!scrVis(ga,y,cell))continue;
+    const it=list[i];
+    if(it&&paid){
+      const on=JEW.pop&&JEW.pop.it===it;
+      tile(x,y,cell,it,on);
+      scrHit(ga,x,y,cell,cell,{it,f:()=>{JEW.pop={it,from:'box'};EQ.popScroll=0;EQ.popScrollV=0;EQ.popScrollMax=0;sfx('pot')}});
+    }else{
+      rb(x,y,cell,cell,5,'#18131f','#33274a');
+      if(it&&!paid)txt('🔒',x+cell/2,y+cell/2,13,'#9a90b8','center');
+      else if(!paid&&i===0)scrHit(ga,x,y,cell,cell,{f:()=>jewelerRentToday()});
+    }
+  }
+  scrEnd(ga);
+  const by=py+ph-44;
+  txt('寶石匠 阿梅：日租 500 金幣・點擊寶石可存入或取出',rx+16,by+16,11,'#cfc8e8','left','#000',3);
+  ebtn(rx+rw-164,by,148,34,paid?'一鍵存入背包寶石':'付 500 金幣租用',paid?jewelerDepositAllGems:()=>jewelerRentToday(),paid||(P.gold|0)>=JEWELER_BOX_FEE?'#6a3c8c':'#40364d');
+  if(JEW.pop){
+    const p=JEW.pop;
+    drawPop(p.it,{
+      act:{label:p.from==='box'?'從收藏櫃取出':'存入寶石收藏櫃',f:()=>p.from==='box'?jewelerWithdrawGem(p.it):jewelerDepositGem(p.it)},
+      close:()=>{JEW.pop=null}
+    });
+  }
+  if(performance.now()<EQ.mt){const my=py+ph-110;rb(rx+rw/2-150,my,300,26,8,'rgba(0,0,0,.85)',false);txt(EQ.msg,rx+rw/2,my+13,13,'#ffe9a0','center','#000',4)}
+}
 function drawChestUI(){
   const ebtn=crEbtn,emptyBg=crEmpty;
   if(CHU.kind==='chop_crystal'){
@@ -7824,10 +9291,10 @@ function drawChestUI(){
   if(performance.now()<EQ.mt){rb(VW/2-180,VH-42,360,28,8,'rgba(0,0,0,.85)',false);txt(EQ.msg,VW/2,VH-28,13,'#ffe9a0','center','#000',4)}
 }
 const hasMiniStele=()=>!!(P&&Array.isArray(P.collection)&&P.collection.some(x=>x&&getItemComponent(x,'effect')==='collection_mini_stele'));
-function tryDropMiniStele(){if(Math.random()<.01){addBagItem(createCollectible('mini_stele'));toast('稀有獲得！紀念品：迷你傳送石碑');sfx('level')}}
+function tryDropMiniStele(){if(Math.random()<.01){addBagItem(createCollectible('mini_stele'));toast('稀有獲得！紀念品：傳送石碑碎塊');sfx('level')}}
 function steleFee(x,y){const base=Math.ceil(Math.hypot(P.x-x,P.y-y)/TS)*10;return hasMiniStele()?Math.max(0,Math.round(base*.8)):base}
 function steleTravel(x,y,{remote=false,needsScroll=false,label='目的地',free=false}={}){
-  const fee=free?0:steleFee(x,y),homeFree=remote&&Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<200;
+  const fee=free?0:steleFee(x,y),homeFree=remote&&(Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<200||hasActiveGolemStele('stele'));
   if(fee>0&&(P.gold||0)<fee){eqMsg('金幣不足，需要 '+fee+' 金幣');return}
   if(!free&&remote&&needsScroll&&!homeFree&&getMaterialCount('tpscroll')<1){eqMsg('需要 1 張傳送捲軸（可在工作臺製作）');return}
   if(fee>0)P.gold=Math.max(0,(P.gold||0)-fee);
@@ -7845,10 +9312,10 @@ function drawSteleUI(){
   txt('每格距離消耗 10 金幣；遠程前往玩家石碑另消耗 1 張捲軸；傳送回家園石碑免費',px+pw/2,py+44,11,'#9a90b8','center','#000',3);
   destinations.forEach((d,i)=>{
     const _ra=crEase((performance.now()-_uiAt-i*55)/240);ctx.save();ctx.globalAlpha*=_ra;ctx.translate((1-_ra)*16,0);
-    const y=py+58+i*rowH,fee=d.free?0:steleFee(d.x,d.y),here=Math.hypot(P.x-d.x,P.y-d.y)<30,homeFree=rem&&Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<200;
+    const y=py+58+i*rowH,fee=d.free?0:steleFee(d.x,d.y),here=Math.hypot(P.x-d.x,P.y-d.y)<30,petSteleFree=hasActiveGolemStele('stele'),homeFree=rem&&(Math.hypot(P.x-CIRC.x,P.y-CIRC.y)<200||petSteleFree);
     rb(px+12,y,pw-24,rowH-4,6,here?'#3a3a58':'#2a2238',here?'#9fe8ff':'#4a3f66');if(mouse.x>=px+12&&mouse.x<=px+pw-12&&mouse.y>=y&&mouse.y<=y+rowH-4){ctx.save();ctx.globalAlpha*=.14;rb(px+12,y,pw-24,rowH-4,6,'#9fe8ff',false);ctx.restore()}if(here){ctx.save();ctx.globalAlpha*=.3+.3*Math.sin(performance.now()/320);rb(px+12,y,pw-24,rowH-4,6,null,'#9fe8ff');ctx.restore()}
     txt(d.label,px+24,y+12,13,'#fff','left','#000',3);
-    const scrollLabel=d.free?'免費：不消耗金幣與傳送捲軸':rem&&d.needsScroll?(homeFree?'捲軸 ×0（家園豁免）':'消耗 1 張傳送捲軸'):'不消耗傳送捲軸';
+    const scrollLabel=d.free?'免費：不消耗金幣與傳送捲軸':rem&&d.needsScroll?(homeFree?(petSteleFree?'捲軸 ×0（托舉魔象）':'捲軸 ×0（家園豁免）'):'消耗 1 張傳送捲軸'):'不消耗傳送捲軸';
     txt(scrollLabel,px+24,y+27,9,rem&&d.needsScroll&&!homeFree?'#e8c879':'#9a90b8','left','#000',2);
     txt(d.free?'免費':fee+' 金幣',px+pw-108,y+12,11,d.free?'#9dffb0':'#ffd978','right','#000',3);
     if(here)txt('目前位置',px+pw-24,y+27,10,'#9fe8ff','right','#000',3);
@@ -7881,6 +9348,9 @@ const makeFangGear=(slot,nm)=>()=>{const it=newItem(slot,{q:3,n:3,lo:.7});it.q=3
 function makeUndyingHelm(){const it=newItem('helm',{q:4,lv:1,n:3,lo:.6});it.q=4;setItemDisplayName(it,'不死者頭盔');it.tr=[{k:'undying_helm',lv:1,xp:0}];return normalizeItemData(it)}
 const RECIPES=[
  {n:'鏟子',pot:'shovel',mats:{wood:2,stone:2},desc:'放進快捷欄後點擊地面即可鏟起草坪、雪地、沙地等地形地板並回收',mk:()=>({id:uid(),s:'tool',q:1,lv:1,af:[],pot:'shovel',nm:'鏟子',n:1})},
+ {n:'鋤頭',pot:'hoe',mats:{wood:3,stone:2},desc:'放進快捷欄後點擊空無一物的泥土地塊即可開墾為耕地',mk:()=>({id:uid(),s:'tool',q:1,lv:1,af:[],pot:'hoe',nm:'鋤頭',n:1})},
+ {n:'木碗',pot:'wood_bowl',mats:{wood:1},desc:'以 1 個木材製成的木碗，可用於烹調湯品',mk:()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'wood_bowl',nm:'木碗',n:1})},
+ {n:'野菜湯',pot:'wild_herb_soup',items:{wood_bowl:1,hp:1},mats:{plantain:2},desc:'以 1 個木碗、2 個車前草與 1 瓶血藥水烹調而成；飲用回復 30 點生命值並保留木碗',mk:()=>({id:uid(),s:'tool',q:1,lv:1,af:[],pot:'wild_herb_soup',nm:'野菜湯',n:1})},
  {n:'木斧',pot:'axe_wood',mats:{wood:3,fiber:2},desc:'基礎伐木工具（砍樹傷害 5、攻速 0.42s），可拆卸場上建築',mk:()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'axe_wood',nm:'木斧',n:1})},
  {n:'石斧',pot:'axe_stone',mats:{wood:2,stone:3},desc:'進階伐木工具（砍樹傷害 9、攻速 0.35s），可拆卸場上建築',mk:()=>({id:uid(),s:'tool',q:1,lv:1,af:[],pot:'axe_stone',nm:'石斧',n:1})},
  {n:'銅斧',pot:'axe_copper',mats:{wood:2,copperingot:3},desc:'銅製伐木工具（砍樹傷害 14、攻速 0.28s），可拆卸場上建築',mk:()=>({id:uid(),s:'tool',q:2,lv:1,af:[],pot:'axe_copper',nm:'銅斧',n:1})},
@@ -8001,9 +9471,11 @@ const RECIPES=[
  {n:'寶石粉末 ×2',matOut:{gem_dust:2},items:{apoth_gem:1},mats:{},desc:'將 1 顆神化鑲嵌寶石研磨為 2 份寶石粉末，可用於鍛造秘術紀念品'},
   {n:'不死者頭盔',s:'helm',mats:{token_undying:4,gem_dust:6},items:{iron_block:5,rebirth_jade:1},desc:'以 4 個重生信物、5 個鐵塊、6 個寶石粉末與 1 個新生寶玉鍛造；死亡時以 50% 血量原地復活並釋放以普通攻擊為基準的衝擊波擊退周圍怪物（冷卻 30 秒）',mk:()=>makeUndyingHelm()},
  {n:'搶奪寶珠',collectibleId:'loot_orb',q:3,items:{hollow_jade:1},mats:{gem_dust:10,voidcore:1},desc:'以 10 個寶石粉末、1 個空心寶玉與 1 個虛空核心合成 Epic 紀念品；存放於展櫃時，擊殺帶有詞條的怪物有機率掉落該詞條對應的信物'},
+ {n:'配達之寶',collectibleId:'delivery_treasure',q:3,mats:{token_teleport:16,gem_dust:32},desc:'以 16 個傳送信物與 32 個寶石粉末合成 Epic 紀念品；存放於展櫃時直接拾取率 +5%'},
   {n:'分裂雕像',collectibleId:'split_statue',q:3,mats:{token_split:3,wood:5},desc:'以 3 個分裂信物與 5 個木材雕刻而成的 Epic 紀念品；存放於展櫃時，允許額外再裝備一件相同的紀念品（不包括分裂雕像本身）'},
   {n:'鐵製航海羅盤',reqCollections:{ironore:2},collectibleId:'iron_compass',q:2,mats:{ironingot:6,copperingot:2,wood:4,paper:2},desc:'以鐵錠、銅錠、木材與紙張製成的 Rare 紀念品；存放於展櫃時，開採鐵礦掉落額外 +1，並在小地圖上顯示生怪物建築（城堡／瞭望塔／石塔）圖示'},
-  {n:'傳送捲軸',reqCollections:{wood:2,ice:1},matOut:{tpscroll:1},mats:{paper:3,ice:2},desc:'一次性：遠程傳送時消耗 1 張，可前往石碑'}];
+  {n:'傳送捲軸',reqCollections:{wood:2,ice:1},matOut:{tpscroll:1},mats:{paper:3,ice:2},desc:'一次性：遠程傳送時消耗 1 張，可前往石碑'},
+ {n:'托舉魔象',pot:'pet',petId:'golem_bearer',q:3,mats:{golem_split_remnant:8},items:{rebirth_jade:1},stub:{id:'recipe_golem_bearer',s:'tool',q:3,lv:1,af:[],pot:'pet',petId:'golem_bearer',nm:'托舉魔象',n:1},mk:()=>makePetItem('golem_bearer'),desc:'以 8 個魔象的分裂殘次與 1 個新生寶玉合成 Epic 隨從：托舉魔象（可於鐵匠鋪鑲嵌最多 2 座任意石碑，提供隨身法陣／回程免捲軸／額外魔力上限／消耗燃料產魔等效果）'}];
 /* Canonical recipe output schema. Runtime crafting consumes this contract; legacy recipe fields are retained for old UI and save compatibility. */
 const RECIPE_OUTPUT_KIND=Object.freeze({materials:'materials',collectible:'collectible',merge:'special',arrow:'arrow',tierboost:'tierboost',counter:'counter',factory:'factory'});
 function normalizeRecipeOutput(r){
@@ -8023,9 +9495,9 @@ const CR={sel:-1,pg:0,ft:0,cat:0,jeiPage:0,bagPage:0,search:'',searchFocus:false
 const shardCount=()=>P.bag.filter(x=>x&&x.pot==='tierfragment').reduce((a,x)=>a+(x.n||1),0);
 const recipeMaterialCount=(id)=>getMaterialCount(id);
 function hasRecipeMaterials(recipe,count=1){for(const id in (recipe&&recipe.mats)||{})if(recipeMaterialCount(id)<recipe.mats[id]*count)return false;return true}
-function recipeBagItemCount(id){let n=(P.bag||[]).reduce((a,it)=>a+(it&&!it.locked&&itemDisplayHasId(it,id)?Math.max(1,it.n|0):0),0);if(typeof linkedCarts==='function')for(const c of linkedCarts())for(const it of(c.items||[]))if(it&&!it.locked&&itemDisplayHasId(it,id))n+=Math.max(1,it.n|0);return n}
+function recipeBagItemCount(id){let n=0;if(id==='hp')n+=(P.hpPot|0);else if(id==='mp')n+=(P.mpPot|0);else if(id==='stele')n+=(P.stele|0);n+=(P.bag||[]).reduce((a,it)=>a+(it&&!it.locked&&itemDisplayHasId(it,id)?Math.max(1,it.n|0):0),0);if(typeof linkedCarts==='function')for(const c of linkedCarts())for(const it of(c.items||[]))if(it&&!it.locked&&itemDisplayHasId(it,id))n+=Math.max(1,it.n|0);return n}
 function hasRecipeItems(recipe,count=1){for(const id in (recipe&&recipe.items)||{})if(recipeBagItemCount(id)<(Number(recipe.items[id])||0)*count)return false;return true}
-function consumeRecipeItems(recipe,count=1){if(!hasRecipeItems(recipe,count))return false;for(const id in recipe.items||{}){let left=(Number(recipe.items[id])||0)*count;for(let i=P.bag.length-1;i>=0&&left>0;i--){const it=P.bag[i];if(!it||it.locked||!itemDisplayHasId(it,id))continue;const have=Math.max(1,it.n|0),take=Math.min(have,left);if(take>=have)removeBagItem(it,{recalc:false});else it.n=have-take;left-=take}if(left>0&&typeof linkedCarts==='function')for(const c of linkedCarts()){const items=c.items||[];for(let i=items.length-1;i>=0&&left>0;i--){const it=items[i];if(!it||it.locked||!itemDisplayHasId(it,id))continue;const have=Math.max(1,it.n|0),take=Math.min(have,left);if(take>=have)items.splice(i,1);else it.n=have-take;left-=take}}}return true}
+function consumeRecipeItems(recipe,count=1){if(!hasRecipeItems(recipe,count))return false;for(const id in recipe.items||{}){let left=(Number(recipe.items[id])||0)*count;if(id==='hp'&&P.hpPot>0){const tk=Math.min(P.hpPot|0,left);P.hpPot-=tk;left-=tk}else if(id==='mp'&&P.mpPot>0){const tk=Math.min(P.mpPot|0,left);P.mpPot-=tk;left-=tk}else if(id==='stele'&&P.stele>0){const tk=Math.min(P.stele|0,left);P.stele-=tk;left-=tk}for(let i=P.bag.length-1;i>=0&&left>0;i--){const it=P.bag[i];if(!it||it.locked||!itemDisplayHasId(it,id))continue;const have=Math.max(1,it.n|0),take=Math.min(have,left);if(take>=have)removeBagItem(it,{recalc:false});else it.n=have-take;left-=take}if(left>0&&typeof linkedCarts==='function')for(const c of linkedCarts()){const items=c.items||[];for(let i=items.length-1;i>=0&&left>0;i--){const it=items[i];if(!it||it.locked||!itemDisplayHasId(it,id))continue;const have=Math.max(1,it.n|0),take=Math.min(have,left);if(take>=have)items.splice(i,1);else it.n=have-take;left-=take}}}return true}
 function grantRecipeMaterials(outputs,count=1){for(const id in outputs||{}){const n=(Number(outputs[id])||0)*count;addMaterial(id,n)}}
 function grassBundleUpgradeTarget(){return [...(P.bag||[]),...(P.collection||[])].find(x=>itemDisplayId(x)==='grass_bundle')||null}
 function grassBundleUpgradeCost(it){return 30+Math.max(0,(it.q|0)-2)*20}
@@ -8116,13 +9588,14 @@ function crBtn(x,y,w,h,t,f,o){o=o||{};const hv=crHover('b'+x+'|'+y,mouse.x>=x&&m
  txt(t,x+w/2,y+h/2,o.sz||12,o.col||'#e8e2f4','center');EQ.hits.push({x,y,w,h,f})}
 function recipeReqLocked(r){for(const [id,lv] of Object.entries(r.reqCollections||{}))if(resourceCollectionInfo(id).lv<lv)return true;if(r.reqPaladin&&slLv('paladin')<r.reqPaladin)return true;if(r.reqMining&&skInfo('mining').lv<r.reqMining)return true;if(r.reqSlayerId&&slLv(r.reqSlayerId)<r.reqSlayerLv)return true;return false}
 const CRAFT_MAGIC_POTS=new Set(['selector_wand','storage_crystal','plant_crystal','chop_crystal','attack_crystal','transfer_crystal','mana_stele','energy_stele','abundance_stele','luanshan_stele','berserk_stele','storeenchant','herodotus_library','book','shelf_wood','shelf_frost','shelf_inferno','shelf_nether','apoth_gem','tierboost','phone','stele']);
+const CRAFT_MAGIC_COLLECTIBLES=new Set(['loot_orb','split_statue','delivery_treasure']);
 function craftCategoryOf(e){
  if(!e)return 4;
  if(e.kind==='mat')return e.ref==='tpscroll'?3:4;
  const r=e.ref;if(!r)return 4;
  if(r.s==='w'||(r.pot&&r.pot.startsWith('arrow_')))return 1;
  if(r.s&&r.s!=='tool')return 2;
- if((r.pot&&CRAFT_MAGIC_POTS.has(r.pot))||(r.matOut&&r.matOut.tpscroll))return 3;
+ if((r.pot&&CRAFT_MAGIC_POTS.has(r.pot))||(r.matOut&&r.matOut.tpscroll)||(r.collectibleId&&CRAFT_MAGIC_COLLECTIBLES.has(r.collectibleId)))return 3;
  return 4;
 }
 function crData(){
@@ -8415,7 +9888,7 @@ function editItem(old){
     setItemAffixes(it,[]);for(let i=0;i<5;i++){const k=$('ea'+i).value,v=parseFloat($('ev'+i).value);if(k&&v==v&&(!AFK[k][6]||affixAllowsSlot(k,s)))getItemAffixes(it).push([k,AFK[k][6]?clamp(Math.round(v),1,AFK[k][3]):v])}
     if(!old)addBagItem(it);EQ.sel=it;applyEquip();w.remove()}}
 var ebtn;
-const TABS=[['info','屬性','📋'],['bag','背包','🎒'],['memento','紀念品','🏆'],['collection','蒐藏','📚'],['skill','技能','⚔️'],['payshop','付費商店','💎'],['set','選項','⚙️']],CATS=['全部','武器','防具','道具'],SORTS=['排序：類型','排序：品質','排序：等級'];
+const TABS=[['info','屬性','📋'],['pet','隨從','🐉'],['bag','背包','🎒'],['memento','紀念品','🏆'],['collection','蒐藏','📚'],['skill','技能','⚔️'],['payshop','付費商店','💎'],['set','選項','⚙️']],CATS=['全部','武器','防具','材料','道具'],SORTS=['排序：類型','排序：品質','排序：等級'];
 const G3={ear:[0,0],helm:[1,0],neck:[2,0],glove:[0,1],chest:[2,1],ring1:[0,2],boots:[1,2],ring2:[2,2]},SLN={chest:'衣服',ear:'耳環',helm:'頭盔',neck:'項鍊',glove:'手套',wm:'武器',ring1:'戒指',boots:'長靴',ring2:'戒指'};
 EQ.cat=0;EQ.sort=0;
 function sortBag(){if(!P||!Array.isArray(P.bag))return;const m=EQ.sort,o=['w',...GS,'chest'];
@@ -8484,6 +9957,25 @@ function drawCollectibleArt(icon,x,y,s){
   ctx.lineCap='round';ctx.lineJoin='round';
   const pk=GEAR_ART.pick('collect',icon);
   if(pk){const f=GEAR_FIT[pk.key]||[0,0,1];ctx.scale(f[2],f[2]);ctx.translate(-f[0],-f[1]);pk.fn()}
+  else if(icon==='storage_crystal_shard'){
+    ctx.strokeStyle='#142230';ctx.lineWidth=3.2;
+    ctx.fillStyle='#5be3ff';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(14,-6);ctx.lineTo(10,19);ctx.lineTo(-4,23);ctx.lineTo(-15,8);ctx.lineTo(-12,-12);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#bff5ff';ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(6,-5);ctx.lineTo(-2,12);ctx.lineTo(-10,-9);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#24a8d8';ctx.beginPath();ctx.moveTo(6,-5);ctx.lineTo(13,-5);ctx.lineTo(9,18);ctx.lineTo(-2,12);ctx.closePath();ctx.fill();
+  }
+  else if(icon==='plantain_crystal'){
+    ctx.strokeStyle='#152b18';ctx.lineWidth=3.2;
+    ctx.fillStyle='#5ae072';ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(15,-6);ctx.lineTo(11,18);ctx.lineTo(0,24);ctx.lineTo(-11,18);ctx.lineTo(-15,-6);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#b8ffba';ctx.beginPath();ctx.moveTo(0,-21);ctx.lineTo(6,-5);ctx.lineTo(0,11);ctx.lineTo(-8,-6);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#2ca848';ctx.beginPath();ctx.moveTo(6,-5);ctx.lineTo(14,-5);ctx.lineTo(10,17);ctx.lineTo(0,22);ctx.lineTo(0,11);ctx.closePath();ctx.fill();
+  }
+  else if(icon==='delivery_treasure'){
+    ctx.strokeStyle='#1c1230';ctx.lineWidth=3.2;
+    ctx.fillStyle='#b86bff';ctx.beginPath();ctx.arc(0,2,18,0,TAU);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#e5c2ff';ctx.beginPath();ctx.arc(-5,-4,6,0,TAU);ctx.fill();
+    ctx.strokeStyle='#ffd44a';ctx.lineWidth=2.8;ctx.beginPath();ctx.ellipse(0,2,23,9,-0.35,0,TAU);ctx.stroke();
+    ctx.fillStyle='#72f2ff';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(5,-14);ctx.lineTo(0,-10);ctx.lineTo(-5,-14);ctx.closePath();ctx.fill();ctx.strokeStyle='#1c1230';ctx.lineWidth=1.8;ctx.stroke();
+  }
   ctx.restore();
 }
 /* 道具圖示（箭矢、藥水、Tier Booster、後悔魔石、電話、石碑）：同一套 GEAR_ART，介面同 drawCollectibleArt(key,x,y,size) */
@@ -8492,6 +9984,30 @@ const {drawItemArt,gicon}=_AM;
 const GLC=new Map(),hasSpec=it=>!!getItemAffixes(it).some(x=>AFK[x[0]]&&AFK[x[0]][6]);
 const {ITEM_ART}=_AM;
 /* 特殊詞條裝備：整個物品框有一道斜向掃光（每 2.4 秒掃一次），用來和普通裝備做區分 */
+let _ornCv=null,_ornCtx=null,_ornTintCv=null,_ornTintCtx=null;
+function drawWithOrnateOutline(col,ox,oy,w,h,rad,fn){
+  if(!col){fn();return}
+  const tm=ctx.getTransform?ctx.getTransform():null;
+  const curScale=tm?Math.max(Math.hypot(tm.a,tm.b),Math.hypot(tm.c,tm.d)):2;
+  const maxSc=Math.max(2,Math.floor(1024/Math.max(1,w,h)));
+  const sc=Math.min(maxSc,clamp(Math.ceil(curScale*1.25),2,12));
+  const pw=Math.max(2,Math.ceil(w*sc)),ph=Math.max(2,Math.ceil(h*sc)),aw=pw+4,ah=ph+4;
+  if(!_ornCv){_ornCv=document.createElement('canvas');_ornCtx=_ornCv.getContext('2d')}
+  if(!_ornTintCv){_ornTintCv=document.createElement('canvas');_ornTintCtx=_ornTintCv.getContext('2d')}
+  if(_ornCv.width<aw||_ornCv.height<ah){_ornCv.width=Math.max(_ornCv.width,aw);_ornCv.height=Math.max(_ornCv.height,ah)}
+  if(_ornTintCv.width<aw||_ornTintCv.height<ah){_ornTintCv.width=Math.max(_ornTintCv.width,aw);_ornTintCv.height=Math.max(_ornTintCv.height,ah)}
+  const oc=_ornCtx,tc=_ornTintCtx,prevCtx=ctx;
+  oc.save();oc.setTransform(1,0,0,1,0,0);oc.globalAlpha=1;oc.globalCompositeOperation='source-over';oc.imageSmoothingEnabled=true;oc.clearRect(0,0,_ornCv.width,_ornCv.height);oc.setTransform(sc,0,0,sc,-ox*sc,-oy*sc);
+  try{ctx=oc;_AM.setCtx(oc);fn()}finally{ctx=prevCtx;_AM.setCtx(prevCtx);oc.restore()}
+  tc.save();tc.setTransform(1,0,0,1,0,0);tc.globalAlpha=1;tc.globalCompositeOperation='source-over';tc.clearRect(0,0,_ornTintCv.width,_ornTintCv.height);
+  tc.drawImage(_ornCv,0,0,pw,ph,0,0,pw,ph);tc.globalCompositeOperation='source-in';tc.fillStyle=col;tc.fillRect(0,0,pw,ph);tc.restore();
+  const r=Math.max(0.35,(rad||1.0)*0.42);
+  for(const [dx,dy] of [[-r,0],[r,0],[0,-r],[0,r],[-r*.7,-r*.7],[r*.7,-r*.7],[-r*.7,r*.7],[r*.7,r*.7]]){
+    ctx.drawImage(_ornTintCv,0,0,pw,ph,ox+dx,oy+dy,w,h);
+  }
+  ctx.drawImage(_ornCv,0,0,pw,ph,ox,oy,w,h);
+}
+if(window.GearPng&&GearPng.setOrnateDrawer)GearPng.setOrnateDrawer(drawWithOrnateOutline);
 function frameSweep(x,y,s){const chamf=(x,y,w,h,c)=>{ctx.beginPath();ctx.moveTo(x+c,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y+h-c);ctx.lineTo(x+w-c,y+h);ctx.lineTo(x,y+h);ctx.lineTo(x,y+c);ctx.closePath()},T0=2.4,u=(performance.now()/1000%T0)/T0,k=u/.62;if(k>=1)return;const p=-.45+k*1.9,c=s*.16,
   mk=(a)=>{const g=ctx.createLinearGradient(x+(p-.32)*s,y+(p-.32)*s,x+(p+.32)*s,y+(p+.32)*s);g.addColorStop(0,'rgba(255,236,160,0)');g.addColorStop(.5,'rgba(255,244,190,'+a+')');g.addColorStop(1,'rgba(255,236,160,0)');return g};
   ctx.save();ctx.globalCompositeOperation='lighter';
@@ -8499,11 +10015,12 @@ function frameSweep(x,y,s){const chamf=(x,y,w,h,c)=>{ctx.beginPath();ctx.moveTo(
   chamf(x,y,s,s,c);ctx.lineWidth=3;ctx.strokeStyle=mk(.95);ctx.stroke();ctx.restore()}
 function tileTint(x,y,s,col,a=.16){const ix=x+1.5,iy=y+1.5,iw=s-3,c=Math.max(2,s*.16-1);ctx.save();ctx.beginPath();ctx.moveTo(ix+c,iy);ctx.lineTo(ix+iw,iy);ctx.lineTo(ix+iw,iy+iw-c);ctx.lineTo(ix+iw-c,iy+iw);ctx.lineTo(ix,iy+iw);ctx.lineTo(ix,iy+c);ctx.closePath();ctx.fillStyle=col;ctx.globalAlpha*=a;ctx.fill();ctx.restore()}
 function tile(x,y,s,it,sel,ground=false,bgCol=null){if(!it.data||!it.data.components||!it.data.components.itemKind)normalizeItemData(it);const display=itemDisplayData(it);if(display.category==='material'){matTile(x,y,s,it,sel,ground,bgCol);return}const pot=display.category==='collectible'?'collectible':(display.category==='equipment'?null:display.id);if(!ground){const q=Number.isInteger(it.q)?clamp(it.q,0,QC.length-1):null;tileBg(x,y,s,sel,q==null?null:QC[q],bgCol)}
-  if(!pot){if(!ground)tileTint(x,y,s,QC[it.q],.16);gicon(display.slot,x,y,s,QC[it.q],it);if(hasSpec(it))frameSweep(x,y,s);if(!ground)txt('Lv.'+it.lv,x+4,y+s-8,9,'#fff','left','#000',3)}
+  if(!pot){if(!ground)tileTint(x,y,s,QC[it.q],.16);{const _oc=ornateOutlineColor(it);drawWithOrnateOutline(_oc,x-3,y-3,s+6,s+6,1.35,()=>gicon(display.slot,x,y,s,QC[it.q],it))}if(hasSpec(it))frameSweep(x,y,s);if(!ground)txt('Lv.'+it.lv,x+4,y+s-8,9,'#fff','left','#000',3)}
   else if(GearPng.itemIcon(itemDisplayName(it),x,y,s)){if(!pot.startsWith('cart_'))txt(String(pot==='tierboost'?1:pot.startsWith('arrow_')?(it.n||0):(it.n||1)),x+s-4,y+s-8,11,'#fff','right','#000',3)}
   else if(pot==='collectible'){
    const icon=itemDisplayData(it).icon;
    drawCollectibleArt(icon,x,y,s);txt(String(it.n||1),x+s-4,y+s-8,11,'#fff','right','#000',3)}
+  else if(pot==='pet'){drawPetArt(display.id,x+s/2,y+s/2,s*.78,1,T,false);txt(String(it.n||1),x+s-4,y+s-8,11,'#fff','right','#000',3)}
   else if(ITEM_ART.has(pot)){drawItemArt((pot==='apoth_gem'||pot==='transfer_jade')?it:pot,x,y,s);if(!pot.startsWith('cart_'))txt(pot==='tierboost'?'1':String(pot.startsWith('arrow_')?(it.n||0):(pot==='regretstone'||pot==='regretstone_plus'||pot==='tierfragment')?(it.n||1):it.n),x+s-4,y+s-8,11,'#fff','right','#000',3)}
   else{ctx.fillStyle=pot==='hp'?'#e04a5a':'#4a8aff';ctx.beginPath();ctx.arc(x+s/2,y+s*.6,s*.22,0,TAU);ctx.fill();ctx.fillStyle='#ddd';ctx.fillRect(x+s/2-s*.07,y+s*.18,s*.14,s*.22);txt(String(it.n),x+s-4,y+s-8,11,'#fff','right','#000',3)}}
 function tileIcon(x,y,s,it){
@@ -8512,9 +10029,10 @@ function tileIcon(x,y,s,it){
   if(display.category==='material'){tileBg(x,y,s,false,null);if(!GearPng.itemIcon(itemDisplayName(it),x,y,s))matIcon(itemDisplayId(it),x+s/2,y+s/2+1,s*.62);cnt(it.n);return}
   const pot=display.category==='collectible'?'collectible':(display.category==='equipment'?null:display.id);
   tileBg(x,y,s,false,Number.isInteger(it.q)?QC[clamp(it.q,0,QC.length-1)]:null);
-  if(!pot){gicon(display.slot,x,y,s,QC[it.q],it)}
+  if(!pot){const _oc=ornateOutlineColor(it);drawWithOrnateOutline(_oc,x-3,y-3,s+6,s+6,1.2,()=>gicon(display.slot,x,y,s,QC[it.q],it))}
   else if(GearPng.itemIcon(itemDisplayName(it),x,y,s)){if(!pot.startsWith('cart_'))cnt(it.n)}
   else if(pot==='collectible'){drawCollectibleArt(display.icon,x,y,s);cnt(it.n)}
+  else if(pot==='pet'){drawPetArt(display.id,x+s/2,y+s/2,s*.78,1,T);cnt(it.n)}
   else if(ITEM_ART.has(pot)){drawItemArt((pot==='apoth_gem'||pot==='transfer_jade')?it:pot,x,y,s);if(!pot.startsWith('cart_'))cnt(it.n)}
   else{ctx.fillStyle=pot==='hp'?'#e04a5a':'#4a8aff';ctx.beginPath();ctx.arc(x+s/2,y+s*.6,s*.22,0,TAU);ctx.fill();ctx.fillStyle='#ddd';ctx.fillRect(x+s/2-s*.07,y+s*.18,s*.14,s*.22);cnt(it.n)}
 }
@@ -8578,11 +10096,12 @@ function bagTab(){
   const _h1=EQ.hits.length;ctx.save();ctx.translate(_S.r,0);
   uiFrame(rx,py,rw,ph);txt('背包',rx+rw/2,py+24,16,'#d9d1ea','center');
   EQ.bagR={x:rx,y:py,w:rw,h:ph};if(dg&&EQ.dn&&(EQ.dn.h.src==='slot'||EQ.dn.h.src==='vslot'||EQ.dn.h.src==='hb'))rb(rx+3,py+3,rw-6,ph-6,8,'rgba(255,226,122,.08)','#ffe27a');
-  const ix=rx+14,iw=rw-28,cw=Math.floor(iw/4);
-  CATS.forEach((n,i)=>{const x=ix+i*cw,mid=x+cw/2,on=EQ.cat===i,cyy=py+46;if(i===0)txt(n,mid,cyy,15,on?'#fff':'#9a90b8','center','#000',3);else uiCatIcon(i===3?4:i,mid,cyy,on?'#f4efff':'#8d84a6');if(on)tabLine(x+6,cyy+15,cw-12);
+  const ix=rx+14,iw=rw-28,cw=Math.floor(iw/CATS.length);
+  CATS.forEach((n,i)=>{const x=ix+i*cw,mid=x+cw/2,on=EQ.cat===i,cyy=py+46;txt(n,mid,cyy,12.5,on?'#fff':'#9a90b8','center','#000',3);if(on)tabLine(x+4,cyy+15,cw-8);
     EQ.hits.push({x,y:cyy-16,w:cw,h:34,f:()=>{EQ.cat=i;EQ.pg=0;scrReset('bag')}})});
-  const L=[];if(EQ.cat!==3){for(const it of P.bag){const display=itemDisplayData(it);if(!isOn(it)&&(EQ.cat===0||(EQ.cat===1)===(display.slot==='w')))L.push({it,cart:null})}for(const c of linkedCarts())for(const it of(c.items||[])){if(!it)continue;const display=itemDisplayData(it);if(EQ.cat===0||(EQ.cat===1)===(display.slot==='w'))L.push({it,cart:c})}}
-  if(EQ.cat===0||EQ.cat===3){if(P.hpPot>0&&!P.hb.includes('hp'))L.push({it:{pot:'hp',n:P.hpPot},cart:null});if(P.mpPot>0&&!P.hb.includes('mp'))L.push({it:{pot:'mp',n:P.mpPot},cart:null});if(P.stele>0&&!P.hb.includes('stele'))L.push({it:{pot:'stele',n:P.stele},cart:null})}
+  const matchBagCat=it=>{if(EQ.cat===0)return true;const isEq=itemDisplayIsEquipment(it),isW_=isEq&&itemDisplaySlot(it)==='w',isMat=itemDisplayCategory(it)==='material';if(EQ.cat===1)return isW_;if(EQ.cat===2)return isEq&&!isW_;if(EQ.cat===3)return isMat;return !isEq&&!isMat};
+  const L=[];for(const it of P.bag){if(!isOn(it)&&matchBagCat(it))L.push({it,cart:null})}for(const c of linkedCarts())for(const it of(c.items||[])){if(it&&matchBagCat(it))L.push({it,cart:c})}
+  if(EQ.cat===0||EQ.cat===4){if(P.hpPot>0&&!P.hb.includes('hp'))L.push({it:{pot:'hp',n:P.hpPot},cart:null});if(P.mpPot>0&&!P.hb.includes('mp'))L.push({it:{pot:'mp',n:P.mpPot},cart:null});if(P.stele>0&&!P.hb.includes('stele'))L.push({it:{pot:'stele',n:P.stele},cart:null})}
   const cols=Math.max(1,Math.floor((iw+6)/62)),top=py+76,vh=Math.max(62,py+ph-46-top-8),a=scrArea('bag',rx+4,top,rw-8,vh,Math.ceil(L.length/cols)*62-6);
   const gxo=rx+(rw-(cols*62-6))/2;
   scrBegin(a);L.forEach((entry,i)=>{const it=entry.it,lc=entry.cart,x=gxo+(i%cols)*62,y=top+Math.floor(i/cols)*62;if(!scrVis(a,y,56))return;tile(x,y,56,it,false,false,lc?'#143342':null);if(lc){rb(x+1,y+1,54,54,8,null,'rgba(78,214,255,.55)');txt('車',x+46,y+11,9,'#7be8ff','center','#000',2)}if(it.locked)txt('🔒',x+11,y+11,12,'#ffe27a','center','#000',2);const category=itemDisplayCategory(it);scrHit(a,x,y,56,56,{it,src:lc?'cart':(category==='equipment'?'bag':'pot'),f:()=>{EQ.sel=it;EQ.popScroll=0;EQ.popScrollV=0;EQ.popScrollMax=0}})});scrEnd(a);
@@ -8731,11 +10250,11 @@ function creativeTab(){
   };
   const half=Math.floor(cw/2);
   drawCtrl(px+28,y+32,'等級',String(P.lv),[
-   ['-10',34,()=>{P.lv=clamp(P.lv-10,1,PLAYER_MAX_LV);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
-   ['-1',30,()=>{P.lv=clamp(P.lv-1,1,PLAYER_MAX_LV);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
-   ['+1',30,()=>{P.lv=clamp(P.lv+1,1,PLAYER_MAX_LV);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
-   ['+10',34,()=>{P.lv=clamp(P.lv+10,1,PLAYER_MAX_LV);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
-   ['自訂',38,()=>{const v=prompt('設定角色等級 (1-90)',String(P.lv));if(v!==null&&Number.isFinite(Number(v))){P.lv=clamp(Math.floor(Number(v)),1,PLAYER_MAX_LV);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}}]
+   ['-10',34,()=>{P.lv=Math.max(1,P.lv-10);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
+   ['-1',30,()=>{P.lv=Math.max(1,P.lv-1);P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
+   ['+1',30,()=>{P.lv=P.lv+1;P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
+   ['+10',34,()=>{P.lv=P.lv+10;P.xpNext=playerXpNeed(P.lv);applyEquip();save()}],
+   ['自訂',38,()=>{const v=prompt('設定角色等級',String(P.lv));if(v!==null&&Number.isFinite(Number(v))){P.lv=Math.max(1,Math.floor(Number(v)));P.xpNext=playerXpNeed(P.lv);applyEquip();save()}}]
   ]);
   drawCtrl(px+28,y+62,'金幣',fmtG(P.gold),[
    ['+1萬',42,()=>{P.gold+=10000;save()}],
@@ -8827,7 +10346,7 @@ function creativeTab(){
    ['生成全部 Boss',()=>{for(const k of typeKeys.filter(k=>TYPES[k].elite))spawnE(k,P.x+rnd(-400,400),P.y+rnd(-300,300),true);toast('已生成全部精英／頭目')}],
    ['清地面掉落物',()=>{CO=[];GI=[];toast('已清除地面掉落物')}],
    ['清飛行物與特效',()=>{A=[];EA=[];PT=[];FX=[];DN=[];toast('已清除飛行物與特效')}],
-   [EQ.creativeConfirmResetTer?'確認清除地形?':'清除人工地形',()=>{if(!EQ.creativeConfirmResetTer){EQ.creativeConfirmResetTer=true;toast('再點一次確認清除全部人工地形');return}EQ.creativeConfirmResetTer=false;WEDIT.clear();TC.clear();OC.clear();save();toast('已清除人工地形修改')}]
+   [EQ.creativeConfirmResetTer?'確認清除地形?':'清除人工地形',()=>{if(!EQ.creativeConfirmResetTer){EQ.creativeConfirmResetTer=true;toast('再點一次確認清除全部人工地形');return}EQ.creativeConfirmResetTer=false;WEDIT.clear();invalidateWorldTile();OC.clear();save();toast('已清除人工地形修改')}]
   ];
   wacts.forEach(([nm,fn],i)=>{
    const col=i%5,r=Math.floor(i/5),bw=Math.floor((cw-44)/5),bx=px+28+col*(bw+6),by=y+30+r*28;
@@ -9002,6 +10521,42 @@ function resourceCollectionsTab(px,py,pw,ph){
  fitW('只記錄採集與敵人掉落；熔煉及合成產物不計入',rx+rw/2,py+ph-34,9,'#9b91b3','center',null,null,rw-24);
 }
 
+function petTab(){
+  const px=EQ.shell.px,py=64,pw=EQ.shell.pw,ph=VH-112;
+  const leftW=Math.max(260,Math.min(380,pw*.45)),gap=14,rx=px+leftW+gap,rw=pw-leftW-gap;
+  const cap=petCap(),stored=Array.isArray(P.petStorage)?P.petStorage.filter(isPetItem):[],act=activePetItems();
+  uiFrame(px,py,leftW,ph);txt('隨從空間（出戰 '+act.length+' / '+cap+'）',px+leftW/2,py+23,15,'#e8c46a','center','#000',3);
+  txt('將背包隨從拖曳至此，再選擇要裝備出戰的隨從',px+leftW/2,py+43,9.5,'#b8b0d8','center','#000',2);
+  EQ.petStorageR={x:px+8,y:py+52,w:leftW-16,h:ph-86};
+  const rowH=64,gp=6,topL=py+56,vhL=Math.max(48,py+ph-36-topL),saL=scrArea('petStorage',px+6,topL,leftW-12,vhL,stored.length*(rowH+gp)-gp);
+  scrBegin(saL);
+  stored.forEach((it,i)=>{
+    const y=topL+i*(rowH+gp);if(!scrVis(saL,y,rowH))return;
+    const on=isPetEquipped(it),d=PET_DEFS[itemDisplayId(it)]||{};
+    rb(px+12,y,leftW-24,rowH,9,on?'#31254a':'#1d182b',on?'#ffe27a':'#4a3f66');
+    tile(px+18,y+10,44,it,false);
+    txt(itemDisplayName(it),px+70,y+22,12.5,on?'#ffe27a':'#fff','left','#000',3);
+    const _pbon=[d.atk?'攻+'+d.atk:'',d.hp?'血+'+d.hp:'',d.def?'防+'+d.def:'',d.spd?'速+'+d.spd:'',d.crit?'暴+'+d.crit+'%':''].filter(Boolean).join(' ');txt(on?('★ 出戰中｜'+_pbon):(_pbon||'待機中'),px+70,y+42,9.5,on?'#9fe8ff':'#9a90b8','left','#000',2);
+    scrHit(saL,px+18,y+10,44,44,{it,src:'petStorage',f:()=>{EQ.sel=it;EQ.popScroll=0;EQ.popScrollV=0;EQ.popScrollMax=0}});
+    scrHit(saL,px+leftW-82,y+18,60,28,{f:()=>toggleEquipPetItem(it)});
+    ebtn(px+leftW-82,y+18,60,28,on?'收回':'裝備',()=>toggleEquipPetItem(it));
+  });
+  scrEnd(saL);
+  if(!stored.length)txt('隨從空間目前是空的',px+leftW/2,py+120,12,'#8f86a8','center','#000',2);
+  txt('隨從上限：'+cap+' 隻（可提升・詳見屬性頁）',px+leftW/2,py+ph-18,10,'#ffe27a','center','#000',2);
+
+  uiFrame(rx,py,rw,ph);txt('隨從背包｜僅顯示隨從物品',rx+rw/2,py+23,14,'#e8c46a','center','#000',3);
+  EQ.bagR={x:rx+8,y:py+48,w:rw-16,h:ph-56};
+  const L=P.bag.filter(it=>isPetItem(it)&&!isOn(it)),sz=48,step=54,colsB=Math.max(1,Math.floor((rw-24)/step)),topB=py+52,vhR=Math.max(48,py+ph-24-topB),saR=scrArea('petBag',rx+6,topB,rw-12,vhR,Math.ceil(L.length/colsB)*step-6);
+  scrBegin(saR);
+  L.forEach((it,i)=>{
+    const x=rx+12+(i%colsB)*step,y=topB+Math.floor(i/colsB)*step;if(!scrVis(saR,y,sz))return;
+    tile(x,y,sz,it,false);if(it.locked)uiIcon('lock',x+sz-9,y+9,11,'#ffe27a');
+    scrHit(saR,x,y,sz,sz,{it,src:'bag',f:()=>{EQ.sel=it;EQ.popScroll=0;EQ.popScrollV=0;EQ.popScrollMax=0}});
+  });
+  scrEnd(saR);
+  if(!L.length)txt('背包內沒有可放入的隨從物品',rx+rw/2,py+110,12,'#8f86a8','center','#000',2);
+}
 function collectionTab(){const px=EQ.shell.px,pw=EQ.shell.pw;resourceCollectionsTab(px,64,pw,VH-112)}
 function mementoTab(){
   const px=EQ.shell.px,pw=EQ.shell.pw;
@@ -9030,7 +10585,7 @@ function mementoTab(){
   if(!L.length)txt('一般物品不會顯示在這裡',rx+rw/2,py+100,12,'#8f86a8','center','#000',2);
   {const canMerge=!!findMergeableCollectible();ebtn(rx+12,py+ph-32,118,24,canMerge?'4合1升級 ★':'4合1升級',()=>mergeRarePebbleFromMemento())}
 }
-function infoTab(){const px=EQ.shell.px,py=64,pw=EQ.shell.pw,s=P.st,rows=[['等級',P.lv],['攻擊力',Math.round(P.atk)],['暴擊率',((P.crit||.18)*100).toFixed(1)+'%'],['暴擊傷害',Math.round((P.critMul||1.75)*100)+'%'],['防禦力',Math.round(s.def)],['弓箭穿透',P.pierce],['箭矢射程',(Math.round((P.range||8)*10)/10)+' 格'],['生命',P.maxhp],['魔力',P.maxmp],['攻擊速度',Math.round(P.rateStat||1)+'（上限 '+(100+(P.enchRapid||0)*5)+'）'],['連射',burstMax()+' 發'],['移動速度',Math.round(P.speedStat||1)+'（上限 100）'],['每秒回血',s.hr.toFixed(1)],['每秒回魔',P.mpRegen.toFixed(1)],['金幣掉落','+'+s.gold.toFixed(1)+'%'],['幸運',s.luck.toFixed(1)+'（有效 '+luckEff(s).toFixed(2)+'）'],['經驗獲取量','+'+(s.xp+(P.enchXp||0)*5).toFixed(1)+'%'],['攻擊回魔',s.oh.toFixed(1)],['吸血機率',s.ls.toFixed(1)+'%'],['吸血回復量',s.leech.toFixed(0)],['仇恨 生成速度','+'+s.hs+'%'],['仇恨 引怪範圍','+'+s.ha+'%']];
+function infoTab(){const px=EQ.shell.px,py=64,pw=EQ.shell.pw,s=P.st,rows=[['等級',P.lv],['攻擊力',Math.round(P.atk)],['暴擊率',((P.crit||.18)*100).toFixed(1)+'%'],['暴擊傷害',Math.round((P.critMul||1.75)*100)+'%'],['防禦力',Math.round(s.def)],['弓箭穿透',P.pierce],['箭矢射程',(Math.round((P.range||8)*10)/10)+' 格'],['生命',P.maxhp],['魔力',P.maxmp],['攻擊速度',Math.round(P.rateStat||1)+'（上限 '+(100+(P.enchRapid||0)*5)+'）'],['連射',burstMax()+' 發'],['移動速度',Math.round(P.speedStat||1)+'（上限 '+(100+((s&&s.speedCap)||0))+'）'],['隨從上限',activePetItems().length+' / '+petCap()+' 隻'],['每秒回血',s.hr.toFixed(1)],['每秒回魔',P.mpRegen.toFixed(1)],['金幣掉落','+'+s.gold.toFixed(1)+'%'],['幸運',s.luck.toFixed(1)+'（有效 '+luckEff(s).toFixed(2)+'）'],['直接拾取率',(s.directPickup|0)+'%（上限 100%）'],['經驗獲取量','+'+(s.xp+(P.enchXp||0)*5).toFixed(1)+'%'],['攻擊回魔',s.oh.toFixed(1)],['吸血機率',s.ls.toFixed(1)+'%'],['吸血回復量',s.leech.toFixed(0)],['仇恨 生成速度','+'+s.hs+'%'],['仇恨 引怪範圍','+'+s.ha+'%']];
   uiFrame(px,py,pw,VH-112);txt('角色資訊',px+16,py+22,15,'#e8c46a','left','#000',3);
   const statCols=pw<520?1:2,statRows=Math.ceil(rows.length/statCols),statH=Math.min(42,Math.max(24,(VH-154)/statRows));rows.forEach(([n,v],i)=>{const col=i%statCols,row=Math.floor(i/statCols),cellW=pw/statCols,x=px+16+col*cellW,y=py+52+row*statH;txt(n,x,y,Math.min(13,statH*.38),'#cfc8e8','left','#000',3);txt(String(v),x+cellW-28,y,Math.min(13,statH*.38),'#fff','right','#000',3)});}
 function skillStageUnlockText(id,lv){
@@ -9210,8 +10765,8 @@ function affTipBase(k,lv){const L=lv|0;switch(k){
 const wrapLines=(s,mw,sz)=>{ctx.font=`700 ${sz}px ${FONT}`;const out=[];let line='';for(const ch of s){if(ctx.measureText(line+ch).width>mw){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out};
 function popPanel(it,opt,x,y,w,h,cmItem,isCur){
   opt=opt||{};
-  const close=opt.close||(()=>{EQ.sel=null}),d=itemDisplayData(it),isEq=d.category==='equipment',isColl=d.category==='collectible',isW=itemDisplayIsWeapon(it);
-  const CAT={potion:'藥水',ammunition:'箭矢',utility:'功能道具',item:'道具',collectible:'紀念品',equipment:'裝備',material:'材料',unknown:'其他'};
+  const close=opt.close||(()=>{EQ.sel=null}),d=itemDisplayData(it),isEq=d.category==='equipment',isColl=d.category==='collectible',isPet=d.category==='pet',isW=itemDisplayIsWeapon(it);
+  const CAT={potion:'藥水',ammunition:'箭矢',utility:'功能道具',item:'道具',collectible:'紀念品',pet:'隨從',equipment:'裝備',material:'材料',unknown:'其他'};
   const qcol=(it.q!=null&&QC[it.q])||'#cfc8e8';
   uiFrame(x,y,w,h);
   txt(isEq?(it.lv!=null?'Lv.'+it.lv:''):(CAT[d.category]||'其他'),x+26,y+30,14,'#a89cc4','left');
@@ -9240,6 +10795,40 @@ function popPanel(it,opt,x,y,w,h,cmItem,isCur){
   const row=(n,val,c,df)=>{const ra=clamp((T-POPA.t0)*7-ri++*.3,0,1);ctx.save();ctx.globalAlpha*=ra;ctx.translate((1-ra)*12,0);txt(n,x+30,ry,13.5,c||'#dfe8ff','left','#000',2);let vx=x+w-30;if(df){const ds=(df>0?'(+':'(−')+Math.abs(df)+')';ctx.font=`700 13.5px ${FONT}`;const dw=ctx.measureText(ds).width;txt(ds,vx,ry,13.5,df>0?'#6dff7a':'#ff5a4a','right','#000',2);vx-=dw+3}txt(val,vx,ry,13.5,c||'#fff','right','#000',2);ctx.restore();ry+=22};
   const para=(s,col,sz)=>{sz=sz||11;ctx.font=`700 ${sz}px ${FONT}`;let n=1,line='';for(const ch of s){if(ctx.measureText(line+ch).width>w-48){n++;line=ch}else line+=ch}wrapT(s,x+24,ry,w-48,sz+4,sz,col||'#c9bfe0');ry+=n*(sz+4)+4};
   const secHdr=(title,accent,bg)=>{rb(x+20,ry-6,w-40,22,6,bg||'rgba(28,22,44,.9)',accent);ctx.fillStyle=accent;ctx.fillRect(x+20,ry-6,4,22);txt(title,x+31,ry+5,11,accent,'left','#000',2);ry+=26};
+  if(isPet){
+    const pd=PET_DEFS[itemDisplayId(it)]||null;
+    if(pd){
+      const pStats=[];
+      if(pd.atk)pStats.push(['攻擊力','+'+pd.atk,'#ffe27a']);
+      if(pd.hp)pStats.push(['最大生命','+'+pd.hp,'#8eff9e']);
+      if(pd.mp)pStats.push(['最大魔力','+'+pd.mp,'#72d8ff']);
+      if(pd.def)pStats.push(['防禦力','+'+pd.def,'#9fe8ff']);
+      if(pd.spd)pStats.push(['移動速度','+'+pd.spd,'#a8ffcf']);
+      if(pd.crit)pStats.push(['暴擊率','+'+pd.crit+'%','#ffd45a']);
+      if(pd.critDmg)pStats.push(['暴擊傷害','+'+pd.critDmg+'%','#ff9e6d']);
+      if(pd.dmgPct)pStats.push(['總傷害加成','+'+pd.dmgPct+'%','#ff7a8a']);
+      if(pd.statusDmg)pStats.push(['狀態傷害','+'+pd.statusDmg+'%','#ff9ad5']);
+      if(pd.hr)pStats.push(['生命回復','+'+pd.hr+'/秒','#8eff9e']);
+      if(pd.mr)pStats.push(['魔力回復','+'+pd.mr+'/秒','#72d8ff']);
+      if(pd.lightRadius>0)pStats.push(['隨身照明','驅散黑暗・免疫寒冷','#ffb86c']);
+      if(pd.fireCd>0)pStats.push(['龍息火球',`每 ${pd.fireCd} 秒・附帶灼燒`,'#ff7a5a']);
+      if(pStats.length){
+        secHdr('隨從屬性加成','#ffd45a','rgba(44,32,18,.78)');
+        for(const[sn,sv,sc]of pStats)row(sn,sv,sc);
+        ry+=4;
+      }
+    }
+  }
+  if(isGolemPet(it)){
+    ensurePetSteles(it);
+    secHdr(`托舉石碑 (${it.steles.length}/2)`,'#9fe8ff','rgba(18,32,46,.82)');
+    if(!it.steles.length)para('尚未鑲嵌石碑（可於鐵匠鋪敲入最多 2 座任意石碑，可重複）','#9a90b8',10.5);
+    else{
+      const stDesc={stele:'回程免捲軸',abundance_stele:'隨身豐饒法陣（-2 MP/秒）',luanshan_stele:'隨身巒山法陣（-2 MP/秒）',berserk_stele:'隨身狂戰法陣（-2 MP/秒）',energy_stele:'最大魔力 +2,500',mana_stele:'燒燃料產魔 +4/秒'};
+      for(const st of it.steles){row('◆ '+(st.nm||st.pot),stDesc[st.pot]||'已鑲嵌','#ffe27a')}
+    }
+    ry+=4;
+  }
   if(isEq){
     // 1. 重鑄／升階標籤
     if(it.rf||getItemComponent(it,'tierBoosted')){
@@ -9274,6 +10863,19 @@ function popPanel(it,opt,x,y,w,h,cmItem,isCur){
       for(let si=0;si<it.sockets;si++){const gx=x+24+si*(ssz+sgp),gy=ry-4,g=it.gems[si];rb(gx,gy,ssz,ssz,6,'#161224',g?(QC[g.q|0]||'#ffe27a'):'#4d4266');if(g)drawItemArt({pot:'apoth_gem',gemType:g.gemType,q:g.q},gx+2,gy+2,ssz-4);else txt('◇',gx+ssz/2,gy+ssz/2,12,'#6f658c','center','#000',2)}
       ry+=ssz+6;
       for(let si=0;si<it.sockets;si++){const g=it.gems[si];if(g){const gc=QC[g.q|0]||'#fff';txt('● '+g.nm,x+24,ry+4,10.5,gc,'left','#000',2);fitW(apothGemStatsText(g,d.slot),x+w-24,ry+4,10,'#cdeeff','right','#000',2,w-140);ry+=17}}
+      ry+=4;
+    }
+    // 4.1 華麗信物插槽
+    ensureOrnateTokens(it);
+    const _popOrnMx=ornateMaxSlots(it),_popOrnTk=Array.isArray(it.tokens)?it.tokens:[];
+    if(_popOrnMx>0||_popOrnTk.length>0){
+      const _pOc=ornateOutlineColor(it);
+      secHdr(`華麗信物 (${_popOrnTk.length}/${_popOrnMx})`,_pOc||'#ffd89a','rgba(34,24,42,.85)');
+      const ssz=28,sgp=8;
+      for(let si=0;si<_popOrnMx;si++){const gx=x+24+si*(ssz+sgp),gy=ry-4,tk=_popOrnTk[si];rb(gx,gy,ssz,ssz,6,'#161224',tk?(tk.col||'#ffd45a'):'#4d4266');if(tk)matIcon(tk.matId,gx+ssz/2,gy+ssz/2,ssz*.68);else txt('✦',gx+ssz/2,gy+ssz/2,11,'#6f658c','center','#000',2)}
+      ry+=ssz+6;
+      if(!_popOrnTk.length){txt('目前描邊：預設黑色（可於鍛造台打入怪物信物）',x+24,ry+4,10,'#b8aecb','left','#000',2);ry+=17}
+      else{for(let si=0;si<_popOrnTk.length;si++){const tk=_popOrnTk[si];txt('● '+(tk.nm||tk.matId),x+24,ry+4,10.5,tk.col||'#ffd45a','left','#000',2);fitW(tokenSocketStatsText(tk),x+w-24,ry+4,10,'#ffe2a8','right','#000',2,w-140);ry+=17}}
       ry+=4;
     }
     // 4.5 討伐專屬特性（Hypixel Skyblock 風格：對特定系別傷害、減傷、戰鬥經驗與護壁）
@@ -9352,7 +10954,7 @@ function popPanel(it,opt,x,y,w,h,cmItem,isCur){
     para(d.description||'可在對應 NPC／工作臺使用。');
     if(isColl){
       if(d.id==='goblin_amulet'){para('受到哥布林系敵人傷害降低 '+Math.min(50,(Math.min(4,it.q|0)+1)*10)+'%');para((it.q|0)<4?'升級進度 '+(it.collectionKills||0)+' / '+collectionNeed(it.q,it)+' 次哥布林王擊殺':'已達 Legendary 升級上限')}
-      else if(d.id==='snow_claw'){para('存放於展櫃時，雪地移動速度 +'+((Math.min(2,it.q|0)+1)*10)+' 點');para('四個相同品級可在合成台升級，最高 Rare')}
+      else if(['snow_claw','boar_hoof','imp_wing','wraith_feather','golem_crystal'].includes(d.id)){const bname={snow_claw:'雪地',boar_hoof:'草原',imp_wing:'煉獄',wraith_feather:'冥界',golem_crystal:'石域'}[d.id];para('存放於展櫃時，'+bname+'移動速度 +'+((Math.min(2,it.q|0)+1)*10)+' 點');para('四個相同品級可在紀念品分頁 4 合 1 升級，最高 Rare')}
       else if(d.id==='iron_block'){para('衝刺經驗 '+(it.collectionXp||0)+' / 100');para((it.q|0)===1?'Uncommon：-10 移速、+10 防禦':(it.q|0)===2?'Rare：+15 防禦':'Epic：+5 移速、+20 防禦')}
       else if(d.id==='flavor_pork_rind'){const fc=collectionEffectParams(it);para('Epic 固定品級｜+'+(Number(fc.defenseBonus)||4)+' 防禦、+'+(Number(fc.maxHealthBonus)||20)+' 生命');}
       else if(d.id==='grass_bundle'){para((QN[clamp(it.q|0,0,6)]||'Rare')+' 品質｜可升級至 Mythic');para('存放於展櫃時，背包物品堆疊上限 +'+(Math.max(0,(it.q|0)-1)*3));para((it.q|0)<5?'投入草纖維 ×'+grassBundleUpgradeCost(it)+'（目前持有 ×'+getMaterialCount('fiber')+'）':'已達最高品質 Mythic')}
@@ -9379,13 +10981,19 @@ function popPanel(it,opt,x,y,w,h,cmItem,isCur){
   }else{
     const linkedCart=typeof findLinkedCartFor==='function'?findLinkedCartFor(it):null;
     const moveCartToBag=()=>{if(!linkedCart)return;if(bagCount()>=bagMax())return eqMsg('背包已滿');const idx=linkedCart.items.indexOf(it);if(idx<0)return;linkedCart.items.splice(idx,1);P.bag.push(it);EQ.sel=null;save();eqMsg('已移至背包')};
-    const dropFromBag=()=>{if(it.locked)return eqMsg('已鎖定的物品無法丟棄');const ang=rnd(0,TAU),dx=P.x+Math.cos(ang)*46,dy=P.y+Math.sin(ang)*46;if(linkedCart){const idx=linkedCart.items.indexOf(it);if(idx<0)return;linkedCart.items.splice(idx,1);dropItem(false,dx,dy,0,()=>it);if(MPon&&mpRole==='guest')bcast({t:'drop',it,x:dx,y:dy},false)}else if(P.bag.includes(it)){unequip(it,true);removeBagItem(it,{recalc:false});if(P.hb)for(let i=0;i<P.hb.length;i++)if(P.hb[i]===it||(P.hb[i]&&P.hb[i].id===it.id))P.hb[i]=null;dropItem(false,dx,dy,0,()=>it);if(MPon&&mpRole==='guest')bcast({t:'drop',it,x:dx,y:dy},false)}else if(it.pot==='hp'&&P.hpPot>0){const cnt=P.hpPot;P.hpPot=0;dropItem(false,dx,dy,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'hp',nm:'血藥水',n:cnt}))}else if(it.pot==='mp'&&P.mpPot>0){const cnt=P.mpPot;P.mpPot=0;dropItem(false,dx,dy,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'mp',nm:'魔藥水',n:cnt}))}else if(it.pot==='stele'&&P.stele>0){const cnt=P.stele;P.stele=0;dropItem(false,dx,dy,0,()=>({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'stele',nm:'傳送石碑',n:cnt}))}else if(it.pot){const bagIt=P.bag.find(x=>x&&itemDisplayHasId(x,it.pot));if(!bagIt||bagIt.locked){if(bagIt&&bagIt.locked)eqMsg('已鎖定的物品無法丟棄');return}unequip(bagIt,true);removeBagItem(bagIt,{recalc:false});if(P.hb)for(let i=0;i<P.hb.length;i++)if(P.hb[i]===bagIt||(P.hb[i]&&P.hb[i].id===bagIt.id)||(P.hb[i]===it.pot&&!P.bag.some(x=>x&&itemDisplayHasId(x,it.pot))))P.hb[i]=null;dropItem(false,dx,dy,0,()=>bagIt);if(MPon&&mpRole==='guest')bcast({t:'drop',it:bagIt,x:dx,y:dy},false)}else return;hbFix();applyEquip();EQ.sel=null;save();eqMsg('已丟棄 '+d.name)};
+    const sendGuestDrop=(dit)=>{if(!(MPon&&mpRole==='guest'&&dit))return;const _g=GI[GI.length-1],_gid=(_g&&_g.gid)||('it_'+mpId+'_'+Math.random().toString(36).slice(2,9));if(_g)_g.gid=_gid;bcast({t:'playerDrop',i:mpId,gid:_gid,it:dit,x:dx,y:dy},false)};const dropFromBag=()=>{if(it.locked)return eqMsg('已鎖定的物品無法丟棄');const ang=rnd(0,TAU),dx=P.x+Math.cos(ang)*46,dy=P.y+Math.sin(ang)*46;if(linkedCart){const idx=linkedCart.items.indexOf(it);if(idx<0)return;linkedCart.items.splice(idx,1);dropItem(false,dx,dy,0,()=>it);sendGuestDrop(it)}else if(P.bag.includes(it)){unequip(it,true);removeBagItem(it,{recalc:false});if(P.hb)for(let i=0;i<P.hb.length;i++)if(P.hb[i]===it||(P.hb[i]&&P.hb[i].id===it.id))P.hb[i]=null;dropItem(false,dx,dy,0,()=>it);sendGuestDrop(it)}else if(it.pot==='hp'&&P.hpPot>0){const cnt=P.hpPot;P.hpPot=0;const dit={id:uid(),s:'tool',q:0,lv:1,af:[],pot:'hp',nm:'血藥水',n:cnt};dropItem(false,dx,dy,0,()=>dit);sendGuestDrop(dit)}else if(it.pot==='mp'&&P.mpPot>0){const cnt=P.mpPot;P.mpPot=0;const dit={id:uid(),s:'tool',q:0,lv:1,af:[],pot:'mp',nm:'魔藥水',n:cnt};dropItem(false,dx,dy,0,()=>dit);sendGuestDrop(dit)}else if(it.pot==='stele'&&P.stele>0){const cnt=P.stele;P.stele=0;const dit={id:uid(),s:'tool',q:0,lv:1,af:[],pot:'stele',nm:'傳送石碑',n:cnt};dropItem(false,dx,dy,0,()=>dit);sendGuestDrop(dit)}else if(it.pot){const bagIt=P.bag.find(x=>x&&itemDisplayHasId(x,it.pot));if(!bagIt||bagIt.locked){if(bagIt&&bagIt.locked)eqMsg('已鎖定的物品無法丟棄');return}unequip(bagIt,true);removeBagItem(bagIt,{recalc:false});if(P.hb)for(let i=0;i<P.hb.length;i++)if(P.hb[i]===bagIt||(P.hb[i]&&P.hb[i].id===bagIt.id)||(P.hb[i]===it.pot&&!P.bag.some(x=>x&&itemDisplayHasId(x,it.pot))))P.hb[i]=null;dropItem(false,dx,dy,0,()=>bagIt);sendGuestDrop(bagIt)}else return;hbFix();applyEquip();EQ.sel=null;save();eqMsg('已丟棄 '+d.name)};
     const by=y+h-62,bw3=(w-48-10)/2;
     if(isEq){
       const sec=[];if(P.creative)sec.push(['編輯',()=>editItem(it)],['刪除',()=>{unequip(it,true);removeBagItem(it,{recalc:false});EQ.sel=null}]);
       if(sec.length)sec.forEach(([t,f],i)=>ebtn(x+12+i*52,y+12,48,24,t,f));
       gbtn(x+24,by,bw3,46,'丟棄',0,dropFromBag);
       const _vanPop=EQ.eqMode==='vanity'&&!isW;gbtn(x+24+bw3+10,by,bw3,46,isW?(P.hb.includes(it)?'移出快捷欄':'放入快捷欄'):(_vanPop?(isVanityOnItem(it)?'卸下外觀':(isOn(it)?'已裝備':'設為外觀')):(isOn(it)?'卸下':'裝備')),1,()=>{if(_vanPop){if(isVanityOnItem(it))unequipVanity(it);else if(!isOn(it))equipVanityItem(it);else eqMsg('請先從屬性欄卸下再設為外觀')}else{isOn(it)?unequip(it):equipItem(it)}EQ.sel=null});
+    }else if(isPet){
+      const petStored=(P.petStorage||[]).includes(it),petOn=petStored&&isPetEquipped(it);
+      if(!petStored)ebtn(x+12,y+12,56,24,'丟棄',dropFromBag);
+      gbtn(x+24,by,bw3,46,petStored?'移回背包':'存入隨從空間',0,()=>{petStored?takePetFromStorage(it):storePetToStorage(it)});
+      if(petStored)gbtn(x+24+bw3+10,by,bw3,46,petOn?'收回':'出戰裝備',1,()=>toggleEquipPetItem(it));
+      else gbtn(x+24+bw3+10,by,bw3,46,'關閉',1,close);
     }else if(isColl){
       const boost=stored&&getItemComponent(it,'tierBooster')===true&&!getItemComponent(it,'tierBoosted');
       if(!stored)ebtn(x+12,y+12,56,24,'丟棄',dropFromBag);
@@ -9393,7 +11001,7 @@ function popPanel(it,opt,x,y,w,h,cmItem,isCur){
       if(d.id==='grass_bundle'){
         const maxed=(it.q|0)>=5;
         gbtn(x+24+bw3+10,by,bw3,46,maxed?'已達最高階':'投入草纖維',1,()=>{if(!maxed)upgradeGrassBundleFromPopup(it)});
-      }else if((d.id==='rare_square_pebble'||d.id==='snow_claw')&&findMergeableCollectible(it)){if(boost)ebtn(x+w-116,y+12,104,24,'Tier Booster',()=>applyCollectionBooster(it));gbtn(x+24+bw3+10,by,bw3,46,'4合1升級',1,()=>mergeRarePebbleFromMemento(it))}else if(boost)gbtn(x+24+bw3+10,by,bw3,46,'Tier Booster',1,()=>applyCollectionBooster(it));else gbtn(x+24+bw3+10,by,bw3,46,'關閉',1,close);
+      }else if((d.id==='rare_square_pebble'||['snow_claw','boar_hoof','imp_wing','wraith_feather','golem_crystal'].includes(d.id))&&findMergeableCollectible(it)){if(boost)ebtn(x+w-116,y+12,104,24,'Tier Booster',()=>applyCollectionBooster(it));gbtn(x+24+bw3+10,by,bw3,46,'4合1升級',1,()=>mergeRarePebbleFromMemento(it))}else if(boost)gbtn(x+24+bw3+10,by,bw3,46,'Tier Booster',1,()=>applyCollectionBooster(it));else gbtn(x+24+bw3+10,by,bw3,46,'關閉',1,close);
     }else if(it.pot==='apoth_gem'&&(it.q|0)<5){
       gbtn(x+24,by,bw3,46,'丟棄',0,dropFromBag);gbtn(x+24+bw3+10,by,bw3,46,'2合1升階',1,()=>mergeApothGem(it));
     }else if(itemDisplayIsHotbarEligible(it)){
@@ -9817,8 +11425,8 @@ function drawEquip(){
    EQ.shell={lx:EQ.shL,px:EQ.shL+68,pw:EQ.shW}}
   if(EQ.tab!=='bag')eqNavBar(EQ.shell.lx,64,VH-112);
   if(EQ._tabK!==EQ.tab){EQ._tabK=EQ.tab;EQ._tabAt=performance.now()}ctx.save();ctx.globalAlpha*=.15+.85*crEase((performance.now()-(EQ._tabAt||0))/200);
-  if(EQ.tab!=='memento')EQ.collectionR=null;if(EQ.tab==='bag')bagTab();else if(EQ.tab==='memento')mementoTab();else if(EQ.tab==='collection')collectionTab();else if(EQ.tab==='info')infoTab();else if(EQ.tab==='skill')skillTab();else if(EQ.tab==='payshop')payShopTab();else if(EQ.tab==='creative'&&(P.creative||P.isAdmin))creativeTab();else setTab();ctx.restore();
-  const _selOk=EQ.sel&&(P.bag.includes(EQ.sel)||(typeof findLinkedCartFor==='function'&&!!findLinkedCartFor(EQ.sel))||(P.collection||[]).includes(EQ.sel)||(PAY_SHOP_ITEMS&&PAY_SHOP_ITEMS.includes(EQ.sel))||(PAY_SHOP_MAID_ITEMS&&PAY_SHOP_MAID_ITEMS.includes(EQ.sel))||(PAY_SHOP_PIRATE_ITEMS&&PAY_SHOP_PIRATE_ITEMS.includes(EQ.sel))||Object.values(PAY_SHOP_EXTRA_CACHE).some(arr=>arr&&arr.includes(EQ.sel))||Object.values(PAY_SHOP_BOW_CACHE).includes(EQ.sel)||P.wm===EQ.sel||Object.values(P.eq||{}).includes(EQ.sel)||(EQ.sel.pot==='hp'&&P.hpPot>0)||(EQ.sel.pot==='mp'&&P.mpPot>0)||(EQ.sel.pot==='stele'&&P.stele>0)||(EQ.sel.pot&&P.hb&&P.hb.includes(EQ.sel.pot)&&potCnt(EQ.sel.pot)>0)||(P.hb&&P.hb.includes(EQ.sel)));
+  if(EQ.tab!=='memento')EQ.collectionR=null;if(EQ.tab!=='pet')EQ.petStorageR=null;if(EQ.tab==='bag')bagTab();else if(EQ.tab==='pet')petTab();else if(EQ.tab==='memento')mementoTab();else if(EQ.tab==='collection')collectionTab();else if(EQ.tab==='info')infoTab();else if(EQ.tab==='skill')skillTab();else if(EQ.tab==='payshop')payShopTab();else if(EQ.tab==='creative'&&(P.creative||P.isAdmin))creativeTab();else setTab();ctx.restore();
+  const _selOk=EQ.sel&&(P.bag.includes(EQ.sel)||(typeof findLinkedCartFor==='function'&&!!findLinkedCartFor(EQ.sel))||(P.collection||[]).includes(EQ.sel)||(P.petStorage||[]).includes(EQ.sel)||(PAY_SHOP_ITEMS&&PAY_SHOP_ITEMS.includes(EQ.sel))||(PAY_SHOP_MAID_ITEMS&&PAY_SHOP_MAID_ITEMS.includes(EQ.sel))||(PAY_SHOP_PIRATE_ITEMS&&PAY_SHOP_PIRATE_ITEMS.includes(EQ.sel))||Object.values(PAY_SHOP_EXTRA_CACHE).some(arr=>arr&&arr.includes(EQ.sel))||Object.values(PAY_SHOP_BOW_CACHE).includes(EQ.sel)||P.wm===EQ.sel||Object.values(P.eq||{}).includes(EQ.sel)||(EQ.sel.pot==='hp'&&P.hpPot>0)||(EQ.sel.pot==='mp'&&P.mpPot>0)||(EQ.sel.pot==='stele'&&P.stele>0)||(EQ.sel.pot&&P.hb&&P.hb.includes(EQ.sel.pot)&&potCnt(EQ.sel.pot)>0)||(P.hb&&P.hb.includes(EQ.sel)));
   if(_selOk)drawPop(EQ.sel,EQ.sel._shopPreview?{act:{label:'立即付費 67$',f:triggerPayShopJoke}}:undefined);else EQ.sel=null;
   if(EQ.dn&&EQ.dn.drag){ctx.globalAlpha=.85;tile(EQ.dp.x-28,EQ.dp.y-28,56,EQ.dn.h.it,true);ctx.globalAlpha=1}
   if(EQ.payShopAlert){EQ.hits=[];ctx.fillStyle='rgba(0,0,0,.58)';ctx.fillRect(0,0,VW,VH);const mw=280,mh=132,mx=(VW-mw)/2,my=(VH-mh)/2;uiFrame(mx,my,mw,mh);fitW(EQ.payShopAlert,VW/2,my+46,18,'#ffe27a','center','#000',3,mw-32);ebtn(VW/2-52,my+mh-46,104,32,'確定',()=>{EQ.payShopAlert=null;sfx('pot')})}
@@ -9826,23 +11434,23 @@ function drawEquip(){
   if(performance.now()<EQ.mt){rb(VW/2-150,VH-34,300,26,8,'rgba(0,0,0,.7)',false);txt(EQ.msg,VW/2,VH-21,13,'#ffe9a0','center','#000',4)}}
 /* ---------- render ---------- */
 function render(){
-  ctx=cv.getContext('2d');_AM.setCtx(ctx);
+  ctx=MAIN_CTX;_AM.setCtx(ctx);
   ctx.setTransform(DPR*S,0,0,DPR*S,0,0);
-  ctx.beginPath();ctx.rect(0,0,VW,VH);ctx.clip();
   ctx.fillStyle=UI.bg;ctx.fillRect(0,0,VW,VH);
   if(!P){return}
   flashBudget=8;
   const sx=(Math.random()-.5)*shake*2,sy=(Math.random()-.5)*shake*2;
   ctx.save();ctx.scale(Z,Z);ctx.translate(-cam.x+sx/Z,-cam.y+sy/Z);
   drawWorld();if(TESTROOM.on)drawTestRoomFloor();else drawCircle();
-  for(const ab of ABUND_STELES)if(ab.x>cam.x-120&&ab.x<cam.x+WV+120&&ab.y>cam.y-120&&ab.y<cam.y+WH+120)drawAbundanceAura(ab);for(const ls of LUANSHAN_STELES)if(ls.x>cam.x-120&&ls.x<cam.x+WV+120&&ls.y>cam.y-120&&ls.y<cam.y+WH+120)drawLuanshanAura(ls);for(const bs of BERSERK_STELES)if(bs.x>cam.x-120&&bs.x<cam.x+WV+120&&bs.y>cam.y-120&&bs.y<cam.y+WH+120)drawBerserkAura(bs);drawCrystalLinks();
+  drawAllSteleAuras();drawCrystalLinks();
   // rain warnings handled in FX; sprites sorted by y
-  const list=[];for(const e of E)if(e.x>cam.x-90&&e.x<cam.x+WV+90&&e.y>cam.y-110&&e.y<cam.y+WH+110)list.push([e.y,0,e]);list.push([P.y,1,P]);for(const id in R){const rr=R[id];if(Number.isFinite(rr.x)&&Number.isFinite(rr.y)&&T-(rr.seen||0)<=6)list.push([rr.y,6,rr])};for(const n of NPCS)list.push([n.y,2,n]);list.push([BENCH.y+16,4,BENCH]);list.push([ENCH_BENCH.y+10,13,ENCH_BENCH]);for(const et of ETABLES)if(et.x>cam.x-80&&et.x<cam.x+WV+80&&et.y>cam.y-120&&et.y<cam.y+WH+120)list.push([et.y+10,14,et]);for(const lb of LIBRARIES)if(lb.x>cam.x-110&&lb.x<cam.x+WV+110&&lb.y>cam.y-120&&lb.y<cam.y+WH+120)list.push([lb.y+10,28,lb]);for(const sf of SHELVES)if(sf.x>cam.x-80&&sf.x<cam.x+WV+80&&sf.y>cam.y-120&&sf.y<cam.y+WH+120)list.push([sf.y+10,15,sf]);for(const sp of SAPLINGS)if(sp.x>cam.x-60&&sp.x<cam.x+WV+60&&sp.y>cam.y-80&&sp.y<cam.y+WH+80)list.push([sp.y,16,sp]);if(!DECOR||DECOR.seed!==SEED)DECOR=buildDecor();FLORA_V.length=0;for(const d of DECOR)if(d.x>cam.x-170&&d.x<cam.x+WV+170&&d.y>cam.y-40&&d.y<cam.y+WH+230&&!floraSkip(d))list.push([d.y-(d.bld?(d.bk!=null?d.bk:24):0),8,d]);for(const d of buildVisibleWorldDecor(Math.floor(cam.x/TS)-2,Math.floor(cam.y/TS)-2,Math.ceil((cam.x+WV)/TS)+2,Math.ceil((cam.y+WH)/TS)+2))if(!floraSkip(d))list.push([d.y,8,d]);for(const d of WILD_FLORA)if(d.x>cam.x-60&&d.x<cam.x+WV+60&&d.y>cam.y-60&&d.y<cam.y+WH+60&&!floraSkip(d))list.push([d.y,8,d]);if(HOME_STELE.x>cam.x-80&&HOME_STELE.x<cam.x+WV+80&&HOME_STELE.y>cam.y-120&&HOME_STELE.y<cam.y+WH+120)list.push([HOME_STELE.y+10,5,HOME_STELE]);for(const s_ of ST)if(s_.x>cam.x-80&&s_.x<cam.x+WV+80&&s_.y>cam.y-120&&s_.y<cam.y+WH+120)list.push([s_.y+10,5,s_]);for(const ab of ABUND_STELES)if(ab.x>cam.x-80&&ab.x<cam.x+WV+80&&ab.y>cam.y-120&&ab.y<cam.y+WH+120)list.push([ab.y+10,17,ab]);for(const ls of LUANSHAN_STELES)if(ls.x>cam.x-80&&ls.x<cam.x+WV+80&&ls.y>cam.y-120&&ls.y<cam.y+WH+120)list.push([ls.y+10,24,ls]);for(const bs of BERSERK_STELES)if(bs.x>cam.x-80&&bs.x<cam.x+WV+80&&bs.y>cam.y-120&&bs.y<cam.y+WH+120)list.push([bs.y+10,27,bs]);for(const sc_ of STORAGE_CRYSTALS)if(sc_.x>cam.x-80&&sc_.x<cam.x+WV+80&&sc_.y>cam.y-120&&sc_.y<cam.y+WH+120)list.push([sc_.y+10,19,sc_]);for(const pc_ of PLANT_CRYSTALS)if(pc_.x>cam.x-80&&pc_.x<cam.x+WV+80&&pc_.y>cam.y-120&&pc_.y<cam.y+WH+120)list.push([pc_.y+10,21,pc_]);for(const cc_ of CHOP_CRYSTALS)if(cc_.x>cam.x-80&&cc_.x<cam.x+WV+80&&cc_.y>cam.y-120&&cc_.y<cam.y+WH+120)list.push([cc_.y+10,23,cc_]);for(const ac_ of ATTACK_CRYSTALS)if(ac_.x>cam.x-80&&ac_.x<cam.x+WV+80&&ac_.y>cam.y-120&&ac_.y<cam.y+WH+120)list.push([ac_.y+10,25,ac_]);for(const tc_ of TRANSFER_CRYSTALS)if(tc_.x>cam.x-80&&tc_.x<cam.x+WV+80&&tc_.y>cam.y-120&&tc_.y<cam.y+WH+120)list.push([tc_.y+10,26,tc_]);for(const ms_ of MANA_STELES)if(ms_.x>cam.x-80&&ms_.x<cam.x+WV+80&&ms_.y>cam.y-120&&ms_.y<cam.y+WH+120)list.push([ms_.y+10,20,ms_]);for(const es_ of ENERGY_STELES)if(es_.x>cam.x-80&&es_.x<cam.x+WV+80&&es_.y>cam.y-120&&es_.y<cam.y+WH+120)list.push([es_.y+10,22,es_]);for(const wl of WALLS)if(wl.x>cam.x-80&&wl.x<cam.x+WV+80&&wl.y>cam.y-80&&wl.y<cam.y+WH+80)list.push([wl.y+10,18,wl]);for(const lp of LAMPS)if(lp.x>cam.x-80&&lp.x<cam.x+WV+80&&lp.y>cam.y-100&&lp.y<cam.y+WH+80)list.push([lp.y+10,29,lp]);for(const c_ of CHESTS)if(c_.x>cam.x-80&&c_.x<cam.x+WV+80&&c_.y>cam.y-120&&c_.y<cam.y+WH+120)list.push([c_.y+10,11,c_]);for(const c_ of FURN)if(c_.x>cam.x-80&&c_.x<cam.x+WV+80&&c_.y>cam.y-120&&c_.y<cam.y+WH+120)list.push([c_.y+10,12,c_]);for(const c_ of CARTR)list.push([c_.y,10,c_]);for(const id_ in R){const r_=R[id_];if(r_.cr&&T-(r_.seen||0)<=6)for(const c_ of r_.cr)list.push([c_.y,10,c_])}const _tx0=cam.x-90,_tx1=cam.x+WV+90,_ty0=cam.y-120,_ty1=cam.y+WH+120;for(let i=0;i<TREES.length;i+=2){const tx_=TREES[i]*TS,ty_=TREES[i+1]*TS;if(tx_>_tx0&&tx_<_tx1&&ty_>_ty0&&ty_<_ty1)list.push([ty_+30,3,{tx:TREES[i],ty:TREES[i+1]}])}for(let i=0;i<ORES.length;i+=2){const ox_=ORES[i]*TS,oy_=ORES[i+1]*TS;if(ox_>_tx0&&ox_<_tx1&&oy_>_ty0&&oy_<_ty1)list.push([oy_+20,7,{tx:ORES[i],ty:ORES[i+1]}])}
+  const list=[];for(const e of E)if(e.x>cam.x-90&&e.x<cam.x+WV+90&&e.y>cam.y-110&&e.y<cam.y+WH+110)list.push([e.y,0,e]);list.push([P.y,1,P]);for(const id in R){const rr=R[id];if(Number.isFinite(rr.x)&&Number.isFinite(rr.y)&&T-(rr.seen||0)<=6)list.push([rr.y,6,rr])};for(const n of NPCS)if(n.x>cam.x-80&&n.x<cam.x+WV+80&&n.y>cam.y-100&&n.y<cam.y+WH+80)list.push([n.y,2,n]);list.push([BENCH.y+16,4,BENCH]);list.push([ENCH_BENCH.y+10,13,ENCH_BENCH]);for(const et of ETABLES)if(et.x>cam.x-80&&et.x<cam.x+WV+80&&et.y>cam.y-120&&et.y<cam.y+WH+120)list.push([et.y+10,14,et]);for(const lb of LIBRARIES)if(lb.x>cam.x-110&&lb.x<cam.x+WV+110&&lb.y>cam.y-120&&lb.y<cam.y+WH+120)list.push([lb.y+10,28,lb]);for(const sf of SHELVES)if(sf.x>cam.x-80&&sf.x<cam.x+WV+80&&sf.y>cam.y-120&&sf.y<cam.y+WH+120)list.push([sf.y+10,15,sf]);for(const sp of SAPLINGS)if(sp.x>cam.x-60&&sp.x<cam.x+WV+60&&sp.y>cam.y-80&&sp.y<cam.y+WH+80)list.push([sp.y,16,sp]);
+for(const cr of CROPS)if(cr.x>cam.x-60&&cr.x<cam.x+WV+60&&cr.y>cam.y-80&&cr.y<cam.y+WH+80)list.push([cr.y,31,cr]);if(!DECOR||DECOR.seed!==SEED)DECOR=buildDecor();FLORA_V.length=0;for(const d of DECOR)if(d.x>cam.x-170&&d.x<cam.x+WV+170&&d.y>cam.y-40&&d.y<cam.y+WH+230&&!floraSkip(d))list.push([d.y-(d.bld?(d.bk!=null?d.bk:24):0),8,d]);for(const d of buildVisibleWorldDecor(Math.floor(cam.x/TS)-2,Math.floor(cam.y/TS)-2,Math.ceil((cam.x+WV)/TS)+2,Math.ceil((cam.y+WH)/TS)+2))if(!floraSkip(d))list.push([d.y,8,d]);for(const d of WILD_FLORA)if(d.x>cam.x-60&&d.x<cam.x+WV+60&&d.y>cam.y-60&&d.y<cam.y+WH+60&&!floraSkip(d))list.push([d.y,8,d]);if(HOME_STELE.x>cam.x-80&&HOME_STELE.x<cam.x+WV+80&&HOME_STELE.y>cam.y-120&&HOME_STELE.y<cam.y+WH+120)list.push([HOME_STELE.y+10,5,HOME_STELE]);for(const s_ of ST)if(s_.x>cam.x-80&&s_.x<cam.x+WV+80&&s_.y>cam.y-120&&s_.y<cam.y+WH+120)list.push([s_.y+10,5,s_]);for(const ab of ABUND_STELES)if(ab.x>cam.x-80&&ab.x<cam.x+WV+80&&ab.y>cam.y-120&&ab.y<cam.y+WH+120)list.push([ab.y+10,17,ab]);for(const ls of LUANSHAN_STELES)if(ls.x>cam.x-80&&ls.x<cam.x+WV+80&&ls.y>cam.y-120&&ls.y<cam.y+WH+120)list.push([ls.y+10,24,ls]);for(const bs of BERSERK_STELES)if(bs.x>cam.x-80&&bs.x<cam.x+WV+80&&bs.y>cam.y-120&&bs.y<cam.y+WH+120)list.push([bs.y+10,27,bs]);for(const sc_ of STORAGE_CRYSTALS)if(sc_.x>cam.x-80&&sc_.x<cam.x+WV+80&&sc_.y>cam.y-120&&sc_.y<cam.y+WH+120)list.push([sc_.y+10,19,sc_]);for(const pc_ of PLANT_CRYSTALS)if(pc_.x>cam.x-80&&pc_.x<cam.x+WV+80&&pc_.y>cam.y-120&&pc_.y<cam.y+WH+120)list.push([pc_.y+10,21,pc_]);for(const cc_ of CHOP_CRYSTALS)if(cc_.x>cam.x-80&&cc_.x<cam.x+WV+80&&cc_.y>cam.y-120&&cc_.y<cam.y+WH+120)list.push([cc_.y+10,23,cc_]);for(const ac_ of ATTACK_CRYSTALS)if(ac_.x>cam.x-80&&ac_.x<cam.x+WV+80&&ac_.y>cam.y-120&&ac_.y<cam.y+WH+120)list.push([ac_.y+10,25,ac_]);for(const tc_ of TRANSFER_CRYSTALS)if(tc_.x>cam.x-80&&tc_.x<cam.x+WV+80&&tc_.y>cam.y-120&&tc_.y<cam.y+WH+120)list.push([tc_.y+10,26,tc_]);for(const ms_ of MANA_STELES)if(ms_.x>cam.x-80&&ms_.x<cam.x+WV+80&&ms_.y>cam.y-120&&ms_.y<cam.y+WH+120)list.push([ms_.y+10,20,ms_]);for(const es_ of ENERGY_STELES)if(es_.x>cam.x-80&&es_.x<cam.x+WV+80&&es_.y>cam.y-120&&es_.y<cam.y+WH+120)list.push([es_.y+10,22,es_]);for(const wl of WALLS)if(wl.x>cam.x-80&&wl.x<cam.x+WV+80&&wl.y>cam.y-80&&wl.y<cam.y+WH+80)list.push([wl.y+10,18,wl]);for(const lp of LAMPS)if(lp.x>cam.x-80&&lp.x<cam.x+WV+80&&lp.y>cam.y-100&&lp.y<cam.y+WH+80)list.push([lp.y+10,29,lp]);for(const c_ of CHESTS)if(c_.x>cam.x-80&&c_.x<cam.x+WV+80&&c_.y>cam.y-120&&c_.y<cam.y+WH+120)list.push([c_.y+10,11,c_]);for(const c_ of FURN)if(c_.x>cam.x-80&&c_.x<cam.x+WV+80&&c_.y>cam.y-120&&c_.y<cam.y+WH+120)list.push([c_.y+10,12,c_]);for(const c_ of CARTR)list.push([c_.y,10,c_]);for(const pt of PETR)list.push([pt.y,30,pt]);for(const id_ in R){const r_=R[id_];if(r_.cr&&T-(r_.seen||0)<=6)for(const c_ of r_.cr)list.push([c_.y,10,c_])}const _tx0=cam.x-90,_tx1=cam.x+WV+90,_ty0=cam.y-120,_ty1=cam.y+WH+120;for(let i=0;i<TREES.length;i+=2){const tx_=TREES[i]*TS,ty_=TREES[i+1]*TS;if(tx_>_tx0&&tx_<_tx1&&ty_>_ty0&&ty_<_ty1)list.push([ty_+30,3,{tx:TREES[i],ty:TREES[i+1]}])}for(let i=0;i<ORES.length;i+=2){const ox_=ORES[i]*TS,oy_=ORES[i+1]*TS;if(ox_>_tx0&&ox_<_tx1&&oy_>_ty0&&oy_<_ty1)list.push([oy_+20,7,{tx:ORES[i],ty:ORES[i+1]}])}
   if(TESTROOM.on){const keep=list.filter(l=>l[1]===0||l[1]===1||l[1]===3||l[1]===6||l[1]===11||l[1]===16||l[1]===17||l[1]===19||l[1]===20||l[1]===21||l[1]===22||l[1]===23||l[1]===24||l[1]===25||l[1]===26||l[1]===27);list.length=0;for(const k of keep)list.push(k);for(const it of TESTROOM.items)list.push([it.y,9,it])}
   list.sort((a,b)=>a[0]-b[0]);
-  for(const l of list){if(l[1]===0)drawEnemy(l[2]);else if(l[1]===1){drawHero();drawPlayerOverheadLv(P.x,P.y,P.lv)}else if(l[1]===6){try{drawRemote(l[2])}catch(err){ctx=cv.getContext('2d');_AM.setCtx(ctx);console.warn('[多人] 遠端角色繪製失敗',err)}}else if(l[1]===3)drawTree(l[2].tx,l[2].ty);else if(l[1]===7)drawOre(l[2].tx,l[2].ty);else if(l[1]===4)drawBench();else if(l[1]===8)drawDecor(l[2]);else if(l[1]===5)drawStele(l[2]);else if(l[1]===9)drawTestItem(l[2]);else if(l[1]===10)drawCart(l[2]);else if(l[1]===11)drawChest(l[2]);else if(l[1]===12)drawFurnace(l[2]);else if(l[1]===13)drawEnchantTable(l[2],true);else if(l[1]===14)drawEnchantTable(l[2],false);else if(l[1]===15)drawShelf(l[2]);else if(l[1]===16)drawSapling(l[2]);else if(l[1]===17)drawAbundanceStele(l[2]);else if(l[1]===18)drawWall(l[2]);else if(l[1]===19)drawStorageCrystal(l[2]);else if(l[1]===20)drawManaStele(l[2]);else if(l[1]===21)drawPlantCrystal(l[2]);else if(l[1]===22)drawEnergyStele(l[2]);else if(l[1]===23)drawChopCrystal(l[2]);else if(l[1]===24)drawLuanshanStele(l[2]);else if(l[1]===25)drawAttackCrystal(l[2]);else if(l[1]===26)drawTransferCrystal(l[2]);else if(l[1]===27)drawBerserkStele(l[2]);else if(l[1]===28)drawHerodotusLibrary(l[2]);else if(l[1]===29)drawLamp(l[2]);else drawNPC(l[2])}if(TESTROOM.on)drawTestRoomLabels();
+  for(const l of list){if(l[1]===0)drawEnemy(l[2]);else if(l[1]===1){drawHero();drawPlayerOverheadLv(P.x,P.y,P.lv)}else if(l[1]===6){try{drawRemote(l[2])}catch(err){ctx=MAIN_CTX;_AM.setCtx(ctx);console.warn('[多人] 遠端角色繪製失敗',err)}}else if(l[1]===3)drawTree(l[2].tx,l[2].ty);else if(l[1]===7)drawOre(l[2].tx,l[2].ty);else if(l[1]===4)drawBench();else if(l[1]===8)drawDecor(l[2]);else if(l[1]===5)drawStele(l[2]);else if(l[1]===9)drawTestItem(l[2]);else if(l[1]===10)drawCart(l[2]);else if(l[1]===11)drawChest(l[2]);else if(l[1]===12)drawFurnace(l[2]);else if(l[1]===13)drawEnchantTable(l[2],true);else if(l[1]===14)drawEnchantTable(l[2],false);else if(l[1]===15)drawShelf(l[2]);else if(l[1]===16)drawSapling(l[2]);else if(l[1]===31)drawCrop(l[2]);else if(l[1]===17)drawAbundanceStele(l[2]);else if(l[1]===18)drawWall(l[2]);else if(l[1]===19)drawStorageCrystal(l[2]);else if(l[1]===20)drawManaStele(l[2]);else if(l[1]===21)drawPlantCrystal(l[2]);else if(l[1]===22)drawEnergyStele(l[2]);else if(l[1]===23)drawChopCrystal(l[2]);else if(l[1]===24)drawLuanshanStele(l[2]);else if(l[1]===25)drawAttackCrystal(l[2]);else if(l[1]===26)drawTransferCrystal(l[2]);else if(l[1]===27)drawBerserkStele(l[2]);else if(l[1]===28)drawHerodotusLibrary(l[2]);else if(l[1]===29)drawLamp(l[2]);else if(l[1]===30)drawPet(l[2]);else drawNPC(l[2])}if(TESTROOM.on)drawTestRoomLabels();
   drawDevWandOverlay();
-  for(const c of CO){const bz=c.t<.5?0:0;ctx.globalCompositeOperation='lighter';glow(c.k==='gem'?'cyan':c.k==='hp'?'red':'yellow',c.x,c.y,9,.7);ctx.globalCompositeOperation='source-over';
+  for(const c of CO){if(c.x<cam.x-40||c.x>cam.x+WV+40||c.y<cam.y-40||c.y>cam.y+WH+40)continue;ctx.globalCompositeOperation='lighter';glow(c.k==='gem'?'cyan':c.k==='hp'?'red':'yellow',c.x,c.y,9,.7);ctx.globalCompositeOperation='source-over';
     if(c.k==='hp'){ctx.fillStyle='#ff4a5a';ctx.beginPath();ctx.arc(c.x,c.y,5,0,TAU);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(c.x-2.5,c.y);ctx.lineTo(c.x+2.5,c.y);ctx.moveTo(c.x,c.y-2.5);ctx.lineTo(c.x,c.y+2.5);ctx.stroke()}else if(c.k==='gold'){ctx.fillStyle='#ffd45a';ctx.beginPath();ctx.ellipse(c.x,c.y,4.5,3.8,0,0,TAU);ctx.fill();ctx.strokeStyle='#8a5a10';ctx.lineWidth=1;ctx.stroke()}
     else{ctx.fillStyle='#c46bff';ctx.beginPath();ctx.moveTo(c.x,c.y-5);ctx.lineTo(c.x+4,c.y);ctx.lineTo(c.x,c.y+5);ctx.lineTo(c.x-4,c.y);ctx.closePath();ctx.fill();ctx.strokeStyle='#3a1050';ctx.lineWidth=1;ctx.stroke()}}
   for(const b of EA){const T2=trailPts(b,70),p=T2.pts,arrowCol=b.specialArrow==='arrow_frost'?'143,220,255':b.specialArrow==='arrow_split'?'255,220,130':b.specialArrow==='arrow_explosive'?'255,135,55':'255,120,80',glowCol=b.specialArrow==='arrow_frost'?'cyan':b.specialArrow==='arrow_split'?'yellow':b.specialArrow==='arrow_explosive'?'orange':'red';ctx.globalCompositeOperation='lighter';ctx.lineCap='butt';let acc=0;for(let i=0;i+3<p.length;i+=2){const sl=Math.hypot(p[i+2]-p[i],p[i+3]-p[i+1]),f=1-(acc+sl/2)/Math.max(1,T2.len);ctx.strokeStyle=`rgba(${arrowCol},${.15+.8*f})`;ctx.lineWidth=1+2*f;ctx.beginPath();ctx.moveTo(p[i],p[i+1]);ctx.lineTo(p[i+2],p[i+3]);ctx.stroke();acc+=sl}glow(glowCol,b.x,b.y,10,.8);glow('white',b.x,b.y,3.5,1);ctx.globalCompositeOperation='source-over'}
@@ -9870,8 +11478,10 @@ function render(){
     shadow(gx,gy+2,6);ctx.globalCompositeOperation='lighter';glow(g.it.pot==='tierboost'?'cyan':['white','green','cyan','purple','orange','purple','red'][q],gx,gy-4,20,.38);
     const bh=40+q*8,top=gy-bh;
     if(Number.isFinite(top)){
-      const gr=ctx.createLinearGradient(0,gy,0,top);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(255,255,255,0)');
-      ctx.globalAlpha=.35;ctx.fillStyle=gr;ctx.fillRect(gx-3,top,6,bh);ctx.globalAlpha=1;
+      if(!render._beamSpr)render._beamSpr=[];
+      let bs=render._beamSpr[q];
+      if(!bs){bs=document.createElement('canvas');bs.width=6;bs.height=64;const bg=bs.getContext('2d'),gr=bg.createLinearGradient(0,64,0,0);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(255,255,255,0)');bg.fillStyle=gr;bg.fillRect(0,0,6,64);render._beamSpr[q]=bs}
+      ctx.globalAlpha=.35;ctx.drawImage(bs,gx-3,top,6,bh);ctx.globalAlpha=1;
     }
     ctx.globalCompositeOperation='source-over';
     const iy=gy-14-z+bob,near=Math.hypot(P.x-gx,P.y-gy)<110;tile(gx-15,iy-15,30,g.it,false,true);
@@ -9879,10 +11489,13 @@ function render(){
   }
   // target marker
   if(P.tg&&!P.tg.dead&&state==='play'){const t=P.tg,y=t.y-t.r-16+Math.sin(T*10)*2;ctx.fillStyle='#ff2d2d';ctx.beginPath();ctx.moveTo(t.x-5,y-4);ctx.lineTo(t.x+5,y-4);ctx.lineTo(t.x,y+4);ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()}
-  for(const a of A)drawArrow(a);for(const a of RA)drawArrow(a);
-  for(const f of FX)drawFX(f);GameHooks.emit('draw',{ctx});
-  for(const p of PT)if(p.k==='smoke')drawPT(p);
-  ctx.globalCompositeOperation='lighter';for(const p of PT)if(p.k!=='smoke')drawPT(p);ctx.globalCompositeOperation='source-over';
+  const _vx0=cam.x-90,_vx1=cam.x+WV+90,_vy0=cam.y-90,_vy1=cam.y+WH+90;
+  for(const a of A)if(a.x>_vx0&&a.x<_vx1&&a.y>_vy0&&a.y<_vy1)drawArrow(a);
+  for(const a of RA)if(a.x>_vx0&&a.x<_vx1&&a.y>_vy0&&a.y<_vy1)drawArrow(a);
+  for(const f of FX)if(f.x>_vx0-80&&f.x<_vx1+80&&f.y>_vy0-80&&f.y<_vy1+80)drawFX(f);
+  GameHooks.emit('draw',{ctx});
+  for(const p of PT)if(p.k==='smoke'&&p.x>_vx0&&p.x<_vx1&&p.y>_vy0&&p.y<_vy1)drawPT(p);
+  ctx.globalCompositeOperation='lighter';for(const p of PT)if(p.k!=='smoke'&&p.x>_vx0&&p.x<_vx1&&p.y>_vy0&&p.y<_vy1)drawPT(p);ctx.globalCompositeOperation='source-over';
   drawTorches();
   drawWorldWeatherParticles();
   drawPlacePreview();
@@ -9898,7 +11511,7 @@ function render(){
   if(fade){const k=fade.t<.2?fade.t/.2:1-(fade.t-.2)/.2;ctx.fillStyle=`rgba(0,0,0,${clamp(k,0,1)})`;ctx.fillRect(0,0,VW,VH)}
   if(state!=='title'&&state!=='chars'&&state!=='worlds'){drawHUD();if(state==='play'){drawEnvHUD();if(DEBUG_MODE){ebtn(10,206,86,24,'除錯清單',toggleDebugChecklist)}drawEffectTip();drawEnvTip();if(!effHover()&&!envHover())drawTargetInfo()}}if(FPS_ON){const fc=_fpsVal>=50?'#8eff9a':_fpsVal>=30?'#ffe27a':'#ff7a7a';rb(VW/2-38,8,76,22,6,'rgba(16,13,28,.82)','#5a4c70');txt('FPS '+_fpsVal,VW/2,19,11,fc,'center','#000',3)}
   if(state==='play'&&!touchMode&&mouse.t>-90){ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(mouse.x,mouse.y,9,0,TAU);ctx.moveTo(mouse.x-14,mouse.y);ctx.lineTo(mouse.x-5,mouse.y);ctx.moveTo(mouse.x+5,mouse.y);ctx.lineTo(mouse.x+14,mouse.y);ctx.moveTo(mouse.x,mouse.y-14);ctx.lineTo(mouse.x,mouse.y-5);ctx.moveTo(mouse.x,mouse.y+5);ctx.lineTo(mouse.x,mouse.y+14);ctx.stroke()}
-  {const _u=state==='equip'||state==='smith'||state==='shop'||state==='slayer'||state==='enchant'||state==='library'||state==='stele'||state==='chest'||state==='furnace'||state==='bank';if(_u&&_uiState!==state){_uiState=state;_uiAt=performance.now();for(const k in SIDE)delete SIDE[k];if(state==='equip'||state==='smith'||state==='shop'||state==='slayer'||state==='craft'||state==='enchant')sortBag()}else if(!_u)_uiState=null;const _a=_u?crEase((performance.now()-_uiAt)/220):1;ctx.save();ctx.globalAlpha=_a;ctx.translate(0,(1-_a)*16);if(state==='equip')drawEquip();else if(state==='smith')drawSmith();else if(state==='enchant')drawEnchant();else if(state==='library')drawLibraryUI();else if(state==='shop')drawShop();else if(state==='slayer')drawSlayer();else if(state==='craft')drawCraft();else if(state==='stele')drawSteleUI();else if(state==='chest')drawChestUI();else if(state==='furnace')drawFurnaceUI();else if(state==='bank')drawBankUI();ctx.restore();if(_u)drawUiFx()}
+  {const _u=state==='equip'||state==='smith'||state==='shop'||state==='slayer'||state==='enchant'||state==='library'||state==='stele'||state==='chest'||state==='furnace'||state==='bank'||state==='jeweler';if(_u&&_uiState!==state){_uiState=state;_uiAt=performance.now();for(const k in SIDE)delete SIDE[k];if(state==='equip'||state==='smith'||state==='shop'||state==='slayer'||state==='craft'||state==='enchant')sortBag()}else if(!_u)_uiState=null;const _a=_u?crEase((performance.now()-_uiAt)/220):1;ctx.save();ctx.globalAlpha=_a;ctx.translate(0,(1-_a)*16);if(state==='equip')drawEquip();else if(state==='smith')drawSmith();else if(state==='enchant')drawEnchant();else if(state==='library')drawLibraryUI();else if(state==='shop')drawShop();else if(state==='slayer')drawSlayer();else if(state==='craft')drawCraft();else if(state==='stele')drawSteleUI();else if(state==='chest')drawChestUI();else if(state==='furnace')drawFurnaceUI();else if(state==='bank')drawBankUI();else if(state==='jeweler')drawJewelerUI();ctx.restore();if(_u)drawUiFx()}
   drawOverlay();drawAdminToolOverlay();drawTestRoomHUD();drawPowerMenu();
   if(render._ls!==state){render._ft=T;render._ls=state}
   {const p=(T-(render._ft??-9))/.3;if(p<1){ctx.save();ctx.fillStyle='rgba(8,6,14,'+(.6*(1-p)*(1-p))+')';ctx.fillRect(0,0,VW,VH);ctx.restore()}}}
@@ -9944,12 +11557,13 @@ function mpMsg(p,m){
   else if(m.t==='treeReward'&&mpRole==='guest'){const w=Math.max(0,Math.floor(Number(m.wood)||0)),xp=clamp(Number(m.xp)||0,0,100);addMaterial('wood',w);recordResourceCollection('wood',w);if(m.bonusStone){addMaterial('stone',1);recordResourceCollection('stone',1)}skGain('logging',xp);toast('獲得木材 ×'+w+(m.bonusStone?'、額外石礦 ×1':'')+'、伐木經驗 +'+xp);if(m.pebbleDrop)grantRarePebble(mpId);save()}
   else if(m.t==='floraReward'&&mpRole==='guest'&&MATK[m.mat]){const am=clamp(Math.floor(Number(m.amount)||1),1,500),fxp=clamp(Number(m.xp)||0,0,100);addMaterial(m.mat,am);recordResourceCollection(m.mat,am);if(fxp>0)skGain('foraging',fxp);toast('獲得 '+MATK[m.mat].n+' ×'+am+(fxp>0?'、採集經驗 +'+fxp:''));save()}
    else if(m.t==='floraState'&&mpRole==='guest'){const k=String(m.k||'');if(m.cut){FLORA_CUT.add(k);delete FLORA_HP[k]}else FLORA_HP[k]=Math.max(0,Number(m.hp)||0)}
-   else if(m.t==='treeState'&&mpRole==='guest'){const k=Number(m.tx)+','+Number(m.ty);if(m.cut){TREE_CUT.add(k);delete TREE_HP[k]}else TREE_HP[k]=clamp(Number(m.hp)||treeMaxHp(Number(m.tx),Number(m.ty)),0,treeMaxHp(Number(m.tx),Number(m.ty)))}
+   else if(m.t==='treeState'&&mpRole==='guest'){const k=Number(m.tx)+','+Number(m.ty);if(m.cut){TREE_CUT.add(k);delete TREE_HP[k];invalidateWorldTile(Number(m.tx),Number(m.ty))}else TREE_HP[k]=clamp(Number(m.hp)||treeMaxHp(Number(m.tx),Number(m.ty)),0,treeMaxHp(Number(m.tx),Number(m.ty)))}
   else if(m.t==='oreReward'&&mpRole==='guest'&&MATK[m.mat]){const am=clamp(Math.floor(Number(m.amount)||1),1,500),oxp=clamp(Number(m.xp)||0,0,100);addMaterial(m.mat,am);recordResourceCollection(m.mat,am);if(m.bonusStone){addMaterial('stone',1);recordResourceCollection('stone',1)}if(oxp>0)skGain('mining',oxp);toast('獲得 '+MATK[m.mat].n+' ×'+am+(m.bonusStone?'、額外石礦 ×1':'')+(oxp>0?'、開採經驗 +'+oxp:''));if(m.pebbleDrop)grantRarePebble(mpId);save()}
   else if(m.t==='rarePebbleDrop'&&mpRole==='guest'){grantRarePebble(mpId)}
   else if(m.t==='goldenLeafDrop'&&mpRole==='guest'){grantGoldenLeaf(mpId)}
+  else if(m.t==='saplingDrop'&&mpRole==='guest'){addBagItem({id:uid(),s:'tool',q:0,lv:1,af:[],pot:'sapling',nm:'樹苗',n:1});toast('獲得 樹苗 ×1');saveSoft()}
   else if(m.t==='goldFragDrop'&&mpRole==='guest'){grantGoldFrag(mpId,Math.max(1,Number(m.amount)||1))}
-  else if(m.t==='oreState'&&mpRole==='guest'){const k=Number(m.tx)+','+Number(m.ty);if(m.cut){ORE_CUT.add(k);delete ORE_HP[k]}else ORE_HP[k]=clamp(Number(m.hp)||oreMaxHp(Number(m.tx),Number(m.ty)),0,oreMaxHp(Number(m.tx),Number(m.ty)))}
+  else if(m.t==='oreState'&&mpRole==='guest'){const k=Number(m.tx)+','+Number(m.ty);if(m.cut){ORE_CUT.add(k);delete ORE_HP[k];invalidateWorldTile(Number(m.tx),Number(m.ty))}else ORE_HP[k]=clamp(Number(m.hp)||oreMaxHp(Number(m.tx),Number(m.ty)),0,oreMaxHp(Number(m.tx),Number(m.ty)))}
   else if(m.t==='slayerwin'&&mpRole==='guest'){const q=P.sl&&P.sl.q;if(q&&q.phase==='boss'&&(!m.qid||q.qid===m.qid)&&P.sl.lastWinQid!==q.qid){const e=E.find(v=>v._mid===m.id)||{boss:true,ownerId:mpId,slId:q.id,tier:q.tier};slayerWin(e);syncSlayerState()}}
   else if(m.t==='hitfx'&&mpRole==='guest'){const x=Number(m.x)||0,y=Number(m.y)||0,dx=Number(m.dx)||1,dy=Number(m.dy)||0;num(x,y,String(m.txt||''),{crit:!!m.crit,sz:Number(m.sz)||20});if(!m.quiet)impact(Number(m.ix)||x,Number(m.iy)||y,dx,dy,!!m.crit);shake_(m.crit?3.5:1.2);sfx(m.crit?'crit':'hit')}
   else if(m.t==='killfx'&&mpRole==='guest'){const x=Number(m.x)||0,y=Number(m.y)||0,r=Math.max(8,Number(m.r)||12);for(let i=0;i<8;i++){const a=rnd(0,TAU),sp=rnd(40,140);addPT({k:'smoke',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-20,life:rnd(.3,.6),max:.6,sz:rnd(6,14)})}sparks(x,y,1,0,12,'yellow',300);FX.push({k:'flare',x,y,t:0,max:.25,r:r*3});FX.push({k:'ring',x,y,t:0,max:.3,r:r*3.2});sfx('kill')}
@@ -9958,7 +11572,8 @@ function mpMsg(p,m){
   else if(m.t==='groundMatAdd'&&mpRole==='guest'&&MATK[m.mat]){const gid=String(m.gid||'');if(gid&&!GI.some(q=>String(q.gid||'')===gid)&&!mpDropRemoved.has(gid)){const it={id:uid(),s:'tool',q:1,lv:1,af:[],mat:m.mat,n:clamp(Number(m.n)||1,1,3),nm:MATK[m.mat].n};GI.push({gid,it,x:Number(m.x)||0,y:Number(m.y)||0,vx:0,vy:0,t:1})}}
   else if(m.t==='groundItemAdd'&&mpRole==='guest'&&m.it&&typeof m.it==='object'){const gid=String(m.gid||'');if(gid&&!GI.some(q=>String(q.gid||'')===gid)&&!mpDropRemoved.has(gid)){const it=normalizeTransferredItem(m.it);if(it)GI.push({gid,ownerId:m.ownerId||null,it,x:Number(m.x)||0,y:Number(m.y)||0,vx:0,vy:0,t:1})}}
   else if(m.t==='groundItemMove'&&mpRole==='guest'){const gid=String(m.gid||''),g=GI.find(q=>String(q.gid||'')===gid);if(g&&Number.isFinite(Number(m.x))&&Number.isFinite(Number(m.y))){g.x=Number(m.x);g.y=Number(m.y);g.vx=0;g.vy=0;g.t=Math.max(g.t||0,.65);FX.push({k:'ringw',x:g.x,y:g.y,t:0,max:.5,r:36});FX.push({k:'flare',x:g.x,y:g.y,t:0,max:.3,r:26,c:'#9b78ff'})}}
-  else if(m.t==='drop'&&mpRole==='host'&&p.id===m.i&&m.it&&typeof m.it==='object'){const r=R[p.id],permit=r&&r.slDropPermit,it=normalizeTransferredItem(m.it);if(!it)return;const dropKind=itemDisplayCategory(it),dropId=itemDisplayId(it),dropSlot=itemDisplaySlot(it),dropName=itemDisplayName(it),isDropCollectible=dropKind==='collectible';const allowedDrop=(itemDisplayIsEquipment(it)&&['w','ear','helm','neck','chest','glove','boots','ring'].includes(dropSlot))||(dropKind!=='equipment'&&dropId==='tierboost'&&['Tier Boost','Tier Booster'].includes(dropName))||(dropKind!=='equipment'&&dropId==='tierfragment'&&dropName==='Tier Booster 碎片')||(dropKind!=='equipment'&&dropId==='regretstone'&&dropName==='後悔魔石')||(dropKind!=='equipment'&&dropId==='regretstone_plus'&&dropName==='非常後悔魔石')||(isDropCollectible&&['goblin_amulet','snow_claw','flavor_pork_rind','iron_block','rare_square_pebble'].includes(dropId));if(!permit||permit.qid!==m.qid||permit.remaining<=0||T>permit.expires||!allowedDrop||!Number.isInteger(Number(it.q))||Number(it.q)<0||Number(it.q)>(isDropCollectible?5:4)||getItemAffixes(it).length>8)return;permit.remaining--;const gid=String(m.gid||('it_'+p.id+'_'+Math.random().toString(36).slice(2,9)));if(!GI.some(q=>String(q.gid||'')===gid)&&!mpDropRemoved.has(gid))GI.push({gid,ownerId:p.id,it,x:Number(m.x)||P.x,y:Number(m.y)||P.y,vx:0,vy:0,t:1});}
+  else if(m.t==='playerDrop'&&mpRole==='host'&&p.id===m.i&&m.it&&typeof m.it==='object'){const r=R[p.id],px=r?(r.tx??r.x):NaN,py=r?(r.ty??r.y):NaN,x=Number(m.x),y=Number(m.y),gid=String(m.gid||('it_'+p.id+'_'+Math.random().toString(36).slice(2,9))),it=normalizeTransferredItem(m.it);if(!it||!Number.isFinite(px)||!Number.isFinite(py)||!Number.isFinite(x)||!Number.isFinite(y)||Math.hypot(px-x,py-y)>280)return;if(!GI.some(q=>String(q.gid||'')===gid)&&!mpDropRemoved.has(gid))GI.push({gid,it,x,y,vx:0,vy:0,t:0.45})}
+  else if(m.t==='drop'&&mpRole==='host'&&p.id===m.i&&m.it&&typeof m.it==='object'){const r=R[p.id],permit=r&&r.slDropPermit,it=normalizeTransferredItem(m.it);if(!it)return;const dropKind=itemDisplayCategory(it),dropId=itemDisplayId(it),dropSlot=itemDisplaySlot(it),dropName=itemDisplayName(it),isDropCollectible=dropKind==='collectible';const allowedDrop=(itemDisplayIsEquipment(it)&&['w','ear','helm','neck','chest','glove','boots','ring'].includes(dropSlot))||(dropKind!=='equipment'&&dropId==='tierboost'&&['Tier Boost','Tier Booster'].includes(dropName))||(dropKind!=='equipment'&&dropId==='tierfragment'&&dropName==='Tier Booster 碎片')||(dropKind!=='equipment'&&dropId==='regretstone'&&dropName==='後悔魔石')||(dropKind!=='equipment'&&dropId==='regretstone_plus'&&dropName==='非常後悔魔石')||(isDropCollectible&&['goblin_amulet','snow_claw','boar_hoof','imp_wing','wraith_feather','golem_crystal','flavor_pork_rind','iron_block','rare_square_pebble'].includes(dropId));if(!permit||permit.qid!==m.qid||permit.remaining<=0||T>permit.expires||!allowedDrop||!Number.isInteger(Number(it.q))||Number(it.q)<0||Number(it.q)>(isDropCollectible?5:4)||getItemAffixes(it).length>8)return;permit.remaining--;const gid=String(m.gid||('it_'+p.id+'_'+Math.random().toString(36).slice(2,9)));if(!GI.some(q=>String(q.gid||'')===gid)&&!mpDropRemoved.has(gid))GI.push({gid,ownerId:p.id,it,x:Number(m.x)||P.x,y:Number(m.y)||P.y,vx:0,vy:0,t:1});}
   else if(m.t==='furnPlace'&&mpRole==='host'&&p.id===m.i){const r=R[p.id],px=r?(r.tx??r.x):NaN,py=r?(r.ty??r.y):NaN,x=snapC(Number(m.x)),y=snapC(Number(m.y));if(Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(px)&&Math.hypot(px-x,py-y)<200&&chestSpotFree(x,y,true)){FURN.push(normFurn({x,y}));chestPlaceFx(x,y);saveSoft()}else tx(p,{t:'furnPlaceReject'},false)}
   else if(m.t==='furnPut'&&mpRole==='host'&&p.id===m.i){const f=FURN.find(q=>q.id===m.fid),id=String(m.id),k=Math.max(0,Math.min(999,Number(m.n)|0));if(f&&MATK[id]&&k>0&&furnaceNear(p,f)&&furnaceAccept(f,id,k,!!m.fuel))saveSoft();else tx(p,{t:'furnReject',id,n:k},false)}
   else if(m.t==='furnTake'&&mpRole==='host'&&p.id===m.i){const f=FURN.find(q=>q.id===m.fid);if(f&&furnaceNear(p,f)&&['in','fu','out'].includes(m.w)){const r=furnaceTakeNow(f,m.w);if(r){tx(p,{t:'furnTakeAck',id:r.id,n:r.n,w:m.w},false);saveSoft()}}}
@@ -9982,7 +11597,7 @@ function mpMsg(p,m){
   else if(m.t==='pickupReject'&&mpRole==='guest'){const gid=String(m.gid||'');mpDropPending.delete(gid);const g=GI.find(q=>String(q.gid||'')===gid);if(g)g.pending=false}
   else if(m.t==='pickupRemove'&&mpRole==='guest'){const gid=String(m.gid||'');markDropRemoved(gid);mpDropPending.delete(gid);GI=GI.filter(q=>String(q.gid||'')!==gid)}
   else if(m.t==='slstate'&&mpRole==='host'&&p.id===m.i&&m.sl&&typeof m.sl==='object'){
-    const r=R[p.id]=R[p.id]||{},old=r.sl||{xp:{},bk:{},q:null},inc=m.sl;
+    const r=R[p.id]=R[p.id]||{},old=r.sl||{xp:{},bk:{},q:null},inc=m.sl;if(!Number.isFinite(r.seen))r.seen=T;
     const xp={},bk={};for(const S of SLAYERS){xp[S.id]=clamp(Number(inc.xp&&inc.xp[S.id])||0,0,1000000);bk[S.id]=clamp(Number(inc.bk&&inc.bk[S.id])||0,0,1000000)}
     let q=old.q||null;
     if(!inc.q){q=null}
@@ -10022,9 +11637,9 @@ function mpMsg(p,m){
   else if(m.t==='h'&&mpRole==='host'){p.name=m.n;tx(p,{t:'w',seed:SEED,hid:mpId,hn:myName()});toast(m.n+' 加入了')}
   else if(m.t==='w'&&mpRole==='guest'){p.hid=m.hid;mpEnter(m.seed);tx(p,{t:'slstate',i:mpId,sl:JSON.parse(JSON.stringify(P.sl||{xp:{},bk:{},q:null}))},false);toast('已連上 '+m.hn+' 的房間')}
   else if(m.t==='lifesteal'&&mpRole==='guest'){const h=Math.max(0,Math.min(10000,Number(m.amount)||0));if(h>0&&P){const before=P.hp;P.hp=Math.min(P.maxhp,P.hp+h);const healed=P.hp-before;if(healed>0)num(P.x,P.y-26,'+'+healed,{col:'#ff7a8a',sz:16})}}
-  else if(m.t==='p'){let r=R[m.i];if(!r){r=R[m.i]={x:m.x,y:m.y,step:0,sq:0,bow:0,rx:0,ry:0,inv:0,hb:[],hbSel:0,eq:{}};toast(m.n+' 在線上')}
-    {const nw=performance.now()/1000;if(r.pa){const iv=clamp(nw-r.pa,.02,.35);r.piv=(r.piv||iv)+(iv-(r.piv||iv))*.2}r.pa=nw;if(Number.isFinite(m.x)&&Number.isFinite(m.y)){if(Math.hypot(m.x-r.x,m.y-r.y)>400){r.x=m.x;r.y=m.y}r.sx=r.x;r.sy=r.y;r.sp=0}}
-    r.tx=Number.isFinite(m.x)?m.x:r.tx;r.ty=Number.isFinite(m.y)?m.y:r.ty;r.face=m.f;r.ang=m.a;r.mv=!!m.m;r.step=Number(m.step)||0;r.flame=Number(m.fl)||0;r.inv=Number(m.inv)||0;r.hp=m.hp;r.mhp=m.mh;r.lv=m.lv;r.name=m.n;r.atk=Number(m.atk)||1;r.xpBonus=clamp(Number(m.xpBonus)||0,0,100);r.crit=clamp(Number(m.crit)||0,0,1);r.critMul=Number(m.critMul)||1.8;r.st=m.st&&typeof m.st==='object'?m.st:{};r.seen=T;
+  else if(m.t==='p'){const mx=Number(m.x),my=Number(m.y);let r=R[m.i];const firstPos=!r||!Number.isFinite(r.x)||!Number.isFinite(r.y);if(!r){r=R[m.i]={x:Number.isFinite(mx)?mx:0,y:Number.isFinite(my)?my:0,step:0,sq:0,bow:0,rx:0,ry:0,inv:0,hb:[],hbSel:0,eq:{}};toast((m.n||'玩家')+' 在線上')}else if(firstPos){r.x=Number.isFinite(mx)?mx:0;r.y=Number.isFinite(my)?my:0;r.step=r.step||0;r.sq=r.sq||0;r.bow=r.bow||0;r.rx=r.rx||0;r.ry=r.ry||0;r.inv=r.inv||0;r.hb=r.hb||[];r.hbSel=r.hbSel||0;r.eq=r.eq||{};toast((m.n||'玩家')+' 在線上')}
+    {const nw=performance.now()/1000;if(r.pa){const iv=clamp(nw-r.pa,.02,.35);r.piv=(r.piv||iv)+(iv-(r.piv||iv))*.2}r.pa=nw;if(Number.isFinite(mx)&&Number.isFinite(my)){if(Math.hypot(mx-r.x,my-r.y)>400){r.x=mx;r.y=my}r.sx=r.x;r.sy=r.y;r.sp=0}}
+    r.tx=Number.isFinite(m.x)?m.x:r.tx;r.ty=Number.isFinite(m.y)?m.y:r.ty;r.face=m.f;r.ang=m.a;r.mv=!!m.m;r.step=Number(m.step)||0;r.flame=Number(m.fl)||0;r.inv=Number(m.inv)||0;r.hp=m.hp;r.mhp=m.mh;r.lv=m.lv;r.name=m.n;r.atk=Number(m.atk)||1;r.xpBonus=clamp(Number(m.xpBonus)||0,0,100);r.crit=clamp(Number(m.crit)||0,0,1);r.critMul=Number(m.critMul)||1.8;r.st=m.st&&typeof m.st==='object'?m.st:{sunWings:(eq.chest&&getItemAffixes(eq.chest).some(a=>a&&a[0]==='sun_wings'))?1:0,moonWings:(eq.chest&&getItemAffixes(eq.chest).some(a=>a&&a[0]==='moon_wings'))?1:0};r.seen=T;
     r.eq=m.eq&&typeof m.eq==='object'?m.eq:{boots:m.b?{nm:m.b}:null,chest:m.c?{nm:m.c}:null,helm:m.he?{nm:m.he}:null};r.wm=m.wm&&typeof m.wm==='object'?m.wm:(m.wq==null?null:{q:m.wq,id:m.wi,s:'w',base:1,af:[]});r.cc=clamp(Number(m.cc)||0,0,CART_MAX);r.dash=Number(m.dash)||0;r.dx=Number(m.dx)||0;r.dy=Number(m.dy)||0;r.sEnd=Number(m.sEnd)||0;r.rx=Number(m.rx)||0;r.ry=Number(m.ry)||0;r.bow=Number(m.bow)||r.bow||0;r.sq=Number(m.sq)||r.sq||0;
     if(mpRole==='host')bcast(m,true,p)}
   else if(m.t==='s'){const k=m.k||'g',sp=k==='f'?430:k==='i'?900:k==='s'?780:k==='wisp'?620:1000,r=R[m.i];if(r){r.bow=.11;r.sq=.16}
@@ -10187,7 +11802,7 @@ cv.style.cursor='crosshair';resize();
 bakePat();
 // idle title scene
 /* Startup is deferred until every registry (including BIOME_DEFINITIONS) is initialized. */
-window.__tb={get state(){return state},get P(){return P},get E(){return E},get gT(){return gT},set gT(v){gT=v},get EQ(){return EQ},start(){newGame()},bag(){openBag()},grant(){return dropItem(false)},draw(){drawEquip()},kill(){for(const e of E.slice())hitEnemy(e,1e7,1,0,{crit:false})},admin(){if(P&&P.isAdmin)toggleAdminWorkbench()},giveGold(n=100000){if(P&&P.isAdmin){P.gold+=n;save()}},giveGems(n=10000){if(P&&P.isAdmin){P.gems+=n;save()}},giveMaterials(n=999){if(P&&P.isAdmin){for(const k of Object.keys(P.mats))setMaterialCount(k,n);save()}},spawn(type='goblin',n=1){if(P&&P.isAdmin)for(let i=0;i<Math.min(50,n|0);i++){const a=rnd(0,TAU),d=rnd(180,300);spawnE(type,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d)}},clear(){if(P&&P.isAdmin)E=[]}};
+window.__tb={get state(){return state},get mc(){let b=0;for(const v of WCHUNK.values())if(v&&v.bmp)b++;return{ok:!!MC_POOL,cores:MC_POOL?MC_POOL.cores:0,chunks:WCHUNK.size,bmpChunks:b}},get P(){return P},get E(){return E},get gT(){return gT},set gT(v){gT=v},get EQ(){return EQ},start(){newGame()},bag(){openBag()},grant(){return dropItem(false)},draw(){drawEquip()},kill(){for(const e of E.slice())hitEnemy(e,1e7,1,0,{crit:false})},admin(){if(P&&P.isAdmin)toggleAdminWorkbench()},giveGold(n=100000){if(P&&P.isAdmin){P.gold+=n;save()}},giveGems(n=10000){if(P&&P.isAdmin){P.gems+=n;save()}},giveMaterials(n=999){if(P&&P.isAdmin){for(const k of Object.keys(P.mats))setMaterialCount(k,n);save()}},spawn(type='goblin',n=1){if(P&&P.isAdmin)for(let i=0;i<Math.min(50,n|0);i++){const a=rnd(0,TAU),d=rnd(180,300);spawnE(type,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d)}},clear(){if(P&&P.isAdmin)E=[]}};
 const ENX={};
 /* ===== Art pass: UI polish, item icons, monster sprites (override layer) ===== */
 (function(){const bottle=(liq,glo,r)=>{ctx.lineWidth=1.5;ctx.strokeStyle='#1a1018';ctx.fillStyle='rgba(205,225,235,.55)';ctx.beginPath();ctx.moveTo(-r*.14,-r*.5);ctx.lineTo(-r*.14,-r*.12);ctx.quadraticCurveTo(-r*.55,r*.05,-r*.52,r*.45);ctx.quadraticCurveTo(-r*.5,r*.75,0,r*.75);ctx.quadraticCurveTo(r*.5,r*.75,r*.52,r*.45);ctx.quadraticCurveTo(r*.55,r*.05,r*.14,-r*.12);ctx.lineTo(r*.14,-r*.5);ctx.closePath();ctx.fill();ctx.stroke();
